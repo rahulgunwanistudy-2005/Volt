@@ -24,7 +24,7 @@
   <div class="wrap bar-inner">
     <a class="brand" href="/" aria-label="Volt home"><Mark /> <span>Volt</span></a>
     {#if view}
-      <p class="who small">{view.sample ? 'Lumen, a fictional business' : view.profile.name}</p>
+      <p class="who small">{view.sample ? `${view.profile.name}, a fictional business` : view.profile.name}</p>
     {/if}
     <div class="row tools"><ThemeToggle /></div>
   </div>
@@ -40,6 +40,7 @@
     <div class="wrap clock-inner">
       <p class="small">Sample clock <strong class="num">{shortDate(view.audit.as_of)}</strong>. Move it forward to watch triggers fire, the Monday brief change and outcome checks come due.</p>
       <div class="row">
+        <button class="btn ghost" disabled={ledger.pending} onclick={() => ledger.sample(view?.profile.name === 'Lumen' ? 'shop' : 'lumen')}>{view.profile.name === 'Lumen' ? 'Switch to the clothing shop' : 'Switch to Lumen'}</button>
         <button class="btn" disabled={ledger.pending} onclick={() => ledger.advance(7)}>Advance a week</button>
         <button class="btn" disabled={ledger.pending} onclick={() => ledger.advance(30)}>Advance a month</button>
       </div>

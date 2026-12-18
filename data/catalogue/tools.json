@@ -616,5 +616,15 @@
     "aliases": [
       "heygen inc"
     ]
+  },
+  {
+    "id": "shopify",
+    "name": "Shopify",
+    "job": "Online store",
+    "url": "https://www.shopify.com/pricing",
+    "aliases": [
+      "shopify inc",
+      "shopify com"
+    ]
   }
 ]

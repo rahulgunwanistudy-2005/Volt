@@ -8,12 +8,14 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
+from . import sample as lumen
+from . import sample_shop as shop
 from .catalogue import ROOT
 from .decide import Card, Kind, Step, score
 from .ingest import Activity, Audit, Line, audit
 from .inputs import calendar_summary
-from .sample import ANNUAL, EVENTS, START, activities, statement, workflow
-from .triggers import StageChange, Trigger, evaluate, split
+from .sample import START
+from .triggers import StageChange, Trigger, evaluate, split, threshold
 
 
 class Profile(BaseModel):
@@ -69,6 +71,7 @@ class TaskEntry(BaseModel):
 
 class Workspace(BaseModel):
     sample: bool = False
+    sample_kind: Literal["lumen", "shop"] = "lumen"
     clock: date = START
     profile: Profile = Field(default_factory=Profile)
     lines: list[Line] = Field(default_factory=list)
@@ -86,6 +89,7 @@ class Workspace(BaseModel):
 
 
 Signal = Trigger
+SAMPLES = {"lumen": lumen, "shop": shop}
 SAMPLE_CALENDAR = Path(ROOT / "data/sample/calendar.ics")
 
 
@@ -115,7 +119,7 @@ class View(BaseModel):
 
 
 def current_steps(ws: Workspace) -> list[Step]:
-    steps = workflow(ws.clock) if ws.sample else []
+    steps = SAMPLES[ws.sample_kind].workflow(ws.clock) if ws.sample else []
     indexed = {step.id: step for step in steps}
     indexed.update({step.id: step for step in ws.steps})
     for key, step in indexed.items():
@@ -130,9 +134,10 @@ def current_steps(ws: Workspace) -> list[Step]:
 
 def view(ws: Workspace, today: date) -> View:
     as_of = ws.clock if ws.sample else today
-    usage = activities(as_of) if ws.sample else ws.usage
-    analysis = audit(statement(as_of) if ws.sample else ws.lines, as_of, usage, ws.matches,
-                     ANNUAL if ws.sample else None)
+    data = SAMPLES[ws.sample_kind]
+    usage = data.activities(as_of) if ws.sample else ws.usage
+    analysis = audit(data.statement(as_of) if ws.sample else ws.lines, as_of, usage, ws.matches,
+                     data.ANNUAL if ws.sample else None)
     cards = sorted((score(step) for step in current_steps(ws)), key=lambda card: -(card.winner.value or 0))
     latest = {decision.workflow: decision for decision in ws.decisions}
     preferences = [decision for decision in latest.values()
@@ -151,15 +156,15 @@ def view(ws: Workspace, today: date) -> View:
     due = [(decision.workflow, checkpoint) for decision in latest.values() if decision.action == "Adopt"
            for checkpoint in (30, 90)
            if (as_of - decision.at).days >= checkpoint and (decision.id, checkpoint) not in verified]
-    calendar = sample_calendar(as_of) if ws.sample else ws.calendar
+    calendar = sample_calendar(as_of) if ws.sample and ws.sample_kind == "lumen" else ws.calendar
     triggers = evaluate(
         as_of=as_of, cards=cards, audit=analysis, usage=usage, calendar=calendar,
         decisions=[(d.workflow, d.action, d.option, d.at, d.next_volume) for d in latest.values()
                    if d.action in ("Adopt", "Reject")],
-        events=EVENTS if ws.sample else [], stage_changes=ws.stage_changes, outcomes_due=due, suppressed=suppressed,
+        events=data.EVENTS if ws.sample else [], stage_changes=ws.stage_changes, outcomes_due=due, suppressed=suppressed,
     )
     market = [item for item in triggers if item.kind in ("Launch", "Price change", "Risk")]
-    interruptions, brief = split(triggers, ws.profile.interruptions)
+    interruptions, brief = split(triggers, ws.profile.interruptions, threshold(ws.profile.budget))
     return View(sample=ws.sample, profile=ws.profile, audit=analysis, cards=cards, market=market,
                 brief=brief, interrupts=interruptions,
                 gut=ws.gut, gut_matches=sum(ws.gut.get(card.step.id) == card.winner.kind for card in cards),

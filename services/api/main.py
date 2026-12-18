@@ -28,6 +28,8 @@ from qm.replay_statement import Outcome as ReplayOutcome
 from qm.replay_statement import ReplayResult, replay
 from qm.retrieval import SearchResult, search
 from qm.sample import PROFILE, START
+from qm.sample_shop import NAME as SHOP_NAME
+from qm.sample_shop import PROFILE as SHOP_PROFILE
 from qm.triggers import StageChange
 from qm.workspace import (
     Action,
@@ -161,12 +163,13 @@ async def workspace(request: Request, response: Response) -> View:
 
 
 @app.post("/api/workspace/sample")
-async def load_sample(request: Request, response: Response) -> View:
+async def load_sample(request: Request, response: Response, kind: Literal["lumen", "shop"] = "lumen") -> View:
     async with store.edit(session_key(request, response)) as ws:
         if ws.lines or ws.steps or ws.usage or ws.calendar:
-            raise HTTPException(409, "Clear this workspace before loading Lumen.")
-        if not ws.sample:
-            replace_workspace(ws, Workspace(sample=True, profile=Profile(name="Lumen", **PROFILE)))
+            raise HTTPException(409, "Clear this workspace before loading a sample business.")
+        if not ws.sample or ws.sample_kind != kind:
+            profile = Profile(name="Lumen", **PROFILE) if kind == "lumen" else Profile(name=SHOP_NAME, **SHOP_PROFILE)
+            replace_workspace(ws, Workspace(sample=True, sample_kind=kind, profile=profile))
         return view(ws, clock.today())
 
 
@@ -174,7 +177,7 @@ async def load_sample(request: Request, response: Response) -> View:
 async def advance(request: Request, response: Response, days: Literal["7", "30"]) -> View:
     async with store.edit(session_key(request, response)) as ws:
         if not ws.sample:
-            raise HTTPException(409, "Time travel is available for fictional Lumen.")
+            raise HTTPException(409, "Time travel is available for the fictional sample businesses.")
         if (ws.clock - START).days + int(days) > 365:
             raise HTTPException(422, "The fictional timeline spans one year.")
         ws.clock += timedelta(days=int(days))
@@ -275,7 +278,7 @@ async def profile(request: Request, response: Response, data: Profile) -> View:
         today = ws.clock if ws.sample else clock.today()
         if data.stage.strip() and data.stage.strip() != ws.profile.stage.strip():
             ws.stage_changes = [*ws.stage_changes[-9:], StageChange(at=today, before=ws.profile.stage, after=data.stage)]
-        ws.profile = data.model_copy(update={"name": "Lumen"}) if ws.sample else data
+        ws.profile = data.model_copy(update={"name": ws.profile.name}) if ws.sample else data
         return view(ws, clock.today())
 
 

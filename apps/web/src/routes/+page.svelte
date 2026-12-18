@@ -26,8 +26,8 @@
     void ledger.loadEvidence();
   });
 
-  async function explore() {
-    if (await ledger.sample()) await goto('/audit/');
+  async function explore(kind: 'lumen' | 'shop' = 'lumen') {
+    if (await ledger.sample(kind)) await goto('/audit/');
   }
 
   const options = [
@@ -71,8 +71,9 @@
       <p class="lede">Volt reads your card statement, does the arithmetic for each recurring task and shows when a cheaper tool, one you already pay for, or your own hands do the job best. You make every call.</p>
       <div class="row">
         <a class="btn primary lg" href="/audit/">Audit my stack in 5 minutes</a>
-        <button class="btn lg" disabled={ledger.pending} onclick={explore}>Explore a sample business</button>
+        <button class="btn lg" disabled={ledger.pending} onclick={() => explore('lumen')}>Explore a sample business</button>
       </div>
+      <p class="small">Run a small shop? <button class="linkish" disabled={ledger.pending} onclick={() => explore('shop')}>See a clothing shop going online</button></p>
       <p class="small muted">No signup. Volt never buys, cancels or messages anyone for you.</p>
       {#if ledger.error}<p class="notice error" role="alert">{ledger.error}</p>{/if}
     </div>
@@ -221,6 +222,7 @@
   .top nav a { text-decoration: none; }
   .top nav a:hover { text-decoration: underline; }
   .end { justify-content: flex-end; }
+  .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
   .hero { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; padding-block: clamp(48px, 9vw, 120px) clamp(40px, 6vw, 72px); background: transparent; }
   .hero h1 { padding-right: clamp(16px, 4vw, 64px); max-width: 13ch; }

@@ -52,3 +52,16 @@ def test_flip_condition_and_stage_change_become_triggers():
     fired = kinds_on(0, ws)
     assert fired["Flip reached"] == ["Consolidate customer call notes"]
     assert fired["Stage change"] == ["Stage changed to Seed"]
+
+
+def test_shop_sample_runs_through_the_engine_and_scales_its_threshold():
+    from qm.sample_shop import NAME, PROFILE
+    from qm.triggers import threshold
+    from qm.workspace import Profile
+    ws = Workspace(sample=True, sample_kind="shop", profile=Profile(name=NAME, **PROFILE))
+    result = view(ws, START)
+    winners = {card.step.id: card.winner.kind for card in result.cards}
+    assert winners == {"photos": "Consolidate", "descriptions": "Cheaper", "messages": "Keep"}
+    assert {f.kind for f in result.audit.findings} == {"Plan limit", "Overlap"}
+    assert threshold(PROFILE["budget"]) == 2.0 and threshold(None) == 10.0
+    assert result.interrupts and all((t.score or 0) >= 2.0 for t in result.interrupts)

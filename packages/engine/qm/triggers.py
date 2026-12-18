@@ -175,6 +175,11 @@ def evaluate(*, as_of: date, cards: list[Card], audit: Audit, usage: list[Activi
     return sorted(found, key=lambda item: (-(item.score or 0), item.kind, item.title))
 
 
-def split(triggers: list[Trigger], budget: int) -> tuple[list[Trigger], list[Trigger]]:
-    interrupts = [item for item in triggers if item.score is not None and item.score >= INTERRUPT_AT][:budget]
+def threshold(monthly_budget: int | None) -> float:
+    """What is worth an interruption scales with the business: 2% of its monthly tool budget, at least 2."""
+    return INTERRUPT_AT if monthly_budget is None else max(2.0, 0.02 * monthly_budget)
+
+
+def split(triggers: list[Trigger], budget: int, at: float = INTERRUPT_AT) -> tuple[list[Trigger], list[Trigger]]:
+    interrupts = [item for item in triggers if item.score is not None and item.score >= at][:budget]
     return interrupts, [item for item in triggers if item not in interrupts]

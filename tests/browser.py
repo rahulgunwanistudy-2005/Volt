@@ -105,6 +105,18 @@ def replay(page: Page) -> None:
     expect(page.get_by_text("All outcomes confirmed by you.")).to_be_visible()
 
 
+def shop(page: Page) -> None:
+    page.goto(BASE + "/", wait_until="networkidle")
+    page.get_by_role("button", name="See a clothing shop going online").click()
+    expect(page.get_by_text("Mira's Cloth House, a fictional business")).to_be_visible()
+    expect(page.get_by_text("$94.00", exact=True)).to_be_visible()
+    page.get_by_role("link", name="Open today’s decisions").click()
+    page.get_by_role("button", name=re.compile("Reply to customer messages")).click()
+    page.get_by_role("button", name=re.compile(r"^Keep Carry on")).click()
+    expect(page.locator(".verdict")).to_contain_text("Recommended: Keep")
+    expect(page.get_by_text("Below the selected quality bar.").first).to_be_visible()
+
+
 def main() -> None:
     with sync_playwright() as runner:
         channel = os.getenv("QM_BROWSER_CHANNEL")  # e.g. "chrome" to reuse a local install
@@ -119,8 +131,9 @@ def main() -> None:
                 page.close()
         upload(browser.new_page())
         replay(browser.new_page())
+        shop(browser.new_page())
         browser.close()
-    print("4 responsive sample flows, 1 uploaded statement flow and 1 replay flow passed.")
+    print("4 responsive sample flows, 1 upload, 1 replay and 1 clothing-shop flow passed.")
 
 
 if __name__ == "__main__":

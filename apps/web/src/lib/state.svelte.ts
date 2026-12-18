@@ -55,7 +55,12 @@ class Ledger {
     }
   }
 
-  sample() { return this.run(() => api<View>('workspace/sample', 'POST')); }
+  sample(kind: 'lumen' | 'shop' = 'lumen') {
+    return this.run(async () => {
+      if (this.view?.sample) await api<null>('workspace', 'DELETE');
+      return api<View>(`workspace/sample?kind=${kind}`, 'POST');
+    });
+  }
   advance(days: 7 | 30) {
     return this.run(() => api<View>(`workspace/advance?days=${days}`, 'POST'),
       days === 7 ? 'Sample clock moved forward one week.' : 'Sample clock moved forward one month.');
