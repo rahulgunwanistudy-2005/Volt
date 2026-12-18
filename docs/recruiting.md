@@ -28,3 +28,8 @@
 3. To provide calendar evidence, export one relevant calendar to ICS. For Google Calendar, export under Settings → Import & export and extract the ICS from the downloaded ZIP. Remove private event summaries before sharing.
 4. Use the [replay action sheet](../study/replay-actions.csv) to list historical actions after the agreed cutoff. State what changed, when and why. Identify which workflow each action affects.
 5. Share exports through the private channel agreed in the consent form. Keep data and consent out of GitHub.
+
+
+## First customer and neighbouring sellers
+
+The clothing shop that inspired Volt, and the neighbouring sellers taking their shops online, are the natural first replay participants. Each needs about ten minutes: export a year of card transactions, run the Replay page, and confirm what happened to each tool. Before naming the shop or quoting anyone in the submission, get written permission, and use only counts and tool names from their results.

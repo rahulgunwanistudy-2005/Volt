@@ -2,7 +2,9 @@
 
 ## Inspiration
 
-A founder pays for several tools that can do the same job. Comparing their pricing pages misses the business-specific questions that matter: who will use the tool, how much time will it save, and what will the team sacrifice to switch?
+Volt started with a clothing shop in my city. While I was shaping the idea, I was talking with its owner, who was trying to take the shop online alongside several neighbouring sellers. Each new step brought another tool with a monthly bill: something for product photos, something for listings, something for customer messages. Nobody could say which of them was worth paying for, which overlapped, or which job was cheaper done by hand. The owner has been my first-hand reviewer since.
+
+Comparing pricing pages misses the questions that matter to a small business: how much time will this save us, at our volume, at our quality bar, and what does switching cost? Volt answers those with the owner's own numbers and leaves the decision with them.
 
 ## What it does
 
