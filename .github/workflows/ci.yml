@@ -1,0 +1,38 @@
+name: Verify Quartermaster
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - run: npm ci --prefix apps/web
+      - run: make check
+      - run: make evals
+      - run: uv run playwright install --with-deps chromium
+      - name: Exercise the browser against the built application
+        run: |
+          PYTHONPATH=packages/engine QM_PUBLIC_DIR=apps/web/build uv run uvicorn services.api.main:app --port 8027 &
+          QM_SERVER=$!
+          trap 'kill "$QM_SERVER"' EXIT
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8027/api/health
+          uv run python tests/browser.py
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

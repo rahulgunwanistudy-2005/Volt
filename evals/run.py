@@ -1,0 +1,113 @@
+"""Offline, reproducible evaluations. Real-study gates are reported separately."""
+
+import subprocess
+import sys
+import time
+from datetime import timedelta
+from decimal import Decimal
+from pathlib import Path
+
+from qm.catalogue import FACTS, TOOLS, clean_link
+from qm.decide import net_value, score
+from qm.ingest import Line, audit, merchant_match, read_statement
+from qm.sample import START, statement, workflow
+from qm.workspace import Workspace, view
+
+
+def ratio(hit: int, count: int) -> str:
+    return f"{hit}/{count} ({hit / count:.1%})"
+
+
+def cadence_eval() -> str:
+    good = 0
+    expected: dict[str, str] = {"OTTER AI": "monthly", "CANVA": "annual", "NOTION LABS": "single",
+                                "OPENAI API": "variable"}
+    for index in range(30):
+        today = START - timedelta(days=index)
+        inputs = (
+            ("OTTER AI", [89, 60, 30, 0], [29, 29, 29, 29]),
+            ("CANVA", [365, 0], [180, 180]),
+            ("NOTION LABS", [1], [12]),
+            ("OPENAI API", [90, 60, 30, 0], [18, 30, 44, 78]),
+        )
+        lines = [
+            Line(row=2, date=today - timedelta(days=offset), descriptor=merchant, amount=Decimal(price))
+            for merchant, offsets, costs in inputs for offset, price in zip(offsets, costs, strict=True)
+        ]
+        good += sum(expected[item.lines[0].descriptor] == item.cadence for item in audit(lines, today).charges)
+    return ratio(good, 30 * len(expected))
+
+
+def descriptor_eval() -> str:
+    variants = [
+        ("FATHOM VIDEO", "fathom"), ("OTTER AI", "otter"), ("CANVA PRO", "canva"),
+        ("NOTION LABS", "notion"), ("GOOGLE WORKSPACE", "workspace"), ("GITHUB COPILOT", "copilot"),
+        ("LOOM ATLASSIAN", "loom"), ("GRAMMARLY INC", "grammarly"), ("OPENAI API", "openai"),
+        ("CALENDLY", "calendly"),
+    ]
+    templates: list[str] = []
+    for index in range(10):
+        templates.extend([f"Card * {{}} #{index}", f"POS/{{}}/ INTL {index}", f"{{}} #{index}"])
+    count = sum(merchant_match(template.format(descriptor))[0] == expected
+                for template in templates for descriptor, expected in variants)
+    return ratio(count, len(templates) * len(variants))
+
+
+def main() -> None:
+    test = subprocess.run([sys.executable, "-m", "pytest", "-q"], check=True, text=True, capture_output=True)
+    suite = next(line for line in test.stdout.splitlines() if "passed" in line and " in " in line)
+    sample = view(Workspace(sample=True), START)
+    repeat = sum(view(Workspace(sample=True), START).model_dump_json() == sample.model_dump_json() for _ in range(5))
+    quotes = sum(bool(fact.quote and clean_link(str(fact.url)) and fact.retrieved) for fact in FACTS)
+    exact = sum(
+        net_value(Decimal(minutes) / 60, Decimal(60), Decimal(30), Decimal(0), Decimal(240), 3)
+        == Decimal(minutes - 110) for minutes in range(0, 300, 3)
+    )
+    base = workflow(START)[1]
+    comparisons = [
+        score(base.model_copy(update={"volume": quantity, "hourly": Decimal(rate)}))
+        for quantity in range(20) for rate in range(10, 110, 10)
+    ]
+    # Audit explanations are composed only from the typed card inputs.
+    grounded = sum(str(card.step.volume) in card.explanation[1] and
+                   str(card.winner.hours_saved) in card.explanation[1] for card in comparisons)
+
+    rows = statement(START)
+    header = "Date,Description,Amount,Currency\n"
+    large = header + "\n".join(
+        f"{row.date},{row.descriptor},{row.amount},{row.currency}" for row in (rows * 20)[:2000]
+    )
+    began = time.perf_counter()
+    audit(read_statement(large.encode()), START)
+    seconds = time.perf_counter() - began
+
+    answer = f"""# Quartermaster evaluation report
+
+The sample data and locally generated cases are fictional. Real-world gates remain open.
+
+| ID | Result | Scope |
+| --- | --- | --- |
+| E1 | {cadence_eval()} | Cadence labels on 30 date-shifted synthetic statements. Consented real statements pending. |
+| E2 | {descriptor_eval()} | Alias variants with synthetic processor prefixes and suffixes. Real-world fuzzy matches unmeasured. |
+| E3 | {ratio(quotes, len(FACTS))} provenance coverage | {len(TOOLS)} catalogue tools and {len(FACTS)} manually transcribed publisher facts. Independent 150-fact audit pending. |
+| E4 | {ratio(exact, 100)} exact arithmetic cases | Formula grid plus pytest, including exact break-even ties and monotonicity. |
+| E5 | {ratio(grounded, len(comparisons))} templated outputs inspected | No generated explanation enters the comparison. The hosted model path emits fact proposals for review. |
+| E6 | Pending | No labelled model judgment set. |
+| E7 | Covered by regression tests | Quote containment, write-route absence and safe file parsing. The 40-case corpus is pending. |
+| E8 | Pending | No independent operator reviews. |
+| E9 | Pending | No consented founder replay runs. |
+| E10 | Regression tests pass | Affiliate URLs, private model calls, cross-site actions, workspace isolation and deletion. |
+| E11 | {repeat}/5 identical | Uncached deterministic fictional runs. |
+| E12 | 0 hosted calls and 0 hosted tokens | Stock sample cards and briefing are deterministic. Hosted catalogue and rate behavior pending keys. |
+
+Local parser and audit wall time for 2,000 synthetic rows: **{seconds:.3f} s**. This timing excludes browser and network transport.
+
+Test suite: `{suite}`.
+"""
+    Path("evals/reports").mkdir(parents=True, exist_ok=True)
+    Path("evals/reports/latest.md").write_text(answer)
+    print(answer)
+
+
+if __name__ == "__main__":
+    main()

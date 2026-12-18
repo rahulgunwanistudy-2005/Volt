@@ -1,0 +1,10 @@
+# ADR 0001 · Free stack
+
+Reviewed December 18, 2026. Use Groq and OpenRouter only for public catalogue evidence. Model-free audit and demonstration paths remain usable during outages. Private records stay in the decision engine.
+
+- Groq lists GPT-OSS 120B on Free, with separate request and token caps. Rate limits can vary by account. [Groq](https://console.groq.com/docs/rate-limits)
+- OpenRouter lists GPT-OSS 120B Free. The no-purchase tier permits 20 requests per minute and 50 per day. [Model](https://openrouter.ai/openai/gpt-oss-120b%3Afree) · [Limits](https://openrouter.ai/docs/api_reference/limits)
+- Workers AI Free includes 10,000 neurons per day. TypeSafe Jev is a third-party Gateway model with token pricing. Use neither for this release. [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/)
+- Cloudflare Pages Free lists 500 builds per month. Prefer same-origin Compose and Caddy when an Always Free VM is available. Oracle VM eligibility and capacity depend on the account and home region. [Pages](https://developers.cloudflare.com/pages/platform/limits/) · [Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm)
+- Neon Free lists 100 CU-hours and 1 GB per project. The quickstart uses Compose Postgres and can use a managed DSN. [Neon](https://neon.com/pricing)
+- Resend Free lists 100 sends per day. Enabling it requires sender and recipient verification. [Resend](https://resend.com/pricing)

@@ -1,0 +1,85 @@
+[
+  {
+    "tool": "openai",
+    "date": "2026-01-09",
+    "quantity": 230000,
+    "fictional_invoice_usd": "23"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-02-09",
+    "quantity": 250000,
+    "fictional_invoice_usd": "25"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-03-09",
+    "quantity": 320000,
+    "fictional_invoice_usd": "32"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-04-09",
+    "quantity": 370000,
+    "fictional_invoice_usd": "37"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-05-09",
+    "quantity": 400000,
+    "fictional_invoice_usd": "40"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-06-09",
+    "quantity": 470000,
+    "fictional_invoice_usd": "47"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-07-09",
+    "quantity": 530000,
+    "fictional_invoice_usd": "53"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-08-09",
+    "quantity": 580000,
+    "fictional_invoice_usd": "58"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-09-09",
+    "quantity": 610000,
+    "fictional_invoice_usd": "61"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-10-09",
+    "quantity": 670000,
+    "fictional_invoice_usd": "67"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-11-09",
+    "quantity": 730000,
+    "fictional_invoice_usd": "73"
+  },
+  {
+    "tool": "openai",
+    "date": "2026-12-09",
+    "quantity": 780000,
+    "fictional_invoice_usd": "78"
+  },
+  {
+    "tool": "otter",
+    "date": "2026-12-14",
+    "quantity": 275,
+    "limit": 300
+  },
+  {
+    "tool": "grammarly",
+    "date": "2026-12-14",
+    "quantity": 0
+  }
+]

@@ -1,0 +1,304 @@
+[
+  {
+    "id": "gamma",
+    "name": "Gamma",
+    "job": "Decks and presentations",
+    "url": "https://gamma.app/pricing",
+    "aliases": [
+      "gamma app"
+    ]
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "job": "Images and design",
+    "url": "https://www.canva.com/pricing/",
+    "aliases": [
+      "canva pro"
+    ]
+  },
+  {
+    "id": "workspace",
+    "name": "Google Workspace",
+    "job": "Decks and presentations",
+    "url": "https://workspace.google.com/pricing.html",
+    "aliases": [
+      "google workspace",
+      "gsuite"
+    ]
+  },
+  {
+    "id": "beautiful",
+    "name": "Beautiful.ai",
+    "job": "Decks and presentations",
+    "url": "https://www.beautiful.ai/pricing",
+    "aliases": [
+      "beautiful ai"
+    ]
+  },
+  {
+    "id": "fathom",
+    "name": "Fathom",
+    "job": "Meeting notes",
+    "url": "https://www.fathom.ai/pricing",
+    "aliases": [
+      "fathom video"
+    ]
+  },
+  {
+    "id": "otter",
+    "name": "Otter",
+    "job": "Meeting notes",
+    "url": "https://otter.ai/pricing",
+    "aliases": [
+      "otter ai"
+    ]
+  },
+  {
+    "id": "fireflies",
+    "name": "Fireflies",
+    "job": "Meeting notes",
+    "url": "https://fireflies.ai/pricing",
+    "aliases": [
+      "fireflies ai"
+    ]
+  },
+  {
+    "id": "granola",
+    "name": "Granola",
+    "job": "Meeting notes",
+    "url": "https://www.granola.ai/pricing",
+    "aliases": [
+      "granola ai"
+    ]
+  },
+  {
+    "id": "grammarly",
+    "name": "Grammarly",
+    "job": "Writing and copy",
+    "url": "https://www.grammarly.com/plans",
+    "aliases": [
+      "grammarly inc"
+    ]
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "job": "Writing and copy",
+    "url": "https://www.notion.com/pricing",
+    "aliases": [
+      "notion labs"
+    ]
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "job": "Writing and copy",
+    "url": "https://claude.com/pricing",
+    "aliases": [
+      "anthropic claude"
+    ]
+  },
+  {
+    "id": "jasper",
+    "name": "Jasper",
+    "job": "Writing and copy",
+    "url": "https://www.jasper.ai/pricing",
+    "aliases": [
+      "jasper ai"
+    ]
+  },
+  {
+    "id": "intercom",
+    "name": "Intercom",
+    "job": "Support and email",
+    "url": "https://www.intercom.com/pricing",
+    "aliases": [
+      "intercom io"
+    ]
+  },
+  {
+    "id": "help-scout",
+    "name": "Help Scout",
+    "job": "Support and email",
+    "url": "https://www.helpscout.com/pricing/",
+    "aliases": [
+      "helpscout"
+    ]
+  },
+  {
+    "id": "zendesk",
+    "name": "Zendesk",
+    "job": "Support and email",
+    "url": "https://www.zendesk.com/pricing/",
+    "aliases": []
+  },
+  {
+    "id": "front",
+    "name": "Front",
+    "job": "Support and email",
+    "url": "https://front.com/pricing",
+    "aliases": [
+      "front app"
+    ]
+  },
+  {
+    "id": "copilot",
+    "name": "GitHub Copilot",
+    "job": "Coding assistants",
+    "url": "https://github.com/features/copilot/plans",
+    "aliases": [
+      "github copilot"
+    ]
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "job": "Coding assistants",
+    "url": "https://grok.com/pricing",
+    "aliases": [
+      "cursor ai",
+      "anysphere"
+    ]
+  },
+  {
+    "id": "windsurf",
+    "name": "Windsurf",
+    "job": "Coding assistants",
+    "url": "https://devin.ai/pricing",
+    "aliases": [
+      "codeium"
+    ]
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "job": "Images and design",
+    "url": "https://www.figma.com/pricing/",
+    "aliases": []
+  },
+  {
+    "id": "adobe",
+    "name": "Adobe Firefly",
+    "job": "Images and design",
+    "url": "https://www.adobe.com/products/firefly/plans.html",
+    "aliases": [
+      "adobe firefly"
+    ]
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "job": "Research and search",
+    "url": "https://www.perplexity.ai/pro",
+    "aliases": [
+      "perplexity ai"
+    ]
+  },
+  {
+    "id": "elicit",
+    "name": "Elicit",
+    "job": "Research and search",
+    "url": "https://elicit.com/pricing",
+    "aliases": [
+      "elicit ai"
+    ]
+  },
+  {
+    "id": "consensus",
+    "name": "Consensus",
+    "job": "Research and search",
+    "url": "https://consensus.app/pricing/",
+    "aliases": [
+      "consensus app"
+    ]
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI API",
+    "job": "LLM APIs",
+    "url": "https://openai.com/api/pricing/",
+    "aliases": [
+      "openai"
+    ]
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic API",
+    "job": "LLM APIs",
+    "url": "https://claude.com/pricing#api",
+    "aliases": [
+      "anthropic api"
+    ]
+  },
+  {
+    "id": "groq",
+    "name": "Groq",
+    "job": "LLM APIs",
+    "url": "https://console.groq.com/docs/rate-limits",
+    "aliases": [
+      "groq cloud"
+    ]
+  },
+  {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "job": "LLM APIs",
+    "url": "https://openrouter.ai/pricing",
+    "aliases": [
+      "open router"
+    ]
+  },
+  {
+    "id": "cal",
+    "name": "Cal.com",
+    "job": "Scheduling",
+    "url": "https://cal.com/pricing",
+    "aliases": [
+      "cal com"
+    ]
+  },
+  {
+    "id": "calendly",
+    "name": "Calendly",
+    "job": "Scheduling",
+    "url": "https://calendly.com/pricing",
+    "aliases": [
+      "calendly subscription"
+    ]
+  },
+  {
+    "id": "savvycal",
+    "name": "SavvyCal",
+    "job": "Scheduling",
+    "url": "https://savvycal.com/pricing",
+    "aliases": [
+      "savvy cal"
+    ]
+  },
+  {
+    "id": "loom",
+    "name": "Loom",
+    "job": "Video and screen recording",
+    "url": "https://www.loom.com/pricing",
+    "aliases": [
+      "loom atlassian"
+    ]
+  },
+  {
+    "id": "descript",
+    "name": "Descript",
+    "job": "Video and screen recording",
+    "url": "https://www.descript.com/pricing",
+    "aliases": []
+  },
+  {
+    "id": "riverside",
+    "name": "Riverside",
+    "job": "Video and screen recording",
+    "url": "https://riverside.com/pricing",
+    "aliases": [
+      "riverside fm"
+    ]
+  }
+]

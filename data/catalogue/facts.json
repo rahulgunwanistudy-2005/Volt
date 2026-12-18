@@ -1,0 +1,110 @@
+[
+  {
+    "tool": "gamma",
+    "field": "free_prompt_slide_limit",
+    "value": "10 slides",
+    "quote": "Create up to 10 slides per prompt",
+    "url": "https://gamma.app/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "gamma",
+    "field": "plus_branding",
+    "value": "removal available",
+    "quote": "Remove Gamma branding",
+    "url": "https://gamma.app/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "otter",
+    "field": "basic_monthly_minutes",
+    "value": "300 minutes",
+    "quote": "300 monthly transcription minutes",
+    "url": "https://otter.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "loom",
+    "field": "starter_recording_limit",
+    "value": "5 minutes",
+    "quote": "5 minute screen recordings",
+    "url": "https://www.loom.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "cal",
+    "field": "individual_booking",
+    "value": "unlimited booking templates",
+    "quote": "Unlimited links & calendars",
+    "url": "https://cal.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "claude",
+    "field": "pro_monthly_usd",
+    "value": "20",
+    "quote": "\\$20 if billed monthly.",
+    "url": "https://claude.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "fathom",
+    "field": "recordings",
+    "value": "unlimited meetings",
+    "quote": "Unlimited meetings captured & instant AI summaries",
+    "url": "https://www.fathom.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "grammarly",
+    "field": "free_ai_prompt_limit",
+    "value": "100 prompts / month",
+    "quote": "100 prompts / month",
+    "url": "https://www.grammarly.com/plans",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "copilot",
+    "field": "free_completions",
+    "value": "2,000 completions",
+    "quote": "2,000 completions and access to entry level models per month",
+    "url": "https://github.com/features/copilot/plans",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "intercom",
+    "field": "pricing_structure",
+    "value": "usage charges",
+    "quote": "You pay for what you use (e.g. Fin outcomes, messaging channels)",
+    "url": "https://www.intercom.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "workspace",
+    "field": "business_starter_storage",
+    "value": "30 GB pooled storage per user",
+    "quote": "Business Starter includes 30 GB pooled storage per user",
+    "url": "https://workspace.google.com/pricing.html",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "descript",
+    "field": "hobbyist_media_allowance",
+    "value": "10 media hours / month",
+    "quote": "10 media hours / month",
+    "url": "https://www.descript.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  }
+]
