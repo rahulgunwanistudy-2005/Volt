@@ -57,7 +57,7 @@
 
 <footer class="wrap foot small muted">
   <p>Volt records your decisions. It never buys, cancels, switches or messages anyone, and it takes no affiliate money.</p>
-  <p><a href="/replay/">Replay study</a> · <a href="/api/catalogue">Open catalogue</a> · <a href="https://github.com/rahulgunwanistudy-2005/QuarterMaster">Source</a></p>
+  <p><a href="/replay/">Replay study</a> · <a href="/api/catalogue">Open catalogue</a> · <a href="https://github.com/rahulgunwanistudy-2005/Volt">Source</a></p>
 </footer>
 
 <style>

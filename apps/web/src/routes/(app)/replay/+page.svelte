@@ -106,7 +106,7 @@
     <h2 class="h3">From the command line</h2>
     <div class="stack">
       <pre class="num"><code>PYTHONPATH=packages/engine uv run python -m qm.replay_statement statement.csv --labels outcomes.csv</code></pre>
-      <p class="small muted">The labels file has merchant, outcome and note columns. See the <a href="https://github.com/rahulgunwanistudy-2005/QuarterMaster/blob/main/docs/replay-report.md">replay report</a> for the method.</p>
+      <p class="small muted">The labels file has merchant, outcome and note columns. See the <a href="https://github.com/rahulgunwanistudy-2005/Volt/blob/main/docs/replay-report.md">replay report</a> for the method.</p>
     </div>
   </section>
 </div>

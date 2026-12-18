@@ -91,7 +91,7 @@
     <aside class="help small">
       <h3 class="h4">Where to find the file</h3>
       <p class="muted">Most banks and card providers offer “Download transactions” or “Export to CSV” on the statement page. Choose the widest date range available.</p>
-      <p><a href="https://github.com/rahulgunwanistudy-2005/QuarterMaster/blob/main/docs/recruiting.md">Export guide</a></p>
+      <p><a href="https://github.com/rahulgunwanistudy-2005/Volt/blob/main/docs/recruiting.md">Export guide</a></p>
     </aside>
   </form>
 {:else}

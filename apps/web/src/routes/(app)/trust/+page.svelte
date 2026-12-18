@@ -69,7 +69,7 @@
     <h2 class="h3">No affiliate money</h2>
     <div class="stack">
       <p>Volt earns nothing when you pick a tool. A test in continuous integration fails the build if any outbound link carries a referral or affiliate parameter.</p>
-      <p class="small"><a href="/api/catalogue">Open catalogue as JSON</a> · <a href="/api/catalogue.csv">CSV, CC BY 4.0</a> · <a href="https://github.com/rahulgunwanistudy-2005/QuarterMaster">Source code</a></p>
+      <p class="small"><a href="/api/catalogue">Open catalogue as JSON</a> · <a href="/api/catalogue.csv">CSV, CC BY 4.0</a> · <a href="https://github.com/rahulgunwanistudy-2005/Volt">Source code</a></p>
     </div>
   </section>
 

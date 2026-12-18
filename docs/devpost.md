@@ -26,6 +26,6 @@ Collect consented replay and time-study evidence. Expand sourced plans and test 
 
 ## AI, source and evidence
 
-[Source](https://github.com/rahulgunwanistudy-2005/QuarterMaster) · [Architecture](architecture.md) · [AI disclosure](ai-disclosure.md) · [Human checkpoints](human-judgment.md) · [Responsible AI](responsible-ai.md) · [Time-saved report](time-saved-report.md)
+[Source](https://github.com/rahulgunwanistudy-2005/Volt) · [Architecture](architecture.md) · [AI disclosure](ai-disclosure.md) · [Human checkpoints](human-judgment.md) · [Responsible AI](responsible-ai.md) · [Time-saved report](time-saved-report.md)
 
 Try the [public judging preview](https://quartermaster-ledger.onrender.com/). The free instance may need to wake up. The public video link requires upload.
