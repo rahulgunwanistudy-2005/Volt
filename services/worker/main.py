@@ -8,6 +8,8 @@ from sqlalchemy import text
 
 from services.api.store import Store
 
+from .digest import DigestSettings, deliver
+
 log = structlog.get_logger()
 
 
@@ -15,6 +17,7 @@ async def run() -> None:
     store = Store()
     if store.engine is None:
         raise RuntimeError("Set DATABASE_URL to run the durable worker.")
+    settings = DigestSettings.configured()
     try:
         while True:
             now = datetime.now(UTC)
@@ -24,6 +27,11 @@ async def run() -> None:
                     "INSERT INTO jobs (key,kind,status,available_at) "
                     "VALUES (:key,'retention','ready',:now) ON CONFLICT DO NOTHING"
                 ), {"key": key, "now": now})
+                if settings and now.weekday() == 0 and now.hour >= 8:
+                    await connection.execute(text(
+                        "INSERT INTO jobs (key,kind,status,available_at) "
+                        "VALUES (:key,'digest','ready',:now) ON CONFLICT DO NOTHING"
+                    ), {"key": f"digest:{now:%Y-%m-%d}:{settings.workspace[:12]}", "now": now})
                 item = (await connection.execute(text(
                     "UPDATE jobs SET status='leased', lease_until=:lease, attempts=attempts+1 WHERE key=("
                     "SELECT key FROM jobs WHERE "
@@ -36,6 +44,9 @@ async def run() -> None:
                 try:
                     if item["kind"] == "retention":
                         await store.expire()
+                    elif item["kind"] == "digest":
+                        if settings is not None:
+                            await deliver(store, settings, item["key"], now.date())
                     else:
                         raise ValueError("Unknown job type")
                 except Exception:

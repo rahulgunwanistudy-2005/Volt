@@ -1,6 +1,7 @@
 <script lang="ts">
   import {onMount, tick} from 'svelte';
   import DecisionCard from '../lib/DecisionCard.svelte';
+  import FollowUp from '../lib/FollowUp.svelte';
   import WorkflowForm from '../lib/WorkflowForm.svelte';
   import {api, money, type Catalogue, type Decision, type Kind, type Profile, type Step, type View} from '../lib/model';
   import './app.css';
@@ -10,6 +11,20 @@
   let page = $state<Screen>('Home');
   let workspace = $state<View>();
   let specimen = $state<View>();
+  let marketQuery = $state('');
+  let searchResult = $state<{method:string; tools:Catalogue['tools']}>();
+  let searching = $state(false);
+  async function searchMarket() {
+    searching = true;
+    error = '';
+    try {
+      searchResult = await api('catalogue/search?q=' + encodeURIComponent(marketQuery.trim()));
+    } catch (failure) {
+      error = failure instanceof Error ? failure.message : 'Catalogue search is unavailable.';
+    } finally {
+      searching = false;
+    }
+  }
   let catalogue = $state<Catalogue>();
   let pending = $state(false);
   let error = $state('');
@@ -25,6 +40,22 @@
   let confirmDelete = $state(false);
   let selected = $derived(workspace?.cards.find((card) => card.step.id === cardId) ?? workspace?.cards[0]);
   let specimenCard = $derived(specimen?.cards.find((card) => card.step.id === 'meetings'));
+
+  let connected = $derived(page !== 'Home' && Boolean(workspace));
+  $effect(() => {
+    if (!connected) return;
+    let last: string | undefined;
+    const source = new EventSource('/api/events');
+    source.addEventListener('revision', (event: MessageEvent<string>) => {
+      if (last && last !== event.data && !pending) {
+        void api<View>('workspace').then((value) => {
+          if (!pending && page !== 'Home') workspace = value;
+        }).catch(() => {});
+      }
+      last = event.data;
+    });
+    return () => source.close();
+  });
 
   function theme(value: boolean) {
     dark = value;
@@ -327,6 +358,18 @@
         {#each workspace.market as signal (signal.title + signal.detail)}
           <div class="rule-row"><div><strong>{signal.title}</strong><p>{signal.detail}</p></div><button onclick={() => {cardId = signal.workflow ?? cardId; void go('Today');}}>Review decision</button></div>
         {:else}<p class="lead">There are no relevant market changes in this briefing.</p>{/each}
+        <form class="paper stack" onsubmit={(e) => {e.preventDefault(); void searchMarket();}}>
+          <h3>Find tools for a workflow</h3>
+          <label>Describe the work<input placeholder="Turn customer calls into notes" bind:value={marketQuery} required minlength="2" maxlength="160" /></label>
+          <div><button type="submit" disabled={searching}>{searching ? 'Searching' : 'Find matching tools'}</button></div>
+          {#if searchResult}
+            <p class="footnote" role="status">Search: {searchResult.method === 'BM25 and BGE' ? 'keywords and local BGE embeddings' : 'keywords'}.</p>
+            {#each searchResult.tools as tool (tool.id)}
+              <p class="rule-row"><a href={tool.url} target="_blank" rel="noreferrer">{tool.name}</a><span>{tool.job}
+                {#if !catalogue?.facts.some((fact) => fact.tool === tool.id && fact.field.includes('price') && !fact.stale)}<small class="muted block">Price unverified</small>{/if}</span></p>
+            {:else}<p class="muted">No tools matched. Try a tool name or the type of work.</p>{/each}
+          {/if}
+        </form>
         <h3>Verified catalogue evidence</h3>
         {#each (catalogue?.facts ?? []).filter((fact) => workspace?.cards.some((card) => card.options.some((option) => option.label.toLowerCase().includes(fact.tool)))) as fact (fact.tool + fact.field)}
           <div class="rule-row"><a href={fact.url} rel="noreferrer" target="_blank">{fact.quote}</a><span class="footnote" title={fact.retrieved}>{fact.stale ? 'Refresh needed' : 'Retrieved ' + fact.retrieved}</span></div>
@@ -335,11 +378,9 @@
     {:else if page === 'Decisions'}
       <div class="stack">
         <p class="lead">Gut calls match {workspace.gut_matches} of {Object.keys(workspace.gut).length} current recommendations.</p>
-        {#each workspace.decisions.toReversed() as decision, i (i)}
+        {#each workspace.decisions.toReversed() as decision (decision.id)}
           <div class="rule-row"><div><strong>{decision.action} / {decision.option}</strong><p>{workspace.cards.find((item) => item.step.id === decision.workflow)?.step.title ?? decision.workflow}{decision.reason ? ' · ' + decision.reason : ''}{decision.until ? ' · Review on ' + decision.until : ''}</p></div><time class="numbers">{decision.at}</time></div>
-          {#if decision.action === 'Pilot'}
-            <details><summary>Founder-run pilot scorecard</summary><p>Run the same task both ways. Remove tool names from the two outputs. Ask a reviewer to score accuracy, completeness and fit using the same quality bar. Record the duration and compare before choosing.</p></details>
-          {/if}
+          <FollowUp {decision} {workspace} {pending} save={(path, payload) => execute(() => api<View>(path, 'PUT', payload),undefined,'Follow-up saved.')} />
         {:else}<p class="muted">Open a decision card to record a founder action.</p>{/each}
         <h3>Preferences</h3>
         {#each workspace.preferences as preference (preference.workflow)}

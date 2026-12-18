@@ -7,3 +7,5 @@
 **/build
 study/private
 design/qa
+.embedding-cache
+.catalogue-cache

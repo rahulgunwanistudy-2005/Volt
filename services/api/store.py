@@ -56,6 +56,16 @@ class Store:
             state.state = workspace.model_dump(mode="json")
             state.expires = expires
 
+    async def read(self, token: str) -> Workspace | None:
+        now = datetime.now(UTC)
+        if self.sessions is None:
+            async with self.lock:
+                entry = self.transient.get(token)
+                return entry[1].model_copy(deep=True) if entry is not None and entry[0] > now else None
+        async with self.sessions() as session:
+            state = await session.scalar(select(Row).where(Row.token == token, Row.expires > now))
+            return Workspace.model_validate(state.state) if state is not None else None
+
     async def delete(self, token: str) -> None:
         if self.sessions is None:
             async with self.lock:

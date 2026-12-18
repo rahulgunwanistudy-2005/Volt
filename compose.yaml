@@ -34,6 +34,12 @@ services:
       retries: 3
   worker:
     <<: *runtime
+    environment:
+      DATABASE_URL: postgresql+asyncpg://quartermaster:quartermaster@db:5432/quartermaster
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      DIGEST_FROM: ${DIGEST_FROM:-}
+      DIGEST_TO: ${DIGEST_TO:-}
+      DIGEST_WORKSPACE_KEY: ${DIGEST_WORKSPACE_KEY:-}
     command: ["python", "-m", "services.worker.main"]
     restart: unless-stopped
     depends_on:

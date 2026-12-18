@@ -10,3 +10,5 @@
 Quartermaster keeps a ledger. Founders make purchases, cancellations, account changes and vendor communications.
 
 ![Decision with a changed volume](../design/qa/decision-1440-light.png)
+
+The Decisions screen stores pilot times and blind quality scores. After an adoption reaches 30 or 90 days, enter observed monthly time and spend at the corresponding checkpoint. The fictional clock can advance to each checkpoint.

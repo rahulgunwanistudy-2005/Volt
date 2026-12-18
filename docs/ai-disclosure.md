@@ -13,3 +13,5 @@ Model responses are validated using Pydantic. Hosted providers are blocked from 
 Typed judgment support returns a vote share when a majority answers with an allowed label. Calibrated confidence and evaluation metrics require a labelled holdout set. No confidence percentages are shown for deterministic estimates.
 
 Construction used OpenAI Codex with GPT-6 and web search. Local verification used Python, pytest, Ruff, mypy, TypeScript, Svelte, Vite, Vitest, ESLint and Playwright. See the [building log](ai-assisted-building.md).
+
+The Market search also uses BAAI BGE-small-en-v1.5 embeddings (MIT, local CPU via FastEmbed and ONNX Runtime). It encodes the public catalogue once per process and performs one local embedding call per search. It falls back to BM25 if weights are unavailable. This path does not send queries to Hugging Face or any inference provider. Docker downloads the pinned public weight snapshot at build time. [BGE model card](https://huggingface.co/BAAI/bge-small-en-v1.5)

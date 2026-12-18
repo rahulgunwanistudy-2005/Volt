@@ -31,6 +31,38 @@ class Labelled(BaseModel):
     correct: bool
 
 
+class CalibrationPoint(BaseModel):
+    through: float
+    accuracy: float
+
+
+class Calibration(BaseModel):
+    points: list[CalibrationPoint] = Field(min_length=1)
+
+    def calibrated(self, probability: float) -> float:
+        return next((point.accuracy for point in self.points if probability <= point.through),
+                    self.points[-1].accuracy)
+
+
+def fit_isotonic(dev: list[Labelled]) -> Calibration:
+    if not dev:
+        raise ValueError("A labelled development set is required.")
+    groups: dict[float, list[bool]] = {}
+    for item in dev:
+        groups.setdefault(item.probability, []).append(item.correct)
+    blocks: list[tuple[float, int, int]] = []
+    for upper, labels in sorted(groups.items()):
+        blocks.append((upper, sum(labels), len(labels)))
+        while len(blocks) > 1:
+            _, previous_hits, previous_count = blocks[-2]
+            edge, hits, count = blocks[-1]
+            if previous_hits * count <= hits * previous_count:
+                break
+            blocks[-2:] = [(edge, previous_hits + hits, previous_count + count)]
+    return Calibration(points=[CalibrationPoint(through=edge, accuracy=hits / count)
+                               for edge, hits, count in blocks])
+
+
 def reliability(rows: list[Labelled], bins: int = 10) -> tuple[list[dict[str, float]], float | None]:
     breakdown: list[dict[str, float]] = []
     if not rows:
@@ -44,7 +76,8 @@ def reliability(rows: list[Labelled], bins: int = 10) -> tuple[list[dict[str, fl
     return breakdown, error
 
 
-async def judge(gateway: Gateway, question: Question, evidence: str) -> Judgment:
+async def judge(gateway: Gateway, question: Question, evidence: str,
+                calibration: Calibration | None = None) -> Judgment:
     labels = ["yes", "no"] if question.kind == "boolean" else question.labels
     task = f"Choose an exact label from {labels!r}. Answer only this question: {question.prompt}"
     votes: Counter[str] = Counter()
@@ -56,4 +89,6 @@ async def judge(gateway: Gateway, question: Question, evidence: str) -> Judgment
     winner, count = votes.most_common(1)[0]
     if count < 3:
         raise NeedsReview("No option received a majority of samples.")
-    return Judgment(question=question, answer=winner, raw_probability=count / 5)
+    probability = count / 5
+    return Judgment(question=question, answer=winner, raw_probability=probability,
+                    calibrated_probability=calibration.calibrated(probability) if calibration else None)

@@ -8,8 +8,10 @@ export type Line = {row: number; date: string; descriptor: string; amount: strin
 export type Charge = {key: string; name: string; tool: string | null; match: string; currency: string; monthly: string; cadence: string; renewal: string | null; lines: Line[]};
 export type Signal = {title: string; detail: string; score: number | null; workflow: string | null};
 export type Profile = {name: string; stage: string; team: number; revenue: string; budget: number | null; goal: string; interruptions: number};
-export type Decision = {workflow: string; action: 'Adopt' | 'Pilot' | 'Defer' | 'Reject'; option: Kind; reason: string | null; until: string | null; at: string};
-export type View = {sample: boolean; profile: Profile; audit: {as_of: string; line_count: number; totals: Record<string, string>; charges: Charge[]; findings: {kind: string; title: string; detail: string; keys: string[]}[]}; cards: Card[]; market: Signal[]; brief: Signal[]; interrupts: Signal[]; gut: Record<string, Kind>; gut_matches: number; decisions: Decision[]; preferences: Decision[]; suppressed: string[]; calendar: Record<string, number>};
+export type Decision = {id: string; workflow: string; action: 'Adopt' | 'Pilot' | 'Defer' | 'Reject'; option: Kind; reason: string | null; until: string | null; at: string};
+export type Pilot = {baseline_minutes:number; trial_minutes:number; baseline_quality:number; trial_quality:number; note:string};
+export type Outcome = {decision_id:string; checkpoint:number; monthly_minutes:number; monthly_cost:string; note:string};
+export type View = {sample: boolean; profile: Profile; audit: {as_of: string; line_count: number; totals: Record<string, string>; charges: Charge[]; findings: {kind: string; title: string; detail: string; keys: string[]}[]}; cards: Card[]; market: Signal[]; brief: Signal[]; interrupts: Signal[]; gut: Record<string, Kind>; gut_matches: number; decisions: Decision[]; preferences: Decision[]; pilots: Record<string,Pilot>; outcomes: Outcome[]; suppressed: string[]; calendar: Record<string, number>};
 export type Catalogue = {tools: {id: string; name: string; job: string; url: string}[]; facts: {tool: string; field: string; value: string; url: string; quote: string; retrieved: string; stale: boolean}[]};
 
 export async function api<T>(path: string, method = 'GET', body?: unknown, headers: Record<string,string> = {}): Promise<T> {

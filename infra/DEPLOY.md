@@ -29,4 +29,10 @@ For a free portfolio demo when no VM is available, deploy the Dockerfile as a si
 
 Verify the root, health endpoint, JSON, CSV and a complete sample flow in a fresh browser. Configure a free monitor to report health failures. Add the judging tag after the logged-out verification. Record the exact host and limitations in the submission.
 
-Current status: local built app verified. No public deployment or uptime monitor has been configured in this workspace.
+The [public Render preview](https://quartermaster-ledger.onrender.com/) uses the free single-container configuration. Compose was validated against an isolated Postgres instance locally. An external uptime monitor is pending.
+
+## Opt-in founder email
+
+The Compose worker can send one Monday brief per configured workspace to its founder using Resend Free. Set `RESEND_API_KEY`, a verified `DIGEST_FROM`, the consenting founder's `DIGEST_TO`, and their `DIGEST_WORKSPACE_KEY` from `/api/workspace/digest-key` opened in the founder's session. The key identifies a workspace for delivery and cannot log in. The worker schedules Monday 08:00 UTC or later and sends only if that workspace is still active at delivery. It uses a durable job key and a Resend idempotency key. Leave these settings empty to disable delivery. The live free preview has no email credentials. [Resend free limits](https://resend.com/pricing)
+
+The Docker build includes the pinned BGE embeddings model. For non-Docker development, install with `uv sync --extra semantic`, prime the model with `PYTHONPATH=packages/engine uv run python -m qm.retrieval`, then set `SEMANTIC_ENABLED=1` when starting the API. Search otherwise uses BM25.

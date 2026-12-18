@@ -28,4 +28,4 @@ Collect consented replay and time-study evidence. Expand sourced plans and test 
 
 [Source](https://github.com/rahulgunwanistudy-2005/QuarterMaster) · [Architecture](architecture.md) · [AI disclosure](ai-disclosure.md) · [Human checkpoints](human-judgment.md) · [Responsible AI](responsible-ai.md) · [Time-saved report](time-saved-report.md)
 
-Public judging URL and public video require deployment and upload. This copy describes the verified local build.
+Try the [public judging preview](https://quartermaster-ledger.onrender.com/). The free instance may need to wake up. The public video link requires upload.

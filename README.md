@@ -6,6 +6,8 @@ Quartermaster audits a founder’s AI subscriptions and compares five ways to do
 
 ## Try it
 
+[Open the free public preview](https://quartermaster-ledger.onrender.com/). The first request may wake the service.
+
 ```sh
 docker compose up --build
 ```
@@ -24,7 +26,7 @@ PYTHONPATH=packages/engine uv run python -m qm.replay study/private/anonymous-in
 uv run python study/analyse.py study/raw.csv
 ```
 
-The catalogue is available locally at [JSON](http://localhost:8080/api/catalogue) and [CSV](http://localhost:8080/api/catalogue.csv). The read-only MCP transport is `PYTHONPATH=packages/engine uv run python -m services.api.mcp`. The refresh command `PYTHONPATH=packages/engine uv run python -m qm.catalogue_cli --tool gamma` writes source-review proposals under `.catalogue-cache/`. Catalogue metadata and factual values are available under CC BY 4.0. Third-party quoted source text remains subject to its publisher’s terms.
+The public catalogue is available as [JSON](https://quartermaster-ledger.onrender.com/api/catalogue) and [CSV](https://quartermaster-ledger.onrender.com/api/catalogue.csv). The read-only MCP transport is `PYTHONPATH=packages/engine uv run python -m services.api.mcp`. The refresh command `PYTHONPATH=packages/engine uv run python -m qm.catalogue_cli --tool gamma` writes source-review proposals under `.catalogue-cache/`. Catalogue metadata and factual values are available under CC BY 4.0. Third-party quoted source text remains subject to its publisher’s terms.
 
 ## Evidence and submission
 

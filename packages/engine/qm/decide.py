@@ -81,7 +81,7 @@ def first_better_volume(winner: Candidate, challenger: Candidate, step: Step) ->
 
 
 def score(step: Step) -> Card:
-    candidates = {item.kind: item for item in step.alternatives if item.kind not in ("Keep", "By hand")}
+    candidates: dict[Kind, Candidate] = {item.kind: item for item in step.alternatives if item.kind not in ("Keep", "By hand")}
     candidates["Keep"] = step.current.model_copy(update={"kind": "Keep", "switching": ZERO})
     candidates["By hand"] = step.hand.model_copy(update={"kind": "By hand"})
     options: list[Option] = []

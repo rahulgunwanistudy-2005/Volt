@@ -106,5 +106,68 @@
     "url": "https://www.descript.com/pricing",
     "retrieved": "2026-12-18",
     "refresh_days": 7
+  },
+  {
+    "tool": "beautiful",
+    "field": "pro_slide_limit",
+    "value": "unlimited slides",
+    "quote": "including unlimited slides, AI-powered content generation, PowerPoint import/export",
+    "url": "https://www.beautiful.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "fireflies",
+    "field": "paid_transcription",
+    "value": "Unlimited transcription",
+    "quote": "Unlimited transcription",
+    "url": "https://fireflies.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "granola",
+    "field": "business_price_usd_per_user",
+    "value": "14",
+    "quote": "The Business plan is $14 per user per month and adds unlimited meeting history",
+    "url": "https://www.granola.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "jasper",
+    "field": "writing_feature",
+    "value": "Brand Voice",
+    "quote": "Brand Voice",
+    "url": "https://www.jasper.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "help-scout",
+    "field": "drafting_feature",
+    "value": "AI Drafts",
+    "quote": "AI Drafts",
+    "url": "https://www.helpscout.com/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "zendesk",
+    "field": "support_plan",
+    "value": "Support Team",
+    "quote": "Support Team",
+    "url": "https://www.zendesk.com/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
+  },
+  {
+    "tool": "front",
+    "field": "ticketing_feature",
+    "value": "Shared inbox and ticketing",
+    "quote": "Shared inbox and ticketing",
+    "url": "https://front.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7
   }
 ]

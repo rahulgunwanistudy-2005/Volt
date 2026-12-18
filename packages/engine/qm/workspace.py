@@ -1,7 +1,9 @@
 """Founder checkpoints and scheduled briefing state."""
 
 from datetime import date, timedelta
+from decimal import Decimal
 from typing import Literal
+from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
@@ -32,9 +34,27 @@ class Action(BaseModel):
 
 
 class Decision(Action):
+    id: str = Field(default_factory=lambda: str(uuid4()))
     at: date
     volume: int
     next_volume: int | None = None
+
+
+class PilotResult(BaseModel):
+    decision_id: str
+    baseline_minutes: int = Field(ge=0, le=60000)
+    trial_minutes: int = Field(ge=0, le=60000)
+    baseline_quality: int = Field(ge=1, le=3)
+    trial_quality: int = Field(ge=1, le=3)
+    note: str = Field(default="", max_length=300)
+
+
+class Outcome(BaseModel):
+    decision_id: str
+    checkpoint: Literal[30, 90]
+    monthly_minutes: int = Field(ge=0, le=10000000)
+    monthly_cost: Decimal = Field(ge=0, le=1000000)
+    note: str = Field(default="", max_length=300)
 
 
 class TaskEntry(BaseModel):
@@ -55,6 +75,8 @@ class Workspace(BaseModel):
     steps: list[Step] = Field(default_factory=list)
     gut: dict[str, Kind] = Field(default_factory=dict)
     decisions: list[Decision] = Field(default_factory=list)
+    pilots: dict[str, PilotResult] = Field(default_factory=dict)
+    outcomes: list[Outcome] = Field(default_factory=list)
     dismissed_preferences: set[str] = Field(default_factory=set)
 
 
@@ -77,6 +99,8 @@ class View(BaseModel):
     gut_matches: int
     decisions: list[Decision]
     preferences: list[Decision]
+    pilots: dict[str, PilotResult]
+    outcomes: list[Outcome]
     suppressed: list[str]
     calendar: dict[str, int]
 
@@ -127,10 +151,12 @@ def view(ws: Workspace, today: date) -> View:
     for decision in latest.values():
         if decision.action == "Adopt":
             days = (as_of - decision.at).days
-            if days >= 30:
-                checkpoint = 90 if days >= 90 else 30
-                signals.append(Signal(title=f"{checkpoint}-day outcome check", detail=f"Record actual time and spend for {decision.workflow}.",
-                                      score=None, workflow=decision.workflow))
+            verified = {(outcome.decision_id, outcome.checkpoint) for outcome in ws.outcomes}
+            for checkpoint in (30, 90):
+                if days >= checkpoint and (decision.id, checkpoint) not in verified:
+                    signals.append(Signal(title=f"{checkpoint}-day outcome check",
+                                          detail=f"Record actual time and spend for {decision.workflow}.",
+                                          score=None, workflow=decision.workflow))
     market: list[Signal] = []
     if ws.sample and LAUNCH <= as_of < LAUNCH + timedelta(days=30):
         launch = Signal(title="New Canva pitch workflow", detail="Fictional launch. Review the investor deck comparison.",
@@ -144,4 +170,5 @@ def view(ws: Workspace, today: date) -> View:
     return View(sample=ws.sample, profile=ws.profile, audit=analysis, cards=cards, market=market,
                 brief=[item for item in ranked if item not in interruptions], interrupts=interruptions,
                 gut=ws.gut, gut_matches=sum(ws.gut.get(card.step.id) == card.winner.kind for card in cards),
-                decisions=ws.decisions, preferences=preferences, suppressed=sorted(suppressed), calendar=ws.calendar)
+                decisions=ws.decisions, preferences=preferences, pilots=ws.pilots, outcomes=ws.outcomes,
+                suppressed=sorted(suppressed), calendar=ws.calendar)

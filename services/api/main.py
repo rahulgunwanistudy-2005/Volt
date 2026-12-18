@@ -4,14 +4,16 @@ import json
 import os
 import re
 import secrets
+from collections import OrderedDict
 from contextlib import asynccontextmanager
 from datetime import timedelta
 from hashlib import sha256
+from time import monotonic
 from typing import Literal
 from urllib.parse import unquote
 
-from fastapi import FastAPI, HTTPException, Request, Response
-from fastapi.responses import StreamingResponse
+from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ValidationError
 from qm.catalogue import FACTS, TOOLS, export_csv
 from qm.clock import SystemClock
@@ -20,8 +22,20 @@ from qm.explain import Explanation, explain
 from qm.ingest import Mapping, ParseError, read_statement
 from qm.inputs import calendar_summary, usage_records
 from qm.llm import Gateway
+from qm.retrieval import SearchResult, search
 from qm.sample import PROFILE, START
-from qm.workspace import Action, Decision, Profile, TaskEntry, View, Workspace, current_steps, view
+from qm.workspace import (
+    Action,
+    Decision,
+    Outcome,
+    PilotResult,
+    Profile,
+    TaskEntry,
+    View,
+    Workspace,
+    current_steps,
+    view,
+)
 from sqlalchemy import text
 
 from .store import Store
@@ -31,6 +45,7 @@ MAX_UPLOAD = 2 * 1024 * 1024
 store = Store()
 clock = SystemClock()
 gateway = Gateway()
+requests: OrderedDict[tuple[str, str], tuple[int, int]] = OrderedDict()
 
 
 @asynccontextmanager
@@ -47,6 +62,20 @@ app = FastAPI(title="Quartermaster", lifespan=lifespan)
 async def protect_workspace(request: Request, call_next):
     if request.method not in {"GET", "HEAD", "OPTIONS"} and request.headers.get("sec-fetch-site") == "cross-site":
         return Response(status_code=403)
+    path = request.url.path
+    if path.startswith("/api/") and path != "/api/health":
+        costly = path.startswith(("/api/workspace/upload/", "/api/workspace/explain/", "/api/catalogue/search"))
+        bucket = "costly" if costly else "api"
+        key = (request.client.host if request.client else "unknown", bucket)
+        minute = int(monotonic() // 60)
+        last, count = requests.pop(key, (minute, 0))
+        count = count + 1 if last == minute else 1
+        requests[key] = minute, count
+        if len(requests) > 4096:
+            requests.popitem(last=False)
+        if count > (30 if costly else 180):
+            return JSONResponse({"detail": "Too many requests. Try again in a minute."}, status_code=429,
+                                headers={"Retry-After": "60"})
     response = await call_next(request)
     if request.url.path.startswith(("/api/workspace", "/api/events")):
         response.headers["Cache-Control"] = "no-store"
@@ -81,6 +110,11 @@ def catalogue() -> dict:
     today = clock.today()
     return {"license": "CC BY 4.0", "as_of": today, "tools": list(TOOLS.values()),
             "facts": [fact.model_dump() | {"stale": fact.stale(today)} for fact in FACTS]}
+
+
+@app.get("/api/catalogue/search")
+def search_catalogue(q: str = Query(min_length=2, max_length=160)) -> SearchResult:
+    return search(q, semantic=os.getenv("SEMANTIC_ENABLED") == "1")
 
 
 @app.get("/api/catalogue.csv")
@@ -258,6 +292,28 @@ async def decide(request: Request, response: Response, data: Action) -> View:
         return view(ws, clock.today())
 
 
+@app.put("/api/workspace/pilot")
+async def save_pilot(request: Request, response: Response, result: PilotResult) -> View:
+    async with store.edit(session_key(request, response)) as ws:
+        if not any(item.id == result.decision_id and item.action == "Pilot" for item in ws.decisions):
+            raise HTTPException(404, "Pilot decision not found.")
+        ws.pilots[result.decision_id] = result
+        return view(ws, clock.today())
+
+
+@app.put("/api/workspace/outcome")
+async def save_outcome(request: Request, response: Response, outcome: Outcome) -> View:
+    async with store.edit(session_key(request, response)) as ws:
+        item = next((d for d in ws.decisions if d.id == outcome.decision_id and d.action == "Adopt"), None)
+        today = ws.clock if ws.sample else clock.today()
+        if item is None or (today - item.at).days < outcome.checkpoint:
+            raise HTTPException(409, "The adoption outcome checkpoint is not due.")
+        ws.outcomes = [old for old in ws.outcomes
+                       if (old.decision_id, old.checkpoint) != (outcome.decision_id, outcome.checkpoint)]
+        ws.outcomes.append(outcome)
+        return view(ws, clock.today())
+
+
 @app.delete("/api/workspace/preference/{workflow}")
 async def remove_preference(request: Request, response: Response, workflow: str) -> View:
     async with store.edit(session_key(request, response)) as ws:
@@ -276,6 +332,11 @@ async def explanation(request: Request, response: Response, workflow: str) -> Ex
     return await explain(card, gateway)
 
 
+@app.get("/api/workspace/digest-key")
+def digest_key(request: Request, response: Response) -> dict[str, str]:
+    return {"key": session_key(request, response)}
+
+
 @app.get("/api/events")
 async def events(request: Request):
     async def stream():
@@ -289,8 +350,10 @@ async def events(request: Request):
         for _ in range(15):
             if await request.is_disconnected():
                 return
-            async with store.edit(key) as ws:
-                fingerprint = sha256(ws.model_dump_json().encode()).hexdigest()
+            ws = await store.read(key)
+            if ws is None:
+                return
+            fingerprint = sha256(ws.model_dump_json().encode()).hexdigest()
             if fingerprint != last:
                 last = fingerprint
                 yield f"event: revision\ndata: {json.dumps(fingerprint)}\n\n"

@@ -34,10 +34,13 @@ class Fact(BaseModel):
 
 
 def clean_link(url: str) -> bool:
-    parsed = urlsplit(url)
+    try:
+        parsed = urlsplit(url)
+        host = parsed.hostname or ""
+    except ValueError:
+        return False
     bad_keys = {"ref", "referrer", "refer", "referral", "via", "aff", "affid", "affiliate", "tag", "irclickid"}
     bad_hosts = {"partnerstack.com", "impact.com", "cj.com", "linksynergy.com", "awin1.com", "shareasale.com"}
-    host = parsed.hostname or ""
     return (
         parsed.scheme == "https" and bool(host) and not parsed.username and not parsed.password
         and all(host != bad and not host.endswith("." + bad) for bad in bad_hosts)
