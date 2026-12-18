@@ -12,7 +12,12 @@ export type Decision = {id: string; workflow: string; action: 'Adopt' | 'Pilot' 
 export type Pilot = {baseline_minutes:number; trial_minutes:number; baseline_quality:number; trial_quality:number; note:string};
 export type Outcome = {decision_id:string; checkpoint:number; monthly_minutes:number; monthly_cost:string; note:string};
 export type View = {sample: boolean; profile: Profile; audit: {as_of: string; line_count: number; totals: Record<string, string>; charges: Charge[]; findings: {kind: string; title: string; detail: string; keys: string[]}[]}; cards: Card[]; market: Signal[]; brief: Signal[]; interrupts: Signal[]; gut: Record<string, Kind>; gut_matches: number; decisions: Decision[]; preferences: Decision[]; pilots: Record<string,Pilot>; outcomes: Outcome[]; suppressed: string[]; calendar: Record<string, number>};
-export type Catalogue = {tools: {id: string; name: string; job: string; url: string}[]; facts: {tool: string; field: string; value: string; url: string; quote: string; retrieved: string; stale: boolean}[]};
+export type Fact = {tool: string; field: string; value: string; url: string; quote: string; retrieved: string; stale: boolean};
+export type Catalogue = {tools: {id: string; name: string; job: string; url: string}[]; facts: Fact[]};
+export type Bin = {count: number; confidence: number; accuracy: number};
+export type Calibration = {model: string; provider: string; calls: number; questions: number; dev: number; holdout: number;
+  accuracy: number; abstention_rate: number; ece_before: number; ece_after: number; before: Bin[]; after: Bin[]};
+export type Evidence = {generated: string; tests: string; evals: {id: string; result: string; scope: string}[]; calibration: Calibration | null};
 
 export async function api<T>(path: string, method = 'GET', body?: unknown, headers: Record<string,string> = {}): Promise<T> {
   const isFile = body instanceof Blob;
@@ -46,4 +51,27 @@ export function compare(card: Card, hourly: number, volume: number, quality: num
   });
   const eligible = options.filter((o) => !o.blocked && o.value !== null).sort((a, b) => Number(b.value) - Number(a.value));
   return {options, winner: eligible[0] ?? options[0], alternative: eligible[1]};
+}
+
+export function shortDate(iso: string) {
+  return new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(iso + 'T00:00:00Z'));
+}
+
+export function formula(card: Card, option: Option, hourly: number) {
+  if (option.value === null) return 'No estimate to compare.';
+  return `${Number(option.hours_saved).toFixed(2)} h saved × ${money(hourly)}/h − (${money(option.cost ?? 0)} − ${money(card.step.current.cost)}) new spend − ${money(option.switching ?? 0)} switching ÷ ${card.step.payback} months`;
+}
+
+/** Net monthly value of each eligible option at every volume, for the break-even chart. */
+export function curves(card: Card, hourly: number, quality: number, maxVolume: number) {
+  const series = new Map<Kind, {volume: number; value: number}[]>();
+  for (let volume = 0; volume <= maxVolume; volume++) {
+    for (const option of compare(card, hourly, volume, quality).options) {
+      if (option.blocked || option.value === null) continue;
+      const points = series.get(option.kind) ?? [];
+      points.push({volume, value: Number(option.value)});
+      series.set(option.kind, points);
+    }
+  }
+  return series;
 }

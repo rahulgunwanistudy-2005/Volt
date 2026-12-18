@@ -18,19 +18,19 @@
 </script>
 
 {#if decision.action === 'Pilot'}
-  <details>
+  <details class="disclose">
     <summary>Founder-run pilot scorecard</summary>
     <p>Run the same task both ways. Remove the tool names before asking a reviewer to score each output.</p>
-    <form class="stack mt-3 mb-4" onsubmit={(e) => formData(e,'pilot')}>
-      <div class="form-grid">
-        <label>Current minutes<input type="number" name="baseline_minutes" min="0" max="60000" required value={result?.baseline_minutes ?? ''} /></label>
-        <label>Pilot minutes<input type="number" name="trial_minutes" min="0" max="60000" required value={result?.trial_minutes ?? ''} /></label>
-        <label>Current quality (1–3)<input type="number" name="baseline_quality" min="1" max="3" required value={result?.baseline_quality ?? ''} /></label>
-        <label>Pilot quality (1–3)<input type="number" name="trial_quality" min="1" max="3" required value={result?.trial_quality ?? ''} /></label>
+    <form class="stack pad" onsubmit={(e) => formData(e,'pilot')}>
+      <div class="grid-form">
+        <label class="field">Current minutes<input type="number" name="baseline_minutes" min="0" max="60000" required value={result?.baseline_minutes ?? ''} /></label>
+        <label class="field">Pilot minutes<input type="number" name="trial_minutes" min="0" max="60000" required value={result?.trial_minutes ?? ''} /></label>
+        <label class="field">Current quality (1–3)<input type="number" name="baseline_quality" min="1" max="3" required value={result?.baseline_quality ?? ''} /></label>
+        <label class="field">Pilot quality (1–3)<input type="number" name="trial_quality" min="1" max="3" required value={result?.trial_quality ?? ''} /></label>
       </div>
-      <label>Reviewer note<textarea name="note" maxlength="300" value={result?.note ?? ''}></textarea></label>
-      <div class="actions"><button disabled={pending} type="submit">Save pilot scorecard</button>
-        {#if result}<span class="footnote">Time change: {result.baseline_minutes - result.trial_minutes} min saved per task.</span>{/if}
+      <label class="field">Reviewer note<textarea name="note" maxlength="300" value={result?.note ?? ''}></textarea></label>
+      <div class="row"><button class="btn" disabled={pending} type="submit">Save pilot scorecard</button>
+        {#if result}<span class="small muted">Time change: {result.baseline_minutes - result.trial_minutes} min saved per task.</span>{/if}
       </div>
     </form>
   </details>
@@ -38,18 +38,22 @@
   {#each ([30, 90] as const) as checkpoint (checkpoint)}
     {@const outcome = workspace.outcomes?.find((item) => item.decision_id === decision.id && item.checkpoint === checkpoint)}
     {#if checkpoint <= days}
-      <details>
+      <details class="disclose">
         <summary>{checkpoint}-day outcome{outcome ? ' · recorded' : ' · due'}</summary>
-        <form class="stack mt-3 mb-4" onsubmit={(e) => formData(e,'outcome')}>
+        <form class="stack pad" onsubmit={(e) => formData(e,'outcome')}>
           <input type="hidden" name="checkpoint" value={checkpoint} />
-          <div class="form-grid">
-            <label>Measured monthly minutes<input type="number" min="0" max="10000000" name="monthly_minutes" value={outcome?.monthly_minutes ?? ''} required /></label>
-            <label>Actual monthly cost (USD)<input type="number" min="0" max="1000000" step="0.01" name="monthly_cost" value={outcome?.monthly_cost ?? ''} required /></label>
+          <div class="grid-form">
+            <label class="field">Measured monthly minutes<input type="number" min="0" max="10000000" name="monthly_minutes" value={outcome?.monthly_minutes ?? ''} required /></label>
+            <label class="field">Actual monthly cost (USD)<input type="number" min="0" max="1000000" step="0.01" name="monthly_cost" value={outcome?.monthly_cost ?? ''} required /></label>
           </div>
-          <label>Outcome note<textarea name="note" value={outcome?.note ?? ''} maxlength="300"></textarea></label>
-          <div class="actions"><button disabled={pending} type="submit">Save outcome</button>{#if outcome}<span class="footnote">{outcome.monthly_minutes} minutes and {money(outcome.monthly_cost)} per month.</span>{/if}</div>
+          <label class="field">Outcome note<textarea name="note" value={outcome?.note ?? ''} maxlength="300"></textarea></label>
+          <div class="row"><button class="btn" disabled={pending} type="submit">Save outcome</button>{#if outcome}<span class="small muted">{outcome.monthly_minutes} minutes and {money(outcome.monthly_cost)} per month.</span>{/if}</div>
         </form>
       </details>
     {/if}
   {/each}
 {/if}
+
+<style>
+  .pad { padding-bottom: 18px; }
+</style>
