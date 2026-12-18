@@ -84,6 +84,27 @@ def upload(page: Page) -> None:
     expect(page.get_by_role("heading", name="Write customer notes")).to_be_visible()
 
 
+def replay(page: Page) -> None:
+    import sys
+    sys.path.insert(0, "packages/engine")
+    from datetime import timedelta
+
+    from qm.sample import START, statement
+    cutoff = START - timedelta(days=100)
+    rows = [line for line in statement(START) if not (line.descriptor == "OTTER AI" and line.date > cutoff)]
+    csv = "Date,Description,Amount\n" + "\n".join(f"{r.date},{r.descriptor},{r.amount}" for r in rows)
+    page.goto(BASE + "/replay/", wait_until="networkidle")
+    page.get_by_label("Statement CSV").set_input_files({"name": "lumen.csv", "mimeType": "text/csv", "buffer": csv.encode()})
+    page.get_by_label("Replay from").fill(cutoff.isoformat())
+    page.get_by_role("button", name="Run the replay").click()
+    score = page.get_by_label("Replay score")
+    expect(score).to_contain_text("Hits1")
+    page.get_by_label("What happened to Otter").select_option("unrelated")
+    page.get_by_role("button", name="Confirm outcomes and rescore").click()
+    expect(score).to_contain_text("Hits0")
+    expect(page.get_by_text("All outcomes confirmed by you.")).to_be_visible()
+
+
 def main() -> None:
     with sync_playwright() as runner:
         channel = os.getenv("QM_BROWSER_CHANNEL")  # e.g. "chrome" to reuse a local install
@@ -97,8 +118,9 @@ def main() -> None:
                 assert not errors, errors
                 page.close()
         upload(browser.new_page())
+        replay(browser.new_page())
         browser.close()
-    print("4 responsive sample flows and 1 uploaded statement flow passed.")
+    print("4 responsive sample flows, 1 uploaded statement flow and 1 replay flow passed.")
 
 
 if __name__ == "__main__":

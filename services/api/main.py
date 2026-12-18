@@ -6,7 +6,7 @@ import re
 import secrets
 from collections import OrderedDict
 from contextlib import asynccontextmanager
-from datetime import timedelta
+from datetime import date, timedelta
 from hashlib import sha256
 from pathlib import Path
 from time import monotonic
@@ -24,6 +24,8 @@ from qm.explain import Explanation, explain
 from qm.ingest import Mapping, ParseError, read_statement
 from qm.inputs import calendar_summary, usage_records
 from qm.llm import Gateway
+from qm.replay_statement import Outcome as ReplayOutcome
+from qm.replay_statement import ReplayResult, replay
 from qm.retrieval import SearchResult, search
 from qm.sample import PROFILE, START
 from qm.triggers import StageChange
@@ -228,6 +230,32 @@ async def upload(
 class Merchant(BaseModel):
     key: str
     tool: str | None
+
+
+class ReplayLabels(BaseModel):
+    labels: dict[str, tuple[ReplayOutcome, str]] = {}
+
+
+@app.post("/api/replay")
+async def replay_statement(request: Request, cutoff: date | None = None) -> ReplayResult:
+    """Replay the audit on an uploaded statement. Nothing is stored; the result goes back to the founder only."""
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body) + len(chunk) > MAX_UPLOAD:
+            raise HTTPException(413, "Choose a file under 2 MB.")
+        body.extend(chunk)
+    raw_labels = unquote(request.headers.get("x-replay-labels", ""))
+    try:
+        lines = read_statement(bytes(body))
+        labels = ReplayLabels.model_validate_json(raw_labels).labels if raw_labels else {}
+        point = cutoff or max(line.date for line in lines) - timedelta(days=120)
+        return replay(lines, point, labels={key.casefold(): value for key, value in labels.items()})
+    except ParseError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ValidationError as exc:
+        raise HTTPException(422, "Check the confirmed outcomes.") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 @app.put("/api/workspace/mapping")

@@ -76,3 +76,10 @@ export function curves(card: Card, hourly: number, quality: number, maxVolume: n
   }
   return series;
 }
+
+export type ReplayOutcome = 'stopped' | 'changed price' | 'kept' | 'unrelated';
+export type ReplayResult = {participant: string; cutoff: string; through: string; statement_rows: number; hits: number;
+  false_alarms: number; misses: number; hit_rate: number | null; unconfirmed: number; missed: string[];
+  flags: {kind: string; title: string; detail: string; keys: string[]; result: 'hit' | 'false alarm'}[];
+  observed: {key: string; name: string; outcome: ReplayOutcome; inferred: ReplayOutcome; confirmed: boolean; last_charge: string;
+    before: string; after: string | null; note: string}[]};
