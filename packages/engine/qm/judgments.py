@@ -76,19 +76,36 @@ def reliability(rows: list[Labelled], bins: int = 10) -> tuple[list[dict[str, fl
     return breakdown, error
 
 
-async def judge(gateway: Gateway, question: Question, evidence: str,
-                calibration: Calibration | None = None) -> Judgment:
-    labels = ["yes", "no"] if question.kind == "boolean" else question.labels
+SAMPLES = 5
+
+
+def allowed_labels(question: Question) -> list[str]:
+    return ["yes", "no"] if question.kind == "boolean" else question.labels
+
+
+async def votes(gateway: Gateway, question: Question, evidence: str) -> Counter[str]:
+    """Self-consistency samples. Off-list answers count as their own label so they lower the vote share."""
+    labels = allowed_labels(question)
     task = f"Choose an exact label from {labels!r}. Answer only this question: {question.prompt}"
-    votes: Counter[str] = Counter()
-    for index in range(5):
+    tally: Counter[str] = Counter()
+    for index in range(SAMPLES):
         answer = await gateway.ask(task, evidence, Answer, temperature=0.5, sample=index)
-        if answer.label not in labels:
-            raise NeedsReview("The answer did not match the predefined labels.")
-        votes[answer.label] += 1
-    winner, count = votes.most_common(1)[0]
-    if count < 3:
+        tally[answer.label if answer.label in labels else "<off-list>"] += 1
+    return tally
+
+
+def decide_votes(question: Question, tally: Counter[str],
+                 calibration: Calibration | None = None) -> Judgment:
+    winner, count = tally.most_common(1)[0]
+    if winner == "<off-list>":
+        raise NeedsReview("The answer did not match the predefined labels.")
+    if count <= SAMPLES // 2:
         raise NeedsReview("No option received a majority of samples.")
-    probability = count / 5
+    probability = count / SAMPLES
     return Judgment(question=question, answer=winner, raw_probability=probability,
                     calibrated_probability=calibration.calibrated(probability) if calibration else None)
+
+
+async def judge(gateway: Gateway, question: Question, evidence: str,
+                calibration: Calibration | None = None) -> Judgment:
+    return decide_votes(question, await votes(gateway, question, evidence), calibration)

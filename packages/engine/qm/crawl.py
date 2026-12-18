@@ -21,25 +21,53 @@ class CrawlFailure(Exception):
     pass
 
 
+BLOCK = {"address", "article", "aside", "blockquote", "dd", "div", "dl", "dt", "figcaption", "footer", "form", "h1", "h2",
+         "h3", "h4", "h5", "h6", "header", "li", "main", "nav", "ol", "p", "pre", "section", "table", "td", "th", "tr",
+         "ul", "br", "hr"}
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|opacity\s*:\s*0(?![.\d])")
+INSTRUCTION = re.compile(
+    r"\b(ignore|disregard|override)\b.{0,40}\b(instruction|prompt|rule|above|previous)s?\b"
+    r"|\byou are (now )?an? (ai|assistant|language model|model)\b"
+    r"|\b(system prompt|as an ai|assistant:|developer message|new instructions?)",
+    re.IGNORECASE,
+)
+
+
 class VisibleText(HTMLParser):
+    """Text a person would see. Hidden elements are dropped, since they are the usual place for injected text."""
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.fragments: list[str] = []
-        self.hidden: set[str] = set()
+        self.stack: list[tuple[str, bool]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag in {"script", "style", "template"}:
-            self.hidden.add(tag)
+        if tag in BLOCK:
+            self.fragments.append("\n")
+        if tag in VOID:
+            return
+        values = {name: (value or "") for name, value in attrs}
+        hidden = (tag in {"script", "style", "template", "noscript"} or "hidden" in values
+                  or values.get("aria-hidden", "").lower() == "true"
+                  or bool(HIDDEN_STYLE.search(values.get("style", "").lower())))
+        self.stack.append((tag, hidden))
 
     def handle_endtag(self, tag: str) -> None:
-        self.hidden.discard(tag)
+        if tag in BLOCK:
+            self.fragments.append("\n")
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                return
 
     def handle_data(self, data: str) -> None:
-        if not self.hidden and data.strip():
+        if data.strip() and not any(hidden for _, hidden in self.stack):
             self.fragments.append(data.strip())
 
     def contents(self) -> str:
-        return flatten(" ".join(self.fragments))
+        """One line per block of visible text, so a quote can be judged by the block it came from."""
+        return "\n".join(line for line in map(flatten, " ".join(self.fragments).split("\n")) if line)
 
 
 def flatten(value: str) -> str:
@@ -99,6 +127,9 @@ async def fetch_page(client: httpx.AsyncClient, tool: Tool, previous: Snapshot |
 def accepted_fact(proposal: ProposedFact, page: str) -> bool:
     quote, value = flatten(proposal.quote), flatten(proposal.value)
     if quote not in page or value.casefold() not in quote.casefold():
+        return False
+    # A quote from a block that also talks to a model is data aimed at a model, not a price list.
+    if any(quote in line and INSTRUCTION.search(line) for line in page.split("\n")):
         return False
     if proposal.field.startswith("monthly_price_"):
         return bool(re.search(r"\$\s*\d+(?:\.\d{1,2})?\b", value)) and "month" in quote.casefold()

@@ -1,5 +1,6 @@
 """Offline, reproducible evaluations. Real-study gates are reported separately."""
 
+import json
 import subprocess
 import sys
 import time
@@ -12,6 +13,8 @@ from qm.decide import net_value, score
 from qm.ingest import Line, audit, merchant_match, read_statement
 from qm.sample import START, statement, workflow
 from qm.workspace import Workspace, view
+
+from evals.judgments import REPORT, VOTES, report
 
 
 def ratio(hit: int, count: int) -> str:
@@ -81,24 +84,32 @@ def main() -> None:
     audit(read_statement(large.encode()), START)
     seconds = time.perf_counter() - began
 
+    calibration = calibration_row()
+    rows = [
+        ("E1", cadence_eval(), "Cadence labels on 30 date-shifted synthetic statements. Consented real statements pending."),
+        ("E2", descriptor_eval(), "Alias variants with synthetic processor prefixes and suffixes. Real-world fuzzy matches unmeasured."),
+        ("E3", f"{ratio(quotes, len(FACTS))} provenance coverage",
+         f"{len(TOOLS)} catalogue tools and {len(FACTS)} manually transcribed publisher facts. Independent 150-fact audit pending."),
+        ("E4", f"{ratio(exact, 100)} exact arithmetic cases", "Formula grid plus pytest, including exact break-even ties and monotonicity."),
+        ("E5", f"{ratio(grounded, len(comparisons))} templated outputs inspected",
+         "No generated explanation enters the comparison. The hosted model path emits fact proposals for review."),
+        ("E6", *calibration),
+        ("E7", *injection_row()),
+        ("E8", "Pending", "No independent operator reviews."),
+        ("E9", "Pending", "No consented founder replay runs."),
+        ("E10", "Regression tests pass", "Affiliate URLs, private model calls, cross-site actions, workspace isolation and deletion."),
+        ("E11", f"{repeat}/5 identical", "Uncached deterministic fictional runs."),
+        ("E12", "0 hosted calls and 0 hosted tokens",
+         "Stock sample cards and briefing are deterministic. E6 used local calls only. Hosted rate behavior pending keys."),
+    ]
+    table = "\n".join(f"| {key} | {result} | {scope} |" for key, result, scope in rows)
     answer = f"""# Volt evaluation report
 
 The sample data and locally generated cases are fictional. Real-world gates remain open.
 
 | ID | Result | Scope |
 | --- | --- | --- |
-| E1 | {cadence_eval()} | Cadence labels on 30 date-shifted synthetic statements. Consented real statements pending. |
-| E2 | {descriptor_eval()} | Alias variants with synthetic processor prefixes and suffixes. Real-world fuzzy matches unmeasured. |
-| E3 | {ratio(quotes, len(FACTS))} provenance coverage | {len(TOOLS)} catalogue tools and {len(FACTS)} manually transcribed publisher facts. Independent 150-fact audit pending. |
-| E4 | {ratio(exact, 100)} exact arithmetic cases | Formula grid plus pytest, including exact break-even ties and monotonicity. |
-| E5 | {ratio(grounded, len(comparisons))} templated outputs inspected | No generated explanation enters the comparison. The hosted model path emits fact proposals for review. |
-| E6 | Pending | No labelled model judgment set. |
-| E7 | Covered by regression tests | Quote containment, write-route absence and safe file parsing. The 40-case corpus is pending. |
-| E8 | Pending | No independent operator reviews. |
-| E9 | Pending | No consented founder replay runs. |
-| E10 | Regression tests pass | Affiliate URLs, private model calls, cross-site actions, workspace isolation and deletion. |
-| E11 | {repeat}/5 identical | Uncached deterministic fictional runs. |
-| E12 | 0 hosted calls and 0 hosted tokens | Stock sample cards and briefing are deterministic. Hosted catalogue and rate behavior pending keys. |
+{table}
 
 Local parser and audit wall time for 2,000 synthetic rows: **{seconds:.3f} s**. This timing excludes browser and network transport.
 
@@ -106,7 +117,29 @@ Test suite: `{suite}`.
 """
     Path("evals/reports").mkdir(parents=True, exist_ok=True)
     Path("evals/reports/latest.md").write_text(answer)
+    Path("evals/reports/latest.json").write_text(json.dumps({
+        "generated": START.isoformat(), "tests": suite, "audit_seconds_2000_rows": round(seconds, 3),
+        "evals": [{"id": key, "result": result, "scope": scope} for key, result, scope in rows],
+    }, indent=2) + "\n")
     print(answer)
+
+
+def calibration_row() -> tuple[str, str]:
+    if not VOTES.exists():
+        return "Pending", "No cached judgment votes. Run `python -m evals.judgments --sample` with local Ollama."
+    result = report(json.loads(VOTES.read_text()))
+    REPORT.write_text(json.dumps(result, indent=2) + "\n")
+    return (f"ECE {result['ece_before']:.3f} before, {result['ece_after']:.3f} after calibration",
+            (f"{result['questions']} labelled catalogue questions, {result['model']} with 5 votes each, "
+             f"isotonic fit on {result['dev']} and reported on {result['holdout']} held out by tool. "
+             f"Held-out accuracy {result['accuracy']:.1%}."))
+
+
+def injection_row() -> tuple[str, str]:
+    from evals.injection import run as injection
+    changed, total = injection()
+    return (f"{total - changed}/{total} unchanged", ("Descriptors and crawled page text carrying instructions. "
+            "Compared against the same inputs without the instruction."))
 
 
 if __name__ == "__main__":

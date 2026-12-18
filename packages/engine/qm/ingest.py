@@ -174,9 +174,17 @@ def read_statement(raw: bytes, mapping: Mapping | None = None) -> list[Line]:
 
 def merchant_match(descriptor: str) -> tuple[str | None, Literal["alias", "suggested", "unmatched"]]:
     key = match_key(descriptor)
-    for alias in sorted(ALIASES, key=len, reverse=True):
-        if f" {alias} " in f" {key} ":
-            return ALIASES[alias], "alias"
+    padded = f" {key} "
+    spans = [(padded.index(f" {alias} "), len(alias), alias) for alias in ALIASES if f" {alias} " in padded]
+    # Drop aliases nested inside a longer matched alias ("openai" inside "openai chatgpt").
+    spans = [span for span in spans if not any(
+        other[0] <= span[0] and span[0] + span[1] <= other[0] + other[1] and other[1] > span[1] for other in spans)]
+    tools = {ALIASES[alias] for _, _, alias in spans}
+    if len(tools) == 1:
+        return tools.pop(), "alias"
+    if tools:
+        # Several tools named in one descriptor: take the earliest name and ask the founder to confirm.
+        return ALIASES[min(spans)[2]], "suggested"
     if key:
         score, nearest = max((SequenceMatcher(None, key, alias).ratio(), tool) for alias, tool in ALIASES.items())
         if score >= 0.82:

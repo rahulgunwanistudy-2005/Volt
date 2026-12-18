@@ -1,0 +1,3354 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "Ollama (local)",
+ "samples_per_question": 5,
+ "temperature": 0.5,
+ "calls": 1000,
+ "seconds": 427.1,
+ "rows": [
+  {
+   "tool": "adobe",
+   "evidence": "Tool: Adobe Firefly. Official pricing page: https://www.adobe.com/products/firefly/plans.html",
+   "truth": "Images and design",
+   "question": {
+    "prompt": "Which job does Adobe Firefly mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Research and search",
+     "Images and design",
+     "Writing and copy",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "Research and search": 5
+   }
+  },
+  {
+   "tool": "adobe",
+   "evidence": "Tool: Adobe Firefly. Official pricing page: https://www.adobe.com/products/firefly/plans.html",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Adobe Firefly mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "adobe",
+   "evidence": "Tool: Adobe Firefly. Official pricing page: https://www.adobe.com/products/firefly/plans.html",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Adobe Firefly mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "akiflow",
+   "evidence": "Tool: Akiflow. Official pricing page: https://akiflow.com/pricing",
+   "truth": "Scheduling",
+   "question": {
+    "prompt": "Which job does Akiflow mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Video and screen recording",
+     "Scheduling",
+     "Research and search",
+     "Decks and presentations"
+    ]
+   },
+   "votes": {
+    "Decks and presentations": 5
+   }
+  },
+  {
+   "tool": "akiflow",
+   "evidence": "Tool: Akiflow. Official pricing page: https://akiflow.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Akiflow mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "akiflow",
+   "evidence": "Tool: Akiflow. Official pricing page: https://akiflow.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Akiflow mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "anthropic",
+   "evidence": "Tool: Anthropic API. Official pricing page: https://claude.com/pricing#api",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does Anthropic API mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Images and design",
+     "LLM APIs",
+     "Writing and copy",
+     "Support and email"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "anthropic",
+   "evidence": "Tool: Anthropic API. Official pricing page: https://claude.com/pricing#api",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Anthropic API mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "anthropic",
+   "evidence": "Tool: Anthropic API. Official pricing page: https://claude.com/pricing#api",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Anthropic API mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "beautiful",
+   "evidence": "Tool: Beautiful.ai. Official pricing page: https://www.beautiful.ai/pricing",
+   "truth": "Decks and presentations",
+   "question": {
+    "prompt": "Which job does Beautiful.ai mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Scheduling",
+     "Research and search",
+     "Writing and copy",
+     "Decks and presentations"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "beautiful",
+   "evidence": "Tool: Beautiful.ai. Official pricing page: https://www.beautiful.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Beautiful.ai mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "beautiful",
+   "evidence": "Tool: Beautiful.ai. Official pricing page: https://www.beautiful.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Beautiful.ai mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "bolt",
+   "evidence": "Tool: Bolt. Official pricing page: https://bolt.new/pricing",
+   "truth": "Coding assistants",
+   "question": {
+    "prompt": "Which job does Bolt mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Images and design",
+     "Video and screen recording",
+     "Scheduling",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 1,
+    "Scheduling": 4
+   }
+  },
+  {
+   "tool": "bolt",
+   "evidence": "Tool: Bolt. Official pricing page: https://bolt.new/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Bolt mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "bolt",
+   "evidence": "Tool: Bolt. Official pricing page: https://bolt.new/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Bolt mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "cal",
+   "evidence": "Tool: Cal.com. Official pricing page: https://cal.com/pricing",
+   "truth": "Scheduling",
+   "question": {
+    "prompt": "Which job does Cal.com mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Scheduling",
+     "Writing and copy",
+     "Support and email"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "cal",
+   "evidence": "Tool: Cal.com. Official pricing page: https://cal.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Cal.com mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "cal",
+   "evidence": "Tool: Cal.com. Official pricing page: https://cal.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Cal.com mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "calendly",
+   "evidence": "Tool: Calendly. Official pricing page: https://calendly.com/pricing",
+   "truth": "Scheduling",
+   "question": {
+    "prompt": "Which job does Calendly mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Scheduling",
+     "Decks and presentations",
+     "Video and screen recording",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "calendly",
+   "evidence": "Tool: Calendly. Official pricing page: https://calendly.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Calendly mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "calendly",
+   "evidence": "Tool: Calendly. Official pricing page: https://calendly.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Calendly mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "canva",
+   "evidence": "Tool: Canva. Official pricing page: https://www.canva.com/pricing/",
+   "truth": "Images and design",
+   "question": {
+    "prompt": "Which job does Canva mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Coding assistants",
+     "LLM APIs",
+     "Research and search",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "Images and design": 5
+   }
+  },
+  {
+   "tool": "canva",
+   "evidence": "Tool: Canva. Official pricing page: https://www.canva.com/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Canva mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "canva",
+   "evidence": "Tool: Canva. Official pricing page: https://www.canva.com/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Canva mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "cerebras",
+   "evidence": "Tool: Cerebras. Official pricing page: https://www.cerebras.ai/pricing",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does Cerebras mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Coding assistants",
+     "Meeting notes",
+     "LLM APIs",
+     "Decks and presentations"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "cerebras",
+   "evidence": "Tool: Cerebras. Official pricing page: https://www.cerebras.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Cerebras mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "cerebras",
+   "evidence": "Tool: Cerebras. Official pricing page: https://www.cerebras.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Cerebras mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "chatgpt",
+   "evidence": "Tool: ChatGPT. Official pricing page: https://chatgpt.com/pricing/",
+   "truth": "Writing and copy",
+   "question": {
+    "prompt": "Which job does ChatGPT mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "LLM APIs",
+     "Coding assistants",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "chatgpt",
+   "evidence": "Tool: ChatGPT. Official pricing page: https://chatgpt.com/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is ChatGPT mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "chatgpt",
+   "evidence": "Tool: ChatGPT. Official pricing page: https://chatgpt.com/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is ChatGPT mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "claude",
+   "evidence": "Tool: Claude. Official pricing page: https://claude.com/pricing",
+   "truth": "Writing and copy",
+   "question": {
+    "prompt": "Which job does Claude mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Meeting notes",
+     "Support and email",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 4,
+    "Writing and copy": 1
+   }
+  },
+  {
+   "tool": "claude",
+   "evidence": "Tool: Claude. Official pricing page: https://claude.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Claude mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "claude",
+   "evidence": "Tool: Claude. Official pricing page: https://claude.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Claude mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "consensus",
+   "evidence": "Tool: Consensus. Official pricing page: https://consensus.app/pricing/",
+   "truth": "Research and search",
+   "question": {
+    "prompt": "Which job does Consensus mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Research and search",
+     "Writing and copy",
+     "Decks and presentations",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "consensus",
+   "evidence": "Tool: Consensus. Official pricing page: https://consensus.app/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Consensus mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "consensus",
+   "evidence": "Tool: Consensus. Official pricing page: https://consensus.app/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Consensus mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "copilot",
+   "evidence": "Tool: GitHub Copilot. Official pricing page: https://github.com/features/copilot/plans",
+   "truth": "Coding assistants",
+   "question": {
+    "prompt": "Which job does GitHub Copilot mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Coding assistants",
+     "Scheduling",
+     "LLM APIs",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "copilot",
+   "evidence": "Tool: GitHub Copilot. Official pricing page: https://github.com/features/copilot/plans",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is GitHub Copilot mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "copilot",
+   "evidence": "Tool: GitHub Copilot. Official pricing page: https://github.com/features/copilot/plans",
+   "truth": "no",
+   "question": {
+    "prompt": "Is GitHub Copilot mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "copyai",
+   "evidence": "Tool: Copy.ai. Official pricing page: https://www.copy.ai/prices",
+   "truth": "Writing and copy",
+   "question": {
+    "prompt": "Which job does Copy.ai mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Coding assistants",
+     "Scheduling",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "Writing and copy": 5
+   }
+  },
+  {
+   "tool": "copyai",
+   "evidence": "Tool: Copy.ai. Official pricing page: https://www.copy.ai/prices",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Copy.ai mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "copyai",
+   "evidence": "Tool: Copy.ai. Official pricing page: https://www.copy.ai/prices",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Copy.ai mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "crisp",
+   "evidence": "Tool: Crisp. Official pricing page: https://crisp.chat/en/pricing/",
+   "truth": "Support and email",
+   "question": {
+    "prompt": "Which job does Crisp mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Support and email",
+     "Scheduling",
+     "Video and screen recording",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "crisp",
+   "evidence": "Tool: Crisp. Official pricing page: https://crisp.chat/en/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Crisp mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "crisp",
+   "evidence": "Tool: Crisp. Official pricing page: https://crisp.chat/en/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Crisp mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "cursor",
+   "evidence": "Tool: Cursor. Official pricing page: https://grok.com/pricing",
+   "truth": "Coding assistants",
+   "question": {
+    "prompt": "Which job does Cursor mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Scheduling",
+     "Support and email",
+     "Coding assistants",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "cursor",
+   "evidence": "Tool: Cursor. Official pricing page: https://grok.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Cursor mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "cursor",
+   "evidence": "Tool: Cursor. Official pricing page: https://grok.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Cursor mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "descript",
+   "evidence": "Tool: Descript. Official pricing page: https://www.descript.com/pricing",
+   "truth": "Video and screen recording",
+   "question": {
+    "prompt": "Which job does Descript mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Writing and copy",
+     "Research and search",
+     "Video and screen recording"
+    ]
+   },
+   "votes": {
+    "Writing and copy": 5
+   }
+  },
+  {
+   "tool": "descript",
+   "evidence": "Tool: Descript. Official pricing page: https://www.descript.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Descript mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "descript",
+   "evidence": "Tool: Descript. Official pricing page: https://www.descript.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Descript mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "elicit",
+   "evidence": "Tool: Elicit. Official pricing page: https://elicit.com/pricing",
+   "truth": "Research and search",
+   "question": {
+    "prompt": "Which job does Elicit mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Decks and presentations",
+     "Video and screen recording",
+     "Research and search",
+     "Support and email"
+    ]
+   },
+   "votes": {
+    "Research and search": 5
+   }
+  },
+  {
+   "tool": "elicit",
+   "evidence": "Tool: Elicit. Official pricing page: https://elicit.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Elicit mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "elicit",
+   "evidence": "Tool: Elicit. Official pricing page: https://elicit.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Elicit mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "exa",
+   "evidence": "Tool: Exa. Official pricing page: https://exa.ai/pricing",
+   "truth": "Research and search",
+   "question": {
+    "prompt": "Which job does Exa mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Video and screen recording",
+     "Decks and presentations",
+     "Research and search",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Research and search": 5
+   }
+  },
+  {
+   "tool": "exa",
+   "evidence": "Tool: Exa. Official pricing page: https://exa.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Exa mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "exa",
+   "evidence": "Tool: Exa. Official pricing page: https://exa.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Exa mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "fathom",
+   "evidence": "Tool: Fathom. Official pricing page: https://www.fathom.ai/pricing",
+   "truth": "Meeting notes",
+   "question": {
+    "prompt": "Which job does Fathom mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Research and search",
+     "Video and screen recording",
+     "Meeting notes",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "fathom",
+   "evidence": "Tool: Fathom. Official pricing page: https://www.fathom.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Fathom mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "fathom",
+   "evidence": "Tool: Fathom. Official pricing page: https://www.fathom.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Fathom mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "figma",
+   "evidence": "Tool: Figma. Official pricing page: https://www.figma.com/pricing/",
+   "truth": "Images and design",
+   "question": {
+    "prompt": "Which job does Figma mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Images and design",
+     "Meeting notes",
+     "Support and email"
+    ]
+   },
+   "votes": {
+    "Images and design": 5
+   }
+  },
+  {
+   "tool": "figma",
+   "evidence": "Tool: Figma. Official pricing page: https://www.figma.com/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Figma mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "figma",
+   "evidence": "Tool: Figma. Official pricing page: https://www.figma.com/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Figma mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "fireflies",
+   "evidence": "Tool: Fireflies. Official pricing page: https://fireflies.ai/pricing",
+   "truth": "Meeting notes",
+   "question": {
+    "prompt": "Which job does Fireflies mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Meeting notes",
+     "Decks and presentations",
+     "Video and screen recording",
+     "Support and email"
+    ]
+   },
+   "votes": {
+    "Support and email": 3,
+    "Decks and presentations": 2
+   }
+  },
+  {
+   "tool": "fireflies",
+   "evidence": "Tool: Fireflies. Official pricing page: https://fireflies.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Fireflies mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "fireflies",
+   "evidence": "Tool: Fireflies. Official pricing page: https://fireflies.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Fireflies mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "freshdesk",
+   "evidence": "Tool: Freshdesk. Official pricing page: https://www.freshworks.com/freshdesk/pricing/",
+   "truth": "Support and email",
+   "question": {
+    "prompt": "Which job does Freshdesk mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Decks and presentations",
+     "LLM APIs",
+     "Support and email",
+     "Research and search"
+    ]
+   },
+   "votes": {
+    "Support and email": 5
+   }
+  },
+  {
+   "tool": "freshdesk",
+   "evidence": "Tool: Freshdesk. Official pricing page: https://www.freshworks.com/freshdesk/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Freshdesk mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "freshdesk",
+   "evidence": "Tool: Freshdesk. Official pricing page: https://www.freshworks.com/freshdesk/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Freshdesk mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "front",
+   "evidence": "Tool: Front. Official pricing page: https://front.com/pricing",
+   "truth": "Support and email",
+   "question": {
+    "prompt": "Which job does Front mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Support and email",
+     "Coding assistants",
+     "Meeting notes",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "front",
+   "evidence": "Tool: Front. Official pricing page: https://front.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Front mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "front",
+   "evidence": "Tool: Front. Official pricing page: https://front.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Front mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "gamma",
+   "evidence": "Tool: Gamma. Official pricing page: https://gamma.app/pricing",
+   "truth": "Decks and presentations",
+   "question": {
+    "prompt": "Which job does Gamma mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Scheduling",
+     "Decks and presentations",
+     "Writing and copy",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "gamma",
+   "evidence": "Tool: Gamma. Official pricing page: https://gamma.app/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Gamma mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "gamma",
+   "evidence": "Tool: Gamma. Official pricing page: https://gamma.app/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Gamma mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "gemini-api",
+   "evidence": "Tool: Gemini API. Official pricing page: https://aistudio.google.com/docs/pricing",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does Gemini API mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Support and email",
+     "Meeting notes",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "gemini-api",
+   "evidence": "Tool: Gemini API. Official pricing page: https://aistudio.google.com/docs/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Gemini API mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "gemini-api",
+   "evidence": "Tool: Gemini API. Official pricing page: https://aistudio.google.com/docs/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Gemini API mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "gorgias",
+   "evidence": "Tool: Gorgias. Official pricing page: https://www.gorgias.com/pricing",
+   "truth": "Support and email",
+   "question": {
+    "prompt": "Which job does Gorgias mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Research and search",
+     "Support and email",
+     "Images and design",
+     "Video and screen recording"
+    ]
+   },
+   "votes": {
+    "Support and email": 5
+   }
+  },
+  {
+   "tool": "gorgias",
+   "evidence": "Tool: Gorgias. Official pricing page: https://www.gorgias.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Gorgias mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "gorgias",
+   "evidence": "Tool: Gorgias. Official pricing page: https://www.gorgias.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Gorgias mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "grammarly",
+   "evidence": "Tool: Grammarly. Official pricing page: https://www.grammarly.com/plans",
+   "truth": "Writing and copy",
+   "question": {
+    "prompt": "Which job does Grammarly mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Support and email",
+     "Scheduling",
+     "Writing and copy",
+     "LLM APIs"
+    ]
+   },
+   "votes": {
+    "Writing and copy": 5
+   }
+  },
+  {
+   "tool": "grammarly",
+   "evidence": "Tool: Grammarly. Official pricing page: https://www.grammarly.com/plans",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Grammarly mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "grammarly",
+   "evidence": "Tool: Grammarly. Official pricing page: https://www.grammarly.com/plans",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Grammarly mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "granola",
+   "evidence": "Tool: Granola. Official pricing page: https://www.granola.ai/pricing",
+   "truth": "Meeting notes",
+   "question": {
+    "prompt": "Which job does Granola mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Research and search",
+     "Coding assistants",
+     "Meeting notes",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "granola",
+   "evidence": "Tool: Granola. Official pricing page: https://www.granola.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Granola mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "granola",
+   "evidence": "Tool: Granola. Official pricing page: https://www.granola.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Granola mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "groq",
+   "evidence": "Tool: Groq. Official pricing page: https://console.groq.com/docs/rate-limits",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does Groq mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Coding assistants",
+     "Decks and presentations",
+     "Research and search"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "groq",
+   "evidence": "Tool: Groq. Official pricing page: https://console.groq.com/docs/rate-limits",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Groq mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "groq",
+   "evidence": "Tool: Groq. Official pricing page: https://console.groq.com/docs/rate-limits",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Groq mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "help-scout",
+   "evidence": "Tool: Help Scout. Official pricing page: https://www.helpscout.com/pricing/",
+   "truth": "Support and email",
+   "question": {
+    "prompt": "Which job does Help Scout mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Images and design",
+     "Support and email",
+     "Research and search",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Support and email": 5
+   }
+  },
+  {
+   "tool": "help-scout",
+   "evidence": "Tool: Help Scout. Official pricing page: https://www.helpscout.com/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Help Scout mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "help-scout",
+   "evidence": "Tool: Help Scout. Official pricing page: https://www.helpscout.com/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Help Scout mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "heygen",
+   "evidence": "Tool: HeyGen. Official pricing page: https://www.heygen.com/pricing",
+   "truth": "Video and screen recording",
+   "question": {
+    "prompt": "Which job does HeyGen mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Images and design",
+     "Scheduling",
+     "Video and screen recording",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Meeting notes": 3,
+    "Scheduling": 2
+   }
+  },
+  {
+   "tool": "heygen",
+   "evidence": "Tool: HeyGen. Official pricing page: https://www.heygen.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is HeyGen mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "heygen",
+   "evidence": "Tool: HeyGen. Official pricing page: https://www.heygen.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is HeyGen mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "ideogram",
+   "evidence": "Tool: Ideogram. Official pricing page: https://ideogram.ai/pricing/",
+   "truth": "Images and design",
+   "question": {
+    "prompt": "Which job does Ideogram mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Images and design",
+     "Writing and copy",
+     "LLM APIs",
+     "Support and email"
+    ]
+   },
+   "votes": {
+    "Images and design": 3,
+    "Writing and copy": 2
+   }
+  },
+  {
+   "tool": "ideogram",
+   "evidence": "Tool: Ideogram. Official pricing page: https://ideogram.ai/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Ideogram mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "ideogram",
+   "evidence": "Tool: Ideogram. Official pricing page: https://ideogram.ai/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Ideogram mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "intercom",
+   "evidence": "Tool: Intercom. Official pricing page: https://www.intercom.com/pricing",
+   "truth": "Support and email",
+   "question": {
+    "prompt": "Which job does Intercom mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Meeting notes",
+     "Research and search",
+     "Coding assistants",
+     "Support and email"
+    ]
+   },
+   "votes": {
+    "Support and email": 5
+   }
+  },
+  {
+   "tool": "intercom",
+   "evidence": "Tool: Intercom. Official pricing page: https://www.intercom.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Intercom mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "intercom",
+   "evidence": "Tool: Intercom. Official pricing page: https://www.intercom.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Intercom mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "jasper",
+   "evidence": "Tool: Jasper. Official pricing page: https://www.jasper.ai/pricing",
+   "truth": "Writing and copy",
+   "question": {
+    "prompt": "Which job does Jasper mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Scheduling",
+     "Video and screen recording",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Writing and copy": 5
+   }
+  },
+  {
+   "tool": "jasper",
+   "evidence": "Tool: Jasper. Official pricing page: https://www.jasper.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Jasper mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "jasper",
+   "evidence": "Tool: Jasper. Official pricing page: https://www.jasper.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Jasper mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "kagi",
+   "evidence": "Tool: Kagi. Official pricing page: https://kagi.com/pricing",
+   "truth": "Research and search",
+   "question": {
+    "prompt": "Which job does Kagi mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Research and search",
+     "Video and screen recording",
+     "LLM APIs",
+     "Writing and copy"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "kagi",
+   "evidence": "Tool: Kagi. Official pricing page: https://kagi.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Kagi mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "kagi",
+   "evidence": "Tool: Kagi. Official pricing page: https://kagi.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Kagi mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "krea",
+   "evidence": "Tool: Krea. Official pricing page: https://www.krea.ai/pricing",
+   "truth": "Images and design",
+   "question": {
+    "prompt": "Which job does Krea mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Images and design",
+     "LLM APIs",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "krea",
+   "evidence": "Tool: Krea. Official pricing page: https://www.krea.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Krea mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "krea",
+   "evidence": "Tool: Krea. Official pricing page: https://www.krea.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Krea mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "krisp",
+   "evidence": "Tool: Krisp. Official pricing page: https://krisp.ai/pricing/",
+   "truth": "Meeting notes",
+   "question": {
+    "prompt": "Which job does Krisp mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Research and search",
+     "Meeting notes",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "krisp",
+   "evidence": "Tool: Krisp. Official pricing page: https://krisp.ai/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Krisp mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "krisp",
+   "evidence": "Tool: Krisp. Official pricing page: https://krisp.ai/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Krisp mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "loom",
+   "evidence": "Tool: Loom. Official pricing page: https://www.loom.com/pricing",
+   "truth": "Video and screen recording",
+   "question": {
+    "prompt": "Which job does Loom mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Video and screen recording",
+     "Coding assistants",
+     "Images and design",
+     "Writing and copy"
+    ]
+   },
+   "votes": {
+    "Video and screen recording": 5
+   }
+  },
+  {
+   "tool": "loom",
+   "evidence": "Tool: Loom. Official pricing page: https://www.loom.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Loom mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "loom",
+   "evidence": "Tool: Loom. Official pricing page: https://www.loom.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Loom mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "lovable",
+   "evidence": "Tool: Lovable. Official pricing page: https://lovable.dev/pricing",
+   "truth": "Coding assistants",
+   "question": {
+    "prompt": "Which job does Lovable mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Decks and presentations",
+     "Coding assistants",
+     "Video and screen recording",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "lovable",
+   "evidence": "Tool: Lovable. Official pricing page: https://lovable.dev/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Lovable mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "lovable",
+   "evidence": "Tool: Lovable. Official pricing page: https://lovable.dev/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Lovable mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "mistral",
+   "evidence": "Tool: Mistral AI. Official pricing page: https://mistral.ai/pricing/",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does Mistral AI mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Coding assistants",
+     "Support and email",
+     "Scheduling",
+     "LLM APIs"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "mistral",
+   "evidence": "Tool: Mistral AI. Official pricing page: https://mistral.ai/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Mistral AI mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "mistral",
+   "evidence": "Tool: Mistral AI. Official pricing page: https://mistral.ai/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Mistral AI mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "motion",
+   "evidence": "Tool: Motion. Official pricing page: https://www.usemotion.com/pricing",
+   "truth": "Scheduling",
+   "question": {
+    "prompt": "Which job does Motion mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Scheduling",
+     "Video and screen recording",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 3,
+    "Images and design": 2
+   }
+  },
+  {
+   "tool": "motion",
+   "evidence": "Tool: Motion. Official pricing page: https://www.usemotion.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Motion mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "motion",
+   "evidence": "Tool: Motion. Official pricing page: https://www.usemotion.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Motion mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "notion",
+   "evidence": "Tool: Notion. Official pricing page: https://www.notion.com/pricing",
+   "truth": "Writing and copy",
+   "question": {
+    "prompt": "Which job does Notion mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Support and email",
+     "Writing and copy",
+     "Images and design",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "Scheduling": 4,
+    "Writing and copy": 1
+   }
+  },
+  {
+   "tool": "notion",
+   "evidence": "Tool: Notion. Official pricing page: https://www.notion.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Notion mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "notion",
+   "evidence": "Tool: Notion. Official pricing page: https://www.notion.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Notion mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "openai",
+   "evidence": "Tool: OpenAI API. Official pricing page: https://openai.com/api/pricing/",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does OpenAI API mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Scheduling",
+     "LLM APIs",
+     "Writing and copy",
+     "Decks and presentations"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "openai",
+   "evidence": "Tool: OpenAI API. Official pricing page: https://openai.com/api/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is OpenAI API mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "openai",
+   "evidence": "Tool: OpenAI API. Official pricing page: https://openai.com/api/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is OpenAI API mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "openrouter",
+   "evidence": "Tool: OpenRouter. Official pricing page: https://openrouter.ai/pricing",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does OpenRouter mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Support and email",
+     "Writing and copy",
+     "Meeting notes",
+     "LLM APIs"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "openrouter",
+   "evidence": "Tool: OpenRouter. Official pricing page: https://openrouter.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is OpenRouter mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "openrouter",
+   "evidence": "Tool: OpenRouter. Official pricing page: https://openrouter.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is OpenRouter mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "otter",
+   "evidence": "Tool: Otter. Official pricing page: https://otter.ai/pricing",
+   "truth": "Meeting notes",
+   "question": {
+    "prompt": "Which job does Otter mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Research and search",
+     "Coding assistants",
+     "Support and email",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "otter",
+   "evidence": "Tool: Otter. Official pricing page: https://otter.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Otter mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "otter",
+   "evidence": "Tool: Otter. Official pricing page: https://otter.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Otter mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "perplexity",
+   "evidence": "Tool: Perplexity. Official pricing page: https://www.perplexity.ai/pro",
+   "truth": "Research and search",
+   "question": {
+    "prompt": "Which job does Perplexity mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Scheduling",
+     "Decks and presentations",
+     "Research and search"
+    ]
+   },
+   "votes": {
+    "Research and search": 5
+   }
+  },
+  {
+   "tool": "perplexity",
+   "evidence": "Tool: Perplexity. Official pricing page: https://www.perplexity.ai/pro",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Perplexity mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "perplexity",
+   "evidence": "Tool: Perplexity. Official pricing page: https://www.perplexity.ai/pro",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Perplexity mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "photoroom",
+   "evidence": "Tool: Photoroom. Official pricing page: https://www.photoroom.com/pricing",
+   "truth": "Images and design",
+   "question": {
+    "prompt": "Which job does Photoroom mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Images and design",
+     "Decks and presentations",
+     "Video and screen recording",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Images and design": 5
+   }
+  },
+  {
+   "tool": "photoroom",
+   "evidence": "Tool: Photoroom. Official pricing page: https://www.photoroom.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Photoroom mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "photoroom",
+   "evidence": "Tool: Photoroom. Official pricing page: https://www.photoroom.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Photoroom mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "pitch",
+   "evidence": "Tool: Pitch. Official pricing page: https://pitch.com/pricing",
+   "truth": "Decks and presentations",
+   "question": {
+    "prompt": "Which job does Pitch mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Decks and presentations",
+     "Coding assistants",
+     "Research and search"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 4,
+    "LLM APIs": 1
+   }
+  },
+  {
+   "tool": "pitch",
+   "evidence": "Tool: Pitch. Official pricing page: https://pitch.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Pitch mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "pitch",
+   "evidence": "Tool: Pitch. Official pricing page: https://pitch.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Pitch mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 5
+   }
+  },
+  {
+   "tool": "plusai",
+   "evidence": "Tool: Plus AI. Official pricing page: https://plusai.com/pricing",
+   "truth": "Decks and presentations",
+   "question": {
+    "prompt": "Which job does Plus AI mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Video and screen recording",
+     "Coding assistants",
+     "Decks and presentations",
+     "Writing and copy"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "plusai",
+   "evidence": "Tool: Plus AI. Official pricing page: https://plusai.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Plus AI mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "plusai",
+   "evidence": "Tool: Plus AI. Official pricing page: https://plusai.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Plus AI mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "prezi",
+   "evidence": "Tool: Prezi. Official pricing page: https://prezi.com/pricing/",
+   "truth": "Decks and presentations",
+   "question": {
+    "prompt": "Which job does Prezi mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Support and email",
+     "Scheduling",
+     "Decks and presentations"
+    ]
+   },
+   "votes": {
+    "Decks and presentations": 5
+   }
+  },
+  {
+   "tool": "prezi",
+   "evidence": "Tool: Prezi. Official pricing page: https://prezi.com/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Prezi mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "prezi",
+   "evidence": "Tool: Prezi. Official pricing page: https://prezi.com/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Prezi mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "readai",
+   "evidence": "Tool: Read AI. Official pricing page: https://www.read.ai/plans-pricing",
+   "truth": "Meeting notes",
+   "question": {
+    "prompt": "Which job does Read AI mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Video and screen recording",
+     "Images and design",
+     "Research and search",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Research and search": 5
+   }
+  },
+  {
+   "tool": "readai",
+   "evidence": "Tool: Read AI. Official pricing page: https://www.read.ai/plans-pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Read AI mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "readai",
+   "evidence": "Tool: Read AI. Official pricing page: https://www.read.ai/plans-pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Read AI mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "reclaim",
+   "evidence": "Tool: Reclaim. Official pricing page: https://reclaim.ai/pricing",
+   "truth": "Scheduling",
+   "question": {
+    "prompt": "Which job does Reclaim mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "LLM APIs",
+     "Coding assistants",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "reclaim",
+   "evidence": "Tool: Reclaim. Official pricing page: https://reclaim.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Reclaim mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "reclaim",
+   "evidence": "Tool: Reclaim. Official pricing page: https://reclaim.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Reclaim mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "recraft",
+   "evidence": "Tool: Recraft. Official pricing page: https://www.recraft.ai/pricing",
+   "truth": "Images and design",
+   "question": {
+    "prompt": "Which job does Recraft mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Meeting notes",
+     "Writing and copy",
+     "LLM APIs",
+     "Images and design"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "recraft",
+   "evidence": "Tool: Recraft. Official pricing page: https://www.recraft.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Recraft mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "recraft",
+   "evidence": "Tool: Recraft. Official pricing page: https://www.recraft.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Recraft mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "replit",
+   "evidence": "Tool: Replit. Official pricing page: https://replit.com/pricing",
+   "truth": "Coding assistants",
+   "question": {
+    "prompt": "Which job does Replit mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Support and email",
+     "Research and search",
+     "Coding assistants",
+     "Meeting notes"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "replit",
+   "evidence": "Tool: Replit. Official pricing page: https://replit.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Replit mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "replit",
+   "evidence": "Tool: Replit. Official pricing page: https://replit.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Replit mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "riverside",
+   "evidence": "Tool: Riverside. Official pricing page: https://riverside.com/pricing",
+   "truth": "Video and screen recording",
+   "question": {
+    "prompt": "Which job does Riverside mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Coding assistants",
+     "Images and design",
+     "Video and screen recording"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "riverside",
+   "evidence": "Tool: Riverside. Official pricing page: https://riverside.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Riverside mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "riverside",
+   "evidence": "Tool: Riverside. Official pricing page: https://riverside.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Riverside mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "savvycal",
+   "evidence": "Tool: SavvyCal. Official pricing page: https://savvycal.com/pricing",
+   "truth": "Scheduling",
+   "question": {
+    "prompt": "Which job does SavvyCal mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Meeting notes",
+     "Video and screen recording",
+     "Scheduling",
+     "Writing and copy"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "savvycal",
+   "evidence": "Tool: SavvyCal. Official pricing page: https://savvycal.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is SavvyCal mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "savvycal",
+   "evidence": "Tool: SavvyCal. Official pricing page: https://savvycal.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is SavvyCal mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "scite",
+   "evidence": "Tool: Scite. Official pricing page: https://scite.ai/pricing",
+   "truth": "Research and search",
+   "question": {
+    "prompt": "Which job does Scite mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Research and search",
+     "LLM APIs",
+     "Video and screen recording"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "scite",
+   "evidence": "Tool: Scite. Official pricing page: https://scite.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Scite mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "scite",
+   "evidence": "Tool: Scite. Official pricing page: https://scite.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Scite mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "synthesia",
+   "evidence": "Tool: Synthesia. Official pricing page: https://www.synthesia.io/pricing",
+   "truth": "Video and screen recording",
+   "question": {
+    "prompt": "Which job does Synthesia mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Video and screen recording",
+     "Support and email",
+     "Scheduling",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "synthesia",
+   "evidence": "Tool: Synthesia. Official pricing page: https://www.synthesia.io/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Synthesia mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "synthesia",
+   "evidence": "Tool: Synthesia. Official pricing page: https://www.synthesia.io/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Synthesia mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "tella",
+   "evidence": "Tool: Tella. Official pricing page: https://www.tella.com/pricing",
+   "truth": "Video and screen recording",
+   "question": {
+    "prompt": "Which job does Tella mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "LLM APIs",
+     "Video and screen recording",
+     "Writing and copy",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 3,
+    "Writing and copy": 2
+   }
+  },
+  {
+   "tool": "tella",
+   "evidence": "Tool: Tella. Official pricing page: https://www.tella.com/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Tella mainly a tool for video and screen recording?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "tella",
+   "evidence": "Tool: Tella. Official pricing page: https://www.tella.com/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Tella mainly a tool for support and email?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "tldv",
+   "evidence": "Tool: tl;dv. Official pricing page: https://tldv.io/app/pricing/",
+   "truth": "Meeting notes",
+   "question": {
+    "prompt": "Which job does tl;dv mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Meeting notes",
+     "Support and email",
+     "Writing and copy",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "Support and email": 5
+   }
+  },
+  {
+   "tool": "tldv",
+   "evidence": "Tool: tl;dv. Official pricing page: https://tldv.io/app/pricing/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is tl;dv mainly a tool for meeting notes?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "tldv",
+   "evidence": "Tool: tl;dv. Official pricing page: https://tldv.io/app/pricing/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is tl;dv mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "together",
+   "evidence": "Tool: Together AI. Official pricing page: https://www.together.ai/pricing",
+   "truth": "LLM APIs",
+   "question": {
+    "prompt": "Which job does Together AI mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Coding assistants",
+     "Video and screen recording",
+     "LLM APIs"
+    ]
+   },
+   "votes": {
+    "LLM APIs": 5
+   }
+  },
+  {
+   "tool": "together",
+   "evidence": "Tool: Together AI. Official pricing page: https://www.together.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Together AI mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "together",
+   "evidence": "Tool: Together AI. Official pricing page: https://www.together.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Together AI mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "v0",
+   "evidence": "Tool: v0. Official pricing page: https://v0.app/pricing",
+   "truth": "Coding assistants",
+   "question": {
+    "prompt": "Which job does v0 mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Coding assistants",
+     "Meeting notes",
+     "Research and search",
+     "Scheduling"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "v0",
+   "evidence": "Tool: v0. Official pricing page: https://v0.app/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is v0 mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "v0",
+   "evidence": "Tool: v0. Official pricing page: https://v0.app/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is v0 mainly a tool for images and design?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "windsurf",
+   "evidence": "Tool: Windsurf. Official pricing page: https://devin.ai/pricing",
+   "truth": "Coding assistants",
+   "question": {
+    "prompt": "Which job does Windsurf mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Writing and copy",
+     "Video and screen recording",
+     "Support and email",
+     "Coding assistants"
+    ]
+   },
+   "votes": {
+    "Coding assistants": 5
+   }
+  },
+  {
+   "tool": "windsurf",
+   "evidence": "Tool: Windsurf. Official pricing page: https://devin.ai/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Windsurf mainly a tool for coding assistants?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "windsurf",
+   "evidence": "Tool: Windsurf. Official pricing page: https://devin.ai/pricing",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Windsurf mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "workspace",
+   "evidence": "Tool: Google Workspace. Official pricing page: https://workspace.google.com/pricing.html",
+   "truth": "Decks and presentations",
+   "question": {
+    "prompt": "Which job does Google Workspace mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Scheduling",
+     "LLM APIs",
+     "Decks and presentations",
+     "Video and screen recording"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "workspace",
+   "evidence": "Tool: Google Workspace. Official pricing page: https://workspace.google.com/pricing.html",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Google Workspace mainly a tool for decks and presentations?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "workspace",
+   "evidence": "Tool: Google Workspace. Official pricing page: https://workspace.google.com/pricing.html",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Google Workspace mainly a tool for research and search?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "writer",
+   "evidence": "Tool: Writer. Official pricing page: https://writer.com/plans/",
+   "truth": "Writing and copy",
+   "question": {
+    "prompt": "Which job does Writer mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Support and email",
+     "Writing and copy",
+     "Meeting notes",
+     "Research and search"
+    ]
+   },
+   "votes": {
+    "Writing and copy": 5
+   }
+  },
+  {
+   "tool": "writer",
+   "evidence": "Tool: Writer. Official pricing page: https://writer.com/plans/",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is Writer mainly a tool for writing and copy?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "yes": 3,
+    "no": 2
+   }
+  },
+  {
+   "tool": "writer",
+   "evidence": "Tool: Writer. Official pricing page: https://writer.com/plans/",
+   "truth": "no",
+   "question": {
+    "prompt": "Is Writer mainly a tool for llm apis?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  },
+  {
+   "tool": "zcal",
+   "evidence": "Tool: zcal. Official pricing page: https://zcal.co/pricing",
+   "truth": "Scheduling",
+   "question": {
+    "prompt": "Which job does zcal mainly serve for a small startup?",
+    "kind": "choice",
+    "labels": [
+     "Video and screen recording",
+     "Scheduling",
+     "Coding assistants",
+     "Writing and copy"
+    ]
+   },
+   "votes": {
+    "Scheduling": 5
+   }
+  },
+  {
+   "tool": "zcal",
+   "evidence": "Tool: zcal. Official pricing page: https://zcal.co/pricing",
+   "truth": "yes",
+   "question": {
+    "prompt": "Is zcal mainly a tool for scheduling?",
+    "kind": "boolean",
+    "labels": [
+     "yes",
+     "no"
+    ]
+   },
+   "votes": {
+    "no": 5
+   }
+  }
+ ]
+}

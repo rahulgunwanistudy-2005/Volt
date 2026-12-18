@@ -8,6 +8,7 @@ from collections import OrderedDict
 from contextlib import asynccontextmanager
 from datetime import timedelta
 from hashlib import sha256
+from pathlib import Path
 from time import monotonic
 from typing import Literal
 from urllib.parse import unquote
@@ -110,6 +111,25 @@ def catalogue() -> dict:
     today = clock.today()
     return {"license": "CC BY 4.0", "as_of": today, "tools": list(TOOLS.values()),
             "facts": [fact.model_dump() | {"stale": fact.stale(today)} for fact in FACTS]}
+
+
+EVIDENCE = Path(os.getenv("QM_EVIDENCE_DIR", "evals/reports"))
+
+
+@app.get("/api/evidence")
+def evidence() -> dict:
+    """Measured evaluation results, written by `make evals`. Nothing here is typed by hand."""
+    def read(name: str) -> dict | None:
+        try:
+            loaded = json.loads((EVIDENCE / name).read_text())
+        except (OSError, ValueError):
+            return None
+        return loaded if isinstance(loaded, dict) else None
+
+    summary = read("latest.json")
+    if summary is None:
+        raise HTTPException(503, "Evaluation results are not available on this server.")
+    return summary | {"calibration": read("calibration.json")}
 
 
 @app.get("/api/catalogue/search")
@@ -365,8 +385,6 @@ async def events(request: Request):
 
 
 # Compose and other single-container hosts serve the compiled UI on the API origin.
-from pathlib import Path
-
 from fastapi.staticfiles import StaticFiles
 
 public = Path(os.getenv("QM_PUBLIC_DIR", "public"))

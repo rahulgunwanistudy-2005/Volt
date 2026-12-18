@@ -1,0 +1,54 @@
+{
+  "model": "qwen2.5:3b",
+  "provider": "Ollama (local)",
+  "calls": 1000,
+  "seconds": 427.1,
+  "questions": 200,
+  "dev": 95,
+  "holdout": 105,
+  "accuracy": 0.5619047619047619,
+  "abstention_rate": 0.0,
+  "ece_before": 0.4228571428571428,
+  "ece_after": 0.05507246376811597,
+  "before": [
+    {
+      "count": 3,
+      "confidence": 0.6,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "count": 4,
+      "confidence": 0.8,
+      "accuracy": 0.0
+    },
+    {
+      "count": 98,
+      "confidence": 1.0,
+      "accuracy": 0.5816326530612245
+    }
+  ],
+  "after": [
+    {
+      "count": 3,
+      "confidence": 0.0,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "count": 102,
+      "confidence": 0.5217391304347826,
+      "accuracy": 0.5588235294117647
+    }
+  ],
+  "mapping": {
+    "points": [
+      {
+        "through": 0.6,
+        "accuracy": 0.0
+      },
+      {
+        "through": 1.0,
+        "accuracy": 0.5217391304347826
+      }
+    ]
+  }
+}

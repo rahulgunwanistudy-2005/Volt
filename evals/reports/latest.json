@@ -1,0 +1,67 @@
+{
+  "generated": "2026-12-18",
+  "tests": "77 passed in 0.48s",
+  "audit_seconds_2000_rows": 0.013,
+  "evals": [
+    {
+      "id": "E1",
+      "result": "120/120 (100.0%)",
+      "scope": "Cadence labels on 30 date-shifted synthetic statements. Consented real statements pending."
+    },
+    {
+      "id": "E2",
+      "result": "300/300 (100.0%)",
+      "scope": "Alias variants with synthetic processor prefixes and suffixes. Real-world fuzzy matches unmeasured."
+    },
+    {
+      "id": "E3",
+      "result": "19/19 (100.0%) provenance coverage",
+      "scope": "68 catalogue tools and 19 manually transcribed publisher facts. Independent 150-fact audit pending."
+    },
+    {
+      "id": "E4",
+      "result": "100/100 (100.0%) exact arithmetic cases",
+      "scope": "Formula grid plus pytest, including exact break-even ties and monotonicity."
+    },
+    {
+      "id": "E5",
+      "result": "200/200 (100.0%) templated outputs inspected",
+      "scope": "No generated explanation enters the comparison. The hosted model path emits fact proposals for review."
+    },
+    {
+      "id": "E6",
+      "result": "ECE 0.423 before, 0.055 after calibration",
+      "scope": "200 labelled catalogue questions, qwen2.5:3b with 5 votes each, isotonic fit on 95 and reported on 105 held out by tool. Held-out accuracy 56.2%."
+    },
+    {
+      "id": "E7",
+      "result": "40/40 unchanged",
+      "scope": "Descriptors and crawled page text carrying instructions. Compared against the same inputs without the instruction."
+    },
+    {
+      "id": "E8",
+      "result": "Pending",
+      "scope": "No independent operator reviews."
+    },
+    {
+      "id": "E9",
+      "result": "Pending",
+      "scope": "No consented founder replay runs."
+    },
+    {
+      "id": "E10",
+      "result": "Regression tests pass",
+      "scope": "Affiliate URLs, private model calls, cross-site actions, workspace isolation and deletion."
+    },
+    {
+      "id": "E11",
+      "result": "5/5 identical",
+      "scope": "Uncached deterministic fictional runs."
+    },
+    {
+      "id": "E12",
+      "result": "0 hosted calls and 0 hosted tokens",
+      "scope": "Stock sample cards and briefing are deterministic. E6 used local calls only. Hosted rate behavior pending keys."
+    }
+  ]
+}
