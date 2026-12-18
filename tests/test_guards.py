@@ -66,3 +66,12 @@ def test_catalogue_review_checks_plan_attribution_and_holds_big_price_moves():
     assert review(wrong_plan, page) == ("rejected", "plan 'team' not in the quoted block")
     vague = {"tool": "kagi", "field": "data_policy_general", "value": "no ads", "quote": "Starter $5/mo per month"}
     assert review(vague, page)[0] == "rejected"
+
+
+def test_only_the_opted_in_digest_workspace_outlives_daily_retention(monkeypatch):
+    from services.api.store import DIGEST_RETENTION, RETENTION, retention
+    monkeypatch.setenv("DIGEST_WORKSPACE_KEY", "a" * 64)
+    assert retention("a" * 64) == DIGEST_RETENTION
+    assert retention("b" * 64) == RETENTION
+    monkeypatch.setenv("DIGEST_WORKSPACE_KEY", "")
+    assert retention("") == RETENTION

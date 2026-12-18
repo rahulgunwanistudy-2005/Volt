@@ -4,6 +4,7 @@ x-runtime: &runtime
   environment:
     DATABASE_URL: postgresql+asyncpg://volt:volt@db:5432/volt
     COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    DIGEST_WORKSPACE_KEY: ${DIGEST_WORKSPACE_KEY:-}
 services:
   db:
     image: postgres:17-alpine

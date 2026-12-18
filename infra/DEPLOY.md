@@ -36,3 +36,15 @@ The [public Render preview](https://quartermaster-ledger.onrender.com/) uses the
 The Compose worker can send one Monday brief per configured workspace to its founder using Resend Free. Set `RESEND_API_KEY`, a verified `DIGEST_FROM`, the consenting founder's `DIGEST_TO`, and their `DIGEST_WORKSPACE_KEY` from `/api/workspace/digest-key` opened in the founder's session. The key identifies a workspace for delivery and cannot log in. The worker schedules Monday 08:00 UTC or later and sends only if that workspace is still active at delivery. It uses a durable job key and a Resend idempotency key. Leave these settings empty to disable delivery. The live free preview has no email credentials. [Resend free limits](https://resend.com/pricing)
 
 The Docker build includes the pinned BGE embeddings model. For non-Docker development, install with `uv sync --extra semantic`, prime the model with `PYTHONPATH=packages/engine uv run python -m qm.retrieval`, then set `SEMANTIC_ENABLED=1` when starting the API. Search otherwise uses BM25.
+
+## Monday email digest
+
+The digest runs only in the self-hosted Compose setup, because the worker reads the workspace from Postgres. It sends to one address you choose, every Monday after 08:00 UTC.
+
+1. **Sender (`DIGEST_FROM`).** In Resend, use `Volt <onboarding@resend.dev>` to start. Resend's test sender only delivers to the email address of your own Resend account. To send from your own address, add your domain under Resend → Domains, add the DNS records it shows, wait for “Verified”, then use something like `Volt <brief@yourdomain.com>`.
+2. **Recipient (`DIGEST_TO`).** Your own email. With the test sender it must be the address you signed up to Resend with.
+3. **Workspace (`DIGEST_WORKSPACE_KEY`).** Start the stack with `docker compose up --build`, open http://localhost:8080, set up your workspace (upload a statement, confirm merchants, add a workflow step), then open Trust → “Email me the Monday brief” → “Show my workspace key” and copy the 64-character key. Treat it like a password.
+4. Put the three values in `.env` next to `RESEND_API_KEY`, then run `docker compose up -d` so the API and worker pick them up.
+5. Send one test now: `docker compose run --rm worker python -m services.worker.digest --send`. Without `--send` it prints a preview.
+
+The opted-in workspace is kept for a year instead of 24 hours so it survives to Monday. Delete everything on the Trust page still removes it.

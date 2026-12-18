@@ -58,3 +58,40 @@ async def deliver(store: Store, settings: DigestSettings, key: str, today: date)
                   "text": render(workspace, today)},
         )
         response.raise_for_status()
+
+
+def main() -> None:
+    """Preview or send the digest once, without waiting for Monday: python -m services.worker.digest --send"""
+    import argparse
+    import asyncio
+
+    from qm.clock import SystemClock
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("--send", action="store_true", help="Send one email now instead of printing a preview")
+    args = parser.parse_args()
+    settings = DigestSettings.configured()
+    if settings is None:
+        raise SystemExit("Set RESEND_API_KEY, DIGEST_FROM, DIGEST_TO and a 64-character DIGEST_WORKSPACE_KEY first.")
+
+    async def run() -> None:
+        store = Store()
+        if store.engine is None:
+            raise SystemExit("Set DATABASE_URL: the digest reads the workspace from Postgres.")
+        try:
+            workspace = await store.read(settings.workspace)
+            if workspace is None:
+                raise SystemExit("No workspace with that key. Open /api/workspace/digest-key in the browser you use.")
+            today = SystemClock().today()
+            if args.send:
+                await deliver(store, settings, f"manual:{today.isoformat()}:{settings.workspace[:12]}", today)
+                print(f"Sent the Monday brief to {settings.recipient}.")
+            else:
+                print(render(workspace, today))
+        finally:
+            await store.engine.dispose()
+
+    asyncio.run(run())
+
+
+if __name__ == "__main__":
+    main()

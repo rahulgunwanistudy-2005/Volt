@@ -13,6 +13,13 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 RETENTION = timedelta(hours=24)
+# The one workspace a self-hosting founder opts into the Monday digest is kept, so it survives to Monday.
+DIGEST_RETENTION = timedelta(days=366)
+
+
+def retention(token: str) -> timedelta:
+    keep = os.getenv("DIGEST_WORKSPACE_KEY", "")
+    return DIGEST_RETENTION if keep and token == keep else RETENTION
 
 
 class Base(DeclarativeBase):
@@ -37,7 +44,7 @@ class Store:
     @asynccontextmanager
     async def edit(self, token: str) -> AsyncIterator[Workspace]:
         now = datetime.now(UTC)
-        expires = now + RETENTION
+        expires = now + retention(token)
         if self.sessions is None:
             async with self.lock:
                 self.transient = {k: v for k, v in self.transient.items() if v[0] > now}
