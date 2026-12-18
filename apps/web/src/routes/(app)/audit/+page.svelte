@@ -1,7 +1,9 @@
 <script lang="ts">
   import {api, money, shortDate, type View} from '../../../lib/model';
   import {ledger} from '../../../lib/state.svelte';
+  import Figure from '../../../lib/ui/Figure.svelte';
   import PageHead from '../../../lib/ui/PageHead.svelte';
+  import SetupSteps from '../../../lib/ui/SetupSteps.svelte';
 
   let file = $state<File>();
   let mapColumns = $state(false);
@@ -12,6 +14,23 @@
   const order = ['Plan limit', 'Renewal', 'Idle', 'Overlap'];
   let findings = $derived([...(audit?.findings ?? [])].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)));
 
+  /** What acting on a finding could save each month: an idle tool's full cost, or the cheaper of two overlapping tools. */
+  function saving(finding: {kind: string; keys: string[]}) {
+    const rows = audit?.charges.filter((c) => finding.keys.includes(c.key)) ?? [];
+    if (finding.kind === 'Idle') return rows.reduce((sum, c) => sum + Number(c.monthly), 0);
+    if (finding.kind === 'Overlap' && rows.length > 1) return Math.min(...rows.map((c) => Number(c.monthly)));
+    return 0;
+  }
+  let savings = $derived.by(() => {
+    const counted: string[] = [];
+    let total = 0;
+    for (const finding of findings.filter((f) => f.kind === 'Idle').concat(findings.filter((f) => f.kind === 'Overlap'))) {
+      const rows = audit?.charges.filter((c) => finding.keys.includes(c.key) && !counted.includes(c.key)) ?? [];
+      if (finding.kind === 'Idle') rows.forEach((c) => { counted.push(c.key); total += Number(c.monthly); });
+      else if (rows.length > 1) { const cheapest = rows.reduce((a, b) => Number(a.monthly) <= Number(b.monthly) ? a : b); counted.push(cheapest.key); total += Number(cheapest.monthly); }
+    }
+    return total;
+  });
   function days(iso: string, from: string) { return Math.round((Date.parse(iso) - Date.parse(from)) / 86400000); }
 
   async function upload(event: SubmitEvent) {
@@ -40,6 +59,8 @@
     {/if}
   {/snippet}
 </PageHead>
+
+{#if ledger.view}<SetupSteps view={ledger.view} current="/audit/" />{/if}
 
 {#if !view}
   <div class="stack"><div class="skeleton" style="height: 88px"></div><div class="skeleton" style="height: 240px"></div></div>
@@ -75,13 +96,14 @@
   </form>
 {:else}
   <section class="summary" aria-label="Statement summary">
+    <div class="lead-cell"><p class="small muted">Possible savings a month</p><p class="num big"><Figure why="Every idle tool's monthly cost, plus the cheaper tool in each overlap. Nothing is counted twice. Only you decide what to cancel.">{money(savings)}</Figure></p></div>
     {#each Object.entries(audit.totals) as [currency, total] (currency)}
       <div><p class="small muted">Monthly AI and software spend</p><p class="num big">{money(total, currency)}</p></div>
     {/each}
     <div><p class="small muted">Recurring tools</p><p class="num big">{audit.charges.length}</p></div>
     <div><p class="small muted">Findings to review</p><p class="num big">{audit.findings.length}</p></div>
     <div><p class="small muted">Annual renewals in 30 days</p><p class="num big">{renewalsSoon.length}</p></div>
-    <div><p class="small muted">Statement rows read</p><p class="num big">{audit.line_count}</p></div>
+
   </section>
 
   <section class="stack" aria-labelledby="findings">
@@ -89,7 +111,7 @@
     {#each findings as finding (finding.kind + finding.title)}
       {@const rows = audit.charges.filter((c) => finding.keys.includes(c.key))}
       <details class="disclose finding">
-        <summary><span><span class="pill quiet">{finding.kind}</span> <span class="title">{finding.title}</span></span><span class="num muted">{money(rows.reduce((sum, c) => sum + Number(c.monthly), 0), rows[0]?.currency)} / mo</span></summary>
+        <summary><span><span class="pill quiet">{finding.kind}</span> <span class="title">{finding.title}</span></span><span class="num muted">{saving(finding) ? 'save up to ' + money(saving(finding)) : money(rows.reduce((sum, c) => sum + Number(c.monthly), 0), rows[0]?.currency) + ' at stake'} / mo</span></summary>
         <div class="evidence">
           <p>{finding.detail}</p>
           <table class="ledger">
@@ -109,7 +131,7 @@
   </section>
 
   <section class="stack ledger-section" aria-labelledby="statement">
-    <div class="between"><h2 id="statement" class="h3">Statement ledger</h2><p class="small muted">As of {shortDate(audit.as_of)}</p></div>
+    <div class="between"><h2 id="statement" class="h3">Statement ledger</h2><p class="small muted">{audit.line_count} rows read, as of {shortDate(audit.as_of)}</p></div>
     <div class="scroll-x">
       <table class="ledger">
         <thead><tr><th scope="col">Merchant</th><th scope="col">Mapped to</th><th scope="col">Cadence</th><th scope="col">Renewal</th><th scope="col" class="right">Monthly</th></tr></thead>
@@ -138,6 +160,9 @@
   .summary > div { padding: 18px 20px 20px 0; }
   .summary > div + div { border-left: 1px solid var(--rule); padding-left: 20px; }
   .big { font-size: var(--step-3); line-height: 1.1; margin-top: 4px; }
+  .lead-cell .big { color: var(--ink); }
+  .lead-cell { position: relative; }
+  .lead-cell::before { content: ""; position: absolute; left: 0; right: 20px; top: -1px; height: 3px; background: var(--ink); }
   .finding .title { margin-left: 8px; }
   .finding summary .num { margin-left: auto; }
   .evidence { display: grid; gap: 12px; padding: 0 0 18px; }

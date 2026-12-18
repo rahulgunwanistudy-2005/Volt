@@ -5,11 +5,17 @@
   import {money} from '../../../lib/model';
   import {ledger} from '../../../lib/state.svelte';
   import PageHead from '../../../lib/ui/PageHead.svelte';
+  import SetupSteps from '../../../lib/ui/SetupSteps.svelte';
+  import SignalItem from '../../../lib/ui/SignalItem.svelte';
 
   let chosen = $state('');
   let view = $derived(ledger.view);
   let selected = $derived(view?.cards.find((c) => c.step.id === chosen) ?? view?.cards[0]);
-  let signals = $derived(view ? [...view.interrupts, ...view.brief] : []);
+  let showAll = $state(false);
+  let brief = $derived(view?.brief ?? []);
+  let shown = $derived(showAll ? brief : brief.slice(0, 5));
+  const masked = (signal: {kind: string; workflow: string | null}) => ['Decision', 'Flip reached'].includes(signal.kind) &&
+    !!signal.workflow && !!view && !view.gut[signal.workflow];
 
   onMount(() => { chosen = new URLSearchParams(window.location.search).get('card') ?? ''; });
   function pick(id: string) {
@@ -26,6 +32,8 @@
   
 </PageHead>
 
+{#if ledger.view}<SetupSteps view={ledger.view} current="/today/" />{/if}
+
 {#if !view}
   <div class="layout"><div class="skeleton" style="height: 320px"></div><div class="skeleton" style="height: 640px"></div></div>
 {:else if !selected}
@@ -35,6 +43,16 @@
     <div class="row"><a class="btn primary" href="/workflow/">Add a workflow step</a><button class="btn" onclick={() => ledger.sample()}>Explore the fictional sample</button></div>
   </section>
 {:else}
+  {#if view.interrupts.length}
+    <section class="needs" aria-labelledby="needs-title">
+      <div class="between"><h2 id="needs-title" class="h4">Needs you this week</h2><p class="small muted">{view.interrupts.length} of your {view.profile.interruptions} weekly interruptions</p></div>
+      <div class="needs-grid">
+        {#each view.interrupts as signal (signal.kind + signal.title)}
+          <div class="need"><SignalItem {signal} hideAnswer={masked(signal)} open={pick} /></div>
+        {/each}
+      </div>
+    </section>
+  {/if}
   <div class="layout">
     <div class="side">
       <nav aria-label="Decisions">
@@ -57,17 +75,15 @@
 
       <aside class="brief" aria-label="Monday brief">
         <h2 class="h4">Monday brief</h2>
-        {#each signals as signal (signal.title + signal.detail)}
-          <div class="signal">
-            {#if signal.workflow}
-              <button class="link" onclick={() => pick(signal.workflow ?? '')}>{signal.title}</button>
-            {:else}<p class="s-title">{signal.title}</p>{/if}
-            <p class="small muted">{signal.workflow && !view.gut[signal.workflow] ? 'Worth a decision this week. Open it to make your gut call first.' : signal.detail}</p>
-            {#if view.interrupts.includes(signal)}<p class="small"><span class="pill">Interrupts this week</span></p>{/if}
-          </div>
+        <p class="small muted">Lower-priority items, ranked by score. They never interrupt you.</p>
+        {#each shown as signal (signal.kind + signal.title)}
+          <div class="row-signal"><SignalItem {signal} compact hideAnswer={masked(signal)} open={pick} /></div>
         {:else}
-          <p class="small muted">Nothing needs your attention this week.</p>
+          <p class="small muted">Nothing else this week.</p>
         {/each}
+        {#if brief.length > 5}
+          <button class="btn ghost more" onclick={() => showAll = !showAll}>{showAll ? 'Show fewer' : `Show all ${brief.length}`}</button>
+        {/if}
       </aside>
     </div>
 
@@ -90,10 +106,12 @@
   .index button:hover { background: var(--sheet); }
   .index button[aria-pressed=true] { background: var(--sheet); box-shadow: inset 3px 0 0 var(--ink); }
   .i-title { font-weight: 500; }
-  .brief { display: grid; gap: 0; }
-  .signal { border-top: 1px solid var(--rule); padding: 12px 0; display: grid; gap: 4px; }
-  .s-title { font-weight: 500; }
-  .link { background: none; border: 0; padding: 0; font: 500 var(--step-0) var(--sans); color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .brief { display: grid; gap: 4px; }
+  .row-signal { border-top: 1px solid var(--rule); padding: 12px 0; }
+  .more { justify-self: start; margin-top: 4px; }
+  .needs { margin-bottom: 32px; display: grid; gap: 12px; }
+  .needs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .need { border: 1px solid var(--rule); border-left: 3px solid var(--ink); border-radius: var(--radius-s); padding: 14px 16px; background: var(--paper); }
   .empty { max-width: 640px; }
   @media (max-width: 980px) {
     .layout { grid-template-columns: 1fr; }

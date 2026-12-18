@@ -6,7 +6,8 @@ export type Option = {kind: Kind; label: string; minutes: string | null; cost: s
 export type Card = {step: Step; winner: Option; options: Option[]; alternative: Option | null; flip: {option: Kind; volume: number; against: Kind} | null; confidence: string; caveat: string; explanation: string[]};
 export type Line = {row: number; date: string; descriptor: string; amount: string; currency: string};
 export type Charge = {key: string; name: string; tool: string | null; match: string; currency: string; monthly: string; cadence: string; renewal: string | null; lines: Line[]};
-export type Signal = {title: string; detail: string; score: number | null; workflow: string | null};
+export type Signal = {kind: string; title: string; detail: string; score: number | null; workflow: string | null; keys: string[];
+  value: string | null; confidence: number; urgency: number; why: string};
 export type Profile = {name: string; stage: string; team: number; revenue: string; budget: number | null; goal: string; interruptions: number};
 export type Decision = {id: string; workflow: string; action: 'Adopt' | 'Pilot' | 'Defer' | 'Reject'; option: Kind; reason: string | null; until: string | null; at: string};
 export type Pilot = {baseline_minutes:number; trial_minutes:number; baseline_quality:number; trial_quality:number; note:string};

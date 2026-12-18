@@ -9,8 +9,8 @@
 
   let {children}: {children: Snippet} = $props();
   const links = [
-    ['/today/', 'Today'], ['/audit/', 'Stack audit'], ['/workflow/', 'Workflow map'], ['/stack/', 'Stack'],
-    ['/market/', 'Market'], ['/decisions/', 'Decisions'], ['/replay/', 'Replay'], ['/trust/', 'Trust']
+    ['/today/', 'Today'], ['/audit/', 'Stack audit'], ['/workflow/', 'Workflow map'], ['/stack/', 'Subscriptions'],
+    ['/market/', 'Market'], ['/decisions/', 'Decisions'], ['/trust/', 'Trust']
   ] as const;
 
   onMount(() => { void ledger.load(); void ledger.loadCatalogue(); });
@@ -57,6 +57,7 @@
 
 <footer class="wrap foot small muted">
   <p>Volt records your decisions. It never buys, cancels, switches or messages anyone, and it takes no affiliate money.</p>
+  <p><a href="/replay/">Replay study</a> · <a href="/api/catalogue">Open catalogue</a> · <a href="https://github.com/rahulgunwanistudy-2005/QuarterMaster">Source</a></p>
 </footer>
 
 <style>
@@ -76,7 +77,7 @@
   main { min-height: 60vh; padding-bottom: 72px; }
   .status { display: grid; gap: 8px; padding-top: 16px; }
   .status:empty { padding-top: 0; }
-  .foot { border-top: 1px solid var(--rule); padding-block: 24px 40px; }
+  .foot { border-top: 1px solid var(--rule); padding-block: 24px 40px; display: grid; gap: 6px; }
   @media (max-width: 640px) {
     .who { display: none; }
     .tabs { gap: 20px; }

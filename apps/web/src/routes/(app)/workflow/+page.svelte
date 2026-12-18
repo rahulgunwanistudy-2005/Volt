@@ -3,6 +3,7 @@
   import {api, money, shortDate, type Step, type View} from '../../../lib/model';
   import {ledger} from '../../../lib/state.svelte';
   import PageHead from '../../../lib/ui/PageHead.svelte';
+  import SetupSteps from '../../../lib/ui/SetupSteps.svelte';
   import WorkflowForm from '../../../lib/WorkflowForm.svelte';
 
   let view = $derived(ledger.view);
@@ -24,6 +25,8 @@
 <PageHead title="Workflow map">
   Each recurring step with who does it, how long it takes and what it costs. Measured times come from your task log; everything else is labelled as an estimate.
 </PageHead>
+
+{#if ledger.view}<SetupSteps view={ledger.view} current="/workflow/" />{/if}
 
 {#if view}
   <div class="stack-lg">

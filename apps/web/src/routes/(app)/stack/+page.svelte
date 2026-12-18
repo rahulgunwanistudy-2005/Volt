@@ -13,9 +13,9 @@
   }
 </script>
 
-<svelte:head><title>Stack · Volt</title></svelte:head>
+<svelte:head><title>Subscriptions · Volt</title></svelte:head>
 
-<PageHead title="Stack">
+<PageHead title="Subscriptions">
   Every paid tool on the statement with its cadence, renewal, overlaps, usage signals and data policy where a dated source exists.
 </PageHead>
 

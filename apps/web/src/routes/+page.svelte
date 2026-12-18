@@ -124,6 +124,15 @@
     </div>
   </section>
 
+  <section class="wrap steps" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="visually-hidden">How it works</h2>
+    <ol>
+      <li><span class="step-n num">1</span><div><h3>Upload a statement</h3><p class="muted">A card or bank CSV. Volt finds every recurring tool, overlap, idle seat and renewal, each linked to its rows.</p></div></li>
+      <li><span class="step-n num">2</span><div><h3>Confirm what it found</h3><p class="muted">Check each merchant match and add the tasks your team repeats. Estimates stay labelled as estimates.</p></div></li>
+      <li><span class="step-n num">3</span><div><h3>Decide with the arithmetic</h3><p class="muted">Gut call first, then five options priced for your volume. Adopt, pilot, defer or reject. You make the change.</p></div></li>
+    </ol>
+  </section>
+
   <section id="how" class="wrap split">
     <div>
       <h2>Five ways to do any job</h2>
@@ -160,7 +169,7 @@
     <div><h2>It advises. You decide.</h2></div>
     <ul class="never">
       {#each never as [head, body] (head)}
-        <li><h4>{head}</h4><p class="muted">{body}</p></li>
+        <li><h3>{head}</h3><p class="muted">{body}</p></li>
       {/each}
     </ul>
   </section>
@@ -236,6 +245,11 @@
   .line { height: 36px; background: rgba(255,255,255,.1); }
   .chart-skel { height: 320px; background: rgba(255,255,255,.08); }
 
+  .steps { padding-block: clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--rule); }
+  .steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+  .steps h3 { font-size: var(--step-2); margin-bottom: 6px; }
+  .step-n { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-size: var(--step--1); margin-top: 2px; }
   .split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); padding-block: clamp(56px, 8vw, 104px); border-bottom: 1px solid var(--rule); }
   .split h2 { margin-bottom: 18px; }
   .five { margin: 0; display: grid; }
@@ -262,6 +276,7 @@
   .t-label { color: rgba(255,255,255,.6); font-size: var(--step--1); }
 
   .never { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .never h3 { font: 600 var(--step-0)/1.4 var(--sans); letter-spacing: 0; }
   .never li { border-top: 1px solid var(--rule); padding: 18px 0 22px; display: grid; gap: 6px; }
 
   code { font-size: .92em; background: var(--sheet); padding: 1px 6px; border-radius: 4px; }
@@ -271,7 +286,7 @@
 
   @media (max-width: 900px) {
     .top nav { display: none; }
-    .band-inner, .split, .trace-grid { grid-template-columns: 1fr; }
+    .band-inner, .split, .trace-grid, .steps ol { grid-template-columns: 1fr; }
     .notes { max-width: none; }
   }
   @media (max-width: 760px) {

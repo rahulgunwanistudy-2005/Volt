@@ -34,6 +34,16 @@
   let sources = $derived(facts.filter((fact) => card.options.some((o) => o.label.toLowerCase().includes(fact.tool.toLowerCase()))));
   let option = $derived(chosen || winner.kind);
   const qualityNames = ['', 'Draft', 'Production', 'High stakes'];
+  /** What each option's figures rest on: a dated public source, the founder's own estimate, or nothing yet. */
+  function basis(label: string) {
+    const mine = facts.filter((f) => label.toLowerCase().includes(f.tool.toLowerCase()));
+    const price = mine.find((f) => f.field.includes('usd') || f.field.includes('price'));
+    const policy = mine.find((f) => f.field.startsWith('data_policy'));
+    return {
+      price: price ? `Cited, ${shortDate(price.retrieved)}${price.stale ? ', needs refresh' : ''}` : /scenario|quote/i.test(label) ? 'Scenario quote' : 'Your figure',
+      policy: policy ? policy.value : 'Unverified'
+    };
+  }
 
   /** The strongest honest case for the best option that did not win, from the same computed inputs. */
   let bestCase = $derived.by(() => {
@@ -158,6 +168,18 @@
         <p>{(explanation?.sentences ?? card.explanation).join(' ')}</p>
         {#if explanation}<p class="small muted">{explanation.method === 'verified model selection' ? 'A model chose these sentences from claims Volt computed. The checker accepted them.' : 'Template explanation.'} {explanation.review_note ?? ''}</p>{/if}
         <div><button class="btn" disabled={explaining} onclick={requestExplanation}>{explaining ? 'Checking the explanation' : 'Ask the model to explain'}</button></div>
+        <div class="scroll-x">
+          <table class="ledger basis">
+            <caption class="small muted">What each figure rests on. Cited facts beat estimates; a model judgment is never allowed to override a cited fact.</caption>
+            <thead><tr><th scope="col">Option</th><th scope="col">Monthly cost</th><th scope="col">Time and quality</th><th scope="col">Trains on your data</th></tr></thead>
+            <tbody>
+              {#each card.options.filter((o) => o.minutes !== null) as item (item.kind)}
+                {@const b = basis(item.label)}
+                <tr><td>{item.kind}<span class="small muted block">{item.label}</span></td><td>{b.price}</td><td>{item.kind === 'Keep' && card.step.measured ? 'Measured from your task log' : 'Your estimate'}</td><td>{b.policy}</td></tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
         <p class="small muted">Formula: hours saved × hourly value − change in monthly cost − switching cost ÷ {card.step.payback}-month payback. Every figure above shows its working when you hover or focus it.</p>
         {#if sources.length}
           <ul class="sources">
@@ -231,6 +253,7 @@
   .doubt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .doubt h4 { margin-bottom: 4px; }
   .how { padding-bottom: 20px; }
+  .basis caption { text-align: left; padding-bottom: 8px; }
   .sources { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .decide { display: grid; gap: 14px; border-top: 1px solid var(--rule); padding-top: 24px; }
   .decide h3 { margin: 0; }

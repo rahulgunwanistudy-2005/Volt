@@ -57,6 +57,7 @@
       {#if cal}
         <p class="muted">On {cal.questions} labelled questions, {cal.model} sounded certain far more often than it was right: {(cal.accuracy * 100).toFixed(0)}% correct on held-out tools. Calibration cuts the expected calibration error from <span class="num">{cal.ece_before.toFixed(3)}</span> to <span class="num">{cal.ece_after.toFixed(3)}</span> by lowering its stated confidence to match.</p>
         <p class="muted small">That is why Volt answers from a cited fact whenever one exists, and shows a judgment only with its calibrated probability.</p>
+      <p class="small"><a href="/replay/">How Volt is checked against real founders’ decisions</a></p>
       {:else}
         <p class="muted">Calibration results are not available on this server.</p>
       {/if}

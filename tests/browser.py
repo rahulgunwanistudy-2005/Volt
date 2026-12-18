@@ -22,11 +22,13 @@ def sample(page: Page, suffix: str, dark: bool) -> None:
     page.get_by_role("button", name="Explore a sample business").click()
     expect(page.get_by_role("heading", name="Stack audit", exact=True)).to_be_visible()
     expect(page.get_by_text("$402.00", exact=True)).to_be_visible()
+    expect(page.get_by_label("Statement summary").get_by_text("$100.00", exact=True)).to_be_visible()
     page.locator("summary", has_text="Meeting notes").click()
     expect(page.locator("details[open]").get_by_role("cell", name="Otter", exact=True)).to_be_visible()
     page.screenshot(path=QA / f"audit-{suffix}.png")
 
     page.get_by_role("link", name="Open today’s decisions").click()
+    expect(page.get_by_role("heading", name="Needs you this week")).to_be_visible()
     page.get_by_role("button", name=re.compile("Prepare the investor deck")).click()
     expect(page.get_by_role("heading", name="Your gut call first")).to_be_visible()
     page.get_by_role("button", name="Keep", exact=True).click()
@@ -48,8 +50,7 @@ def sample(page: Page, suffix: str, dark: bool) -> None:
     page.get_by_role("button", name="Record decision").click()
     expect(page.get_by_role("navigation", name="Decisions").get_by_text("Muted by your decision")).to_be_visible()
     page.get_by_role("button", name="Advance a week").click()
-    brief = page.get_by_role("complementary", name="Monday brief")
-    expect(brief.get_by_text("New Canva pitch workflow", exact=True)).to_be_visible()
+    expect(page.get_by_text("New Canva pitch workflow", exact=True).first).to_be_visible()
 
     page.get_by_role("link", name="Market", exact=True).click()
     expect(page.get_by_text("Fictional launch.", exact=False)).to_be_visible()

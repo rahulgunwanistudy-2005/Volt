@@ -2,6 +2,7 @@
   import {api, money, type Profile, type View} from '../../../lib/model';
   import {ledger} from '../../../lib/state.svelte';
   import PageHead from '../../../lib/ui/PageHead.svelte';
+  import SetupSteps from '../../../lib/ui/SetupSteps.svelte';
 
   let view = $derived(ledger.view);
   let profile = $state<Profile>({name: 'My business', stage: 'Exploring', team: 1, revenue: '', budget: null, goal: '', interruptions: 3});
@@ -29,6 +30,8 @@
   Confirm what each charge is, tell Volt a little about the business, and add usage or calendar exports if you have them. Each step is yours to check.
   {#snippet actions()}<a class="btn primary" href="/workflow/">Continue to the workflow map</a>{/snippet}
 </PageHead>
+
+{#if ledger.view}<SetupSteps view={ledger.view} current="/onboarding/" />{/if}
 
 {#if view}
   <div class="stack-lg">

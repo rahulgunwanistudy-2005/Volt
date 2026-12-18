@@ -3,6 +3,7 @@
   import {ledger} from '../../../lib/state.svelte';
   import Figure from '../../../lib/ui/Figure.svelte';
   import PageHead from '../../../lib/ui/PageHead.svelte';
+  import SignalItem from '../../../lib/ui/SignalItem.svelte';
 
   let view = $derived(ledger.view);
   let query = $state('');
@@ -31,9 +32,9 @@
   <div class="stack-lg">
     <section class="stack" aria-labelledby="changes">
       <h2 id="changes" class="h3">Changes that matter to you</h2>
-      {#each view.market as signal (signal.title)}
+      {#each view.market as signal (signal.kind + signal.title)}
         <div class="change">
-          <div><p class="c-title">{signal.title}</p><p class="small muted">{signal.detail}</p></div>
+          <SignalItem {signal} />
           {#if signal.workflow}<a class="btn" href="/today/?card={signal.workflow}">Review the decision</a>{/if}
         </div>
       {:else}
@@ -82,7 +83,6 @@
 <style>
   .h3 { font-size: var(--step-2); }
   .change { display: flex; justify-content: space-between; gap: 16px; align-items: center; border-top: 1px solid var(--rule); padding: 14px 0; flex-wrap: wrap; }
-  .c-title { font-weight: 500; }
   .search { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
   .tools { list-style: none; margin: 0; padding: 0; }
   .tools li { display: grid; gap: 2px; border-top: 1px solid var(--rule); padding: 10px 0; }
