@@ -1,15 +1,19 @@
 """Founder checkpoints and scheduled briefing state."""
 
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
+from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
+from .catalogue import ROOT
 from .decide import Card, Kind, Step, score
 from .ingest import Activity, Audit, Line, audit
-from .sample import ANNUAL, LAUNCH, START, activities, statement, workflow
+from .inputs import calendar_summary
+from .sample import ANNUAL, EVENTS, START, activities, statement, workflow
+from .triggers import StageChange, Trigger, evaluate, split
 
 
 class Profile(BaseModel):
@@ -78,13 +82,18 @@ class Workspace(BaseModel):
     pilots: dict[str, PilotResult] = Field(default_factory=dict)
     outcomes: list[Outcome] = Field(default_factory=list)
     dismissed_preferences: set[str] = Field(default_factory=set)
+    stage_changes: list[StageChange] = Field(default_factory=list)
 
 
-class Signal(BaseModel):
-    title: str
-    detail: str
-    score: float | None
-    workflow: str | None = None
+Signal = Trigger
+SAMPLE_CALENDAR = Path(ROOT / "data/sample/calendar.ics")
+
+
+def sample_calendar(as_of: date) -> dict[str, int]:
+    """The fictional calendar, limited to weeks that have started by the sample date."""
+    summary = calendar_summary(SAMPLE_CALENDAR.read_bytes())
+    week = as_of.isocalendar()
+    return {key: minutes for key, minutes in summary.items() if key[:8] <= f"{week.year}-W{week.week:02}"}
 
 
 class View(BaseModel):
@@ -129,7 +138,6 @@ def view(ws: Workspace, today: date) -> View:
     preferences = [decision for decision in latest.values()
                    if decision.action == "Reject" and decision.workflow not in ws.dismissed_preferences]
     suppressed: set[str] = set()
-    signals: list[Signal] = []
     for card in cards:
         prior = latest.get(card.step.id)
         if prior and prior.action == "Defer" and prior.until and as_of < prior.until:
@@ -139,36 +147,21 @@ def view(ws: Workspace, today: date) -> View:
             and (prior.next_volume is None or card.step.volume < prior.next_volume)
         ):
             suppressed.add(card.step.id)
-        if card.step.id not in suppressed and card.winner.value and card.winner.value > 0 and not card.winner.blocked:
-            signals.append(Signal(title=card.step.title, detail=f"{card.winner.kind} ranks first.",
-                                  score=float(card.winner.value) * 0.6, workflow=card.step.id))
-    for finding in analysis.findings:
-        if finding.kind == "Renewal" and not any(
-            c.key in finding.keys and c.renewal and (c.renewal - as_of).days <= 14 for c in analysis.charges
-        ):
-            continue
-        signals.append(Signal(title=finding.title, detail=finding.detail, score=None))
-    for decision in latest.values():
-        if decision.action == "Adopt":
-            days = (as_of - decision.at).days
-            verified = {(outcome.decision_id, outcome.checkpoint) for outcome in ws.outcomes}
-            for checkpoint in (30, 90):
-                if days >= checkpoint and (decision.id, checkpoint) not in verified:
-                    signals.append(Signal(title=f"{checkpoint}-day outcome check",
-                                          detail=f"Record actual time and spend for {decision.workflow}.",
-                                          score=None, workflow=decision.workflow))
-    market: list[Signal] = []
-    if ws.sample and LAUNCH <= as_of < LAUNCH + timedelta(days=30):
-        launch = Signal(title="New Canva pitch workflow", detail="Fictional launch. Review the investor deck comparison.",
-                        score=None, workflow="decks")
-        market.append(launch)
-        if "decks" not in suppressed:
-            signals.append(launch)
-    ranked = sorted(signals, key=lambda item: -(item.score or 0))
-    # The current briefing is a view. Delivery uses separately scheduled jobs.
-    interruptions = [item for item in ranked if item.score is not None and item.score >= 25][:ws.profile.interruptions]
+    verified = {(outcome.decision_id, outcome.checkpoint) for outcome in ws.outcomes}
+    due = [(decision.workflow, checkpoint) for decision in latest.values() if decision.action == "Adopt"
+           for checkpoint in (30, 90)
+           if (as_of - decision.at).days >= checkpoint and (decision.id, checkpoint) not in verified]
+    calendar = sample_calendar(as_of) if ws.sample else ws.calendar
+    triggers = evaluate(
+        as_of=as_of, cards=cards, audit=analysis, usage=usage, calendar=calendar,
+        decisions=[(d.workflow, d.action, d.option, d.at, d.next_volume) for d in latest.values()
+                   if d.action in ("Adopt", "Reject")],
+        events=EVENTS if ws.sample else [], stage_changes=ws.stage_changes, outcomes_due=due, suppressed=suppressed,
+    )
+    market = [item for item in triggers if item.kind in ("Launch", "Price change", "Risk")]
+    interruptions, brief = split(triggers, ws.profile.interruptions)
     return View(sample=ws.sample, profile=ws.profile, audit=analysis, cards=cards, market=market,
-                brief=[item for item in ranked if item not in interruptions], interrupts=interruptions,
+                brief=brief, interrupts=interruptions,
                 gut=ws.gut, gut_matches=sum(ws.gut.get(card.step.id) == card.winner.kind for card in cards),
                 decisions=ws.decisions, preferences=preferences, pilots=ws.pilots, outcomes=ws.outcomes,
-                suppressed=sorted(suppressed), calendar=ws.calendar)
+                suppressed=sorted(suppressed), calendar=calendar)

@@ -7,12 +7,22 @@ from random import Random
 
 from .decide import Candidate, Kind, Step
 from .ingest import Activity, Line, audit
+from .triggers import CatalogueEvent
 
 START = date(2026, 12, 18)
 LAUNCH = START + timedelta(days=5)
 PROFILE = {"stage": "Pre-seed", "team": 4, "revenue": "Early recurring revenue", "budget": 650,
            "goal": "Raise a seed round and preserve time for customer calls."}
 ANNUAL = {"loom atlassian"}
+RISK = START + timedelta(days=10)
+
+# Fictional market events for the time-travel demo. They are not claims about the real vendors.
+EVENTS = [
+    CatalogueEvent(kind="Launch", at=LAUNCH, title="New Canva pitch workflow", fictional=True, workflow="decks",
+                   detail="Fictional launch. It could change the investor deck comparison."),
+    CatalogueEvent(kind="Risk", at=RISK, title="Otter policy change", fictional=True, tools=["otter"],
+                   detail="Fictional policy change: recordings may be used to train models unless you opt out."),
+]
 
 # Contract amounts in the fictional company's ledger, not vendor prices.
 PLANS = (

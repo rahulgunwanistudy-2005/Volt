@@ -14,6 +14,7 @@ from typing import Literal
 from urllib.parse import unquote
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ValidationError
 from qm.catalogue import FACTS, TOOLS, export_csv
@@ -25,6 +26,7 @@ from qm.inputs import calendar_summary, usage_records
 from qm.llm import Gateway
 from qm.retrieval import SearchResult, search
 from qm.sample import PROFILE, START
+from qm.triggers import StageChange
 from qm.workspace import (
     Action,
     Decision,
@@ -57,6 +59,8 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Volt", lifespan=lifespan)
+# Compress HTML, JS and JSON. Starlette leaves text/event-stream uncompressed, so live updates still stream.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 
 @app.middleware("http")
@@ -240,6 +244,9 @@ async def confirm_merchant(request: Request, response: Response, merchant: Merch
 @app.put("/api/workspace/profile")
 async def profile(request: Request, response: Response, data: Profile) -> View:
     async with store.edit(session_key(request, response)) as ws:
+        today = ws.clock if ws.sample else clock.today()
+        if data.stage.strip() and data.stage.strip() != ws.profile.stage.strip():
+            ws.stage_changes = [*ws.stage_changes[-9:], StageChange(at=today, before=ws.profile.stage, after=data.stage)]
         ws.profile = data.model_copy(update={"name": "Lumen"}) if ws.sample else data
         return view(ws, clock.today())
 
