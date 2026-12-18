@@ -34,6 +34,7 @@ The public catalogue is available as [JSON](https://quartermaster-ledger.onrende
 - [Challenge brief](docs/brief.md), [architecture](docs/architecture.md), [free-stack ADR](docs/adr/0001-free-stack.md) and [deployment](infra/DEPLOY.md)
 - [Runtime AI disclosure](docs/ai-disclosure.md), [AI-assisted building](docs/ai-assisted-building.md), [responsible AI](docs/responsible-ai.md) and [human judgment](docs/human-judgment.md)
 - [Design decision](design/DECISION.md) and [visual QA](design/qa/README.md)
+- [Founder self-study guide](docs/founder-self-study.md)
 - [Latest evals](evals/reports/latest.md), [calibration data](evals/reports/calibration.json), [replay report](docs/replay-report.md), [time-saved report](docs/time-saved-report.md), [study protocol](study/protocol.md) and [study timer](study/timer.html)
 - [Devpost copy](docs/devpost.md), [video script](docs/video-script.md) and [recruiting material](docs/recruiting.md)
 
