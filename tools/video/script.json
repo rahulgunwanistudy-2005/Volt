@@ -1,0 +1,92 @@
+[
+  {
+    "id": "title",
+    "slide": [
+      "Volt",
+      "Pay for the AI tools that pay you back."
+    ],
+    "say": "This is Volt. It tells a small business which AI tools are worth paying for, task by task: a tool, a cheaper one, one it already pays for, or the owner's own hands. The owner makes every decision."
+  },
+  {
+    "id": "origin",
+    "slide": [
+      "It started with a clothing shop",
+      "Taking the stock online, the owner and the sellers next door kept adding tools. Nobody could say which were worth it."
+    ],
+    "say": "Volt started with a family clothing shop in our city. Taking their stock online, the owner and the sellers next door kept adding tools: one for photos, one for descriptions, one for messages. Pricing pages couldn't tell them which ones would pay for themselves."
+  },
+  {
+    "id": "band",
+    "live": "band",
+    "say": "Volt answers with arithmetic. Here is a fictional startup's investor deck. At one deck a month, doing it by hand wins. Slide to three, and the paid tool starts paying for itself. The yellow dot follows the winner."
+  },
+  {
+    "id": "audit",
+    "live": "audit",
+    "say": "Upload a card statement and Volt audits it in seconds. Mira's Cloth House, a fictional shop, spends 94 dollars a month. Canva and Photoroom do the same job, and Photoroom is near its plan limit. Every finding links to the statement rows."
+  },
+  {
+    "id": "today",
+    "live": "today",
+    "say": "Volt is proactive, but quiet. Every trigger is scored by monthly value, confidence and urgency. Only a few may interrupt the owner each week. The rest wait for the Monday brief."
+  },
+  {
+    "id": "gut",
+    "live": "gut",
+    "say": "Before any numbers appear, the owner makes a gut call. Volt tracks how often instinct matches the arithmetic. That is the first human checkpoint."
+  },
+  {
+    "id": "byhand",
+    "live": "byhand",
+    "say": "For customer messages, Volt says: keep replying yourself. Regulars expect the owner's voice, so the AI assistant is ruled out at this quality bar. Volt tells you when not to use AI."
+  },
+  {
+    "id": "cheaper",
+    "live": "cheaper",
+    "say": "For product descriptions, the free chatbot plan is enough. Every figure shows its formula, and Volt makes the best case for the option that lost, so the owner can push back."
+  },
+  {
+    "id": "decide",
+    "live": "decide",
+    "say": "Then the owner decides: adopt, pilot, defer, or reject with a reason. Volt remembers the reason and keeps similar cards quiet until the numbers change."
+  },
+  {
+    "id": "travel",
+    "live": "travel",
+    "say": "Time travel shows what happens next. A week later, a fictional store builder launches a free description writer, and the card updates itself."
+  },
+  {
+    "id": "guard",
+    "slide": [
+      "It advises. You decide.",
+      "Never buys, cancels or messages anyone. No affiliate money. Business data never reaches a hosted model."
+    ],
+    "say": "Volt never buys, cancels or messages anyone. It takes no affiliate money, and a test fails the build if any link carries a referral tag. Business data never reaches a hosted model."
+  },
+  {
+    "id": "calibration",
+    "live": "trust",
+    "say": "We measured our own AI honestly. The local model sounded certain but was right only 56 percent of the time. Calibration corrects its confidence, so Volt answers from cited facts first."
+  },
+  {
+    "id": "proof",
+    "slide": [
+      "Measured, not claimed",
+      "95 quoted, dated facts \u00b7 40 of 40 injection attacks changed nothing \u00b7 88 tests \u00b7 0 model calls per decision card \u00b7 free models only"
+    ],
+    "say": "Ninety-five quoted, dated facts on the market. Forty out of forty prompt-injection attacks changed nothing. Eighty-eight tests and green CI. Zero model calls per decision card, and only free or open-weight models."
+  },
+  {
+    "id": "replay",
+    "live": "replay",
+    "say": "And Replay checks Volt against reality: it audits a past statement, then compares its flags with what the owner actually did afterwards. Hits, false alarms and misses, confirmed by the owner."
+  },
+  {
+    "id": "close",
+    "slide": [
+      "Time to think, and the thinking stays yours.",
+      "It tells you when not to use AI. That's how you know it's on your side."
+    ],
+    "say": "Volt gives founders back their time to think, and keeps the thinking theirs. It tells you when not to use AI. That's how you know it's on your side."
+  }
+]
