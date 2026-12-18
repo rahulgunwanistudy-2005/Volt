@@ -128,10 +128,10 @@
             {#each result.options as item (item.kind)}
               <tr class:lead={item.kind === winner.kind && !item.blocked} class:out={!!item.blocked}>
                 <td><strong>{item.kind}</strong><span class="small muted block">{item.label}</span></td>
-                <td class="num right">{item.minutes === null ? '—' : Number(item.minutes).toFixed(0)}</td>
-                <td class="num right">{item.cost === null ? '—' : money(item.cost)}</td>
-                <td class="num right">{#if item.value === null}—{:else}<Figure why={formula(card, item, hourly)}>{money(item.value)}</Figure>{/if}</td>
-                <td>{#if item.kind === winner.kind && !item.blocked}<span class="pill volt">Recommended</span>{:else}<span class="small" class:muted={!item.blocked}>{status(item.kind, item.blocked)}</span>{/if}</td>
+                <td class="num right" data-label="Minutes per task">{item.minutes === null ? '—' : Number(item.minutes).toFixed(0)}</td>
+                <td class="num right" data-label="Monthly cost">{item.cost === null ? '—' : money(item.cost)}</td>
+                <td class="num right" data-label="Net value a month">{#if item.value === null}—{:else}<Figure why={formula(card, item, hourly)}>{money(item.value)}</Figure>{/if}</td>
+                <td class="state">{#if item.kind === winner.kind && !item.blocked}<span class="pill volt">Recommended</span>{:else}<span class="small" class:muted={!item.blocked}>{status(item.kind, item.blocked)}</span>{/if}</td>
               </tr>
             {/each}
           </tbody>
@@ -207,7 +207,7 @@
 
 <style>
   .card { border: 1px solid var(--rule); border-radius: var(--radius-l); padding: clamp(18px, 3vw, 36px); display: grid; gap: 28px; background: var(--paper); }
-  .card-head { display: grid; gap: 8px; }
+  .card-head { display: grid; gap: 8px; justify-items: start; }
   .card-head h2 { font-size: var(--step-4); }
   .note { max-width: 70ch; }
   h3 { font-size: var(--step-2); margin-bottom: 10px; }
@@ -235,12 +235,21 @@
   .decide { display: grid; gap: 14px; border-top: 1px solid var(--rule); padding-top: 24px; }
   .decide h3 { margin: 0; }
   .segments { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: var(--radius-s); overflow: hidden; width: fit-content; max-width: 100%; }
-  .segment { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: var(--step--1); cursor: pointer; }
+  .segment { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: var(--step--1); cursor: pointer; }
   .segment + .segment { border-left: 1px solid var(--rule-strong); }
-  .segment input { position: absolute; opacity: 0; pointer-events: none; }
+  .segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .segment:has(input:checked) { background: var(--ink); color: var(--paper); }
   .segment:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
   .history { list-style: none; margin: 0; padding: 0 0 16px; display: grid; gap: 8px; }
+  @media (max-width: 640px) {
+    .options thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .options tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; padding: 12px 8px; border-bottom: 1px solid var(--rule); }
+    .options td { border: 0; padding: 0; text-align: left; }
+    .options td:first-child, .options td.state { grid-column: 1 / -1; }
+    .options td[data-label]::before { content: attr(data-label); display: block; font: 400 11px/1.4 var(--sans); color: var(--slate); }
+    .options tr.lead td { background: none; }
+    .options tr.lead { background: color-mix(in srgb, var(--volt) 14%, transparent); }
+  }
   @media (max-width: 760px) {
     .sliders, .doubt { grid-template-columns: 1fr; }
     .value { text-align: left; }

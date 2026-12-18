@@ -1,6 +1,7 @@
 """Exercise the built interface against the live FastAPI service."""
 
 import os
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -11,57 +12,68 @@ QA = Path("design/qa")
 
 
 def sample(page: Page, suffix: str, dark: bool) -> None:
-    page.goto(BASE, wait_until="networkidle")
+    page.goto(BASE + "/", wait_until="networkidle")
     if dark:
         page.get_by_role("button", name="Use dark theme").click()
-    expect(page.get_by_role("heading", name="Consolidate customer call notes")).to_be_visible()
+    expect(page.get_by_role("heading", name="Pay for the AI tools that pay you back.")).to_be_visible()
+    expect(page.get_by_text("Recommended: Keep")).to_be_visible()
     page.screenshot(path=QA / f"landing-{suffix}.png")
+
     page.get_by_role("button", name="Explore a sample business").click()
     expect(page.get_by_role("heading", name="Stack audit", exact=True)).to_be_visible()
     expect(page.get_by_text("$402.00", exact=True)).to_be_visible()
-    expect(page.get_by_text("Overlap / Meeting notes")).to_be_visible()
-    page.get_by_text("Overlap / Meeting notes").click()
-    expect(page.locator("details[open]").get_by_text("Otter · row", exact=False)).to_be_visible()
+    page.locator("summary", has_text="Meeting notes").click()
+    expect(page.locator("details[open]").get_by_role("cell", name="Otter", exact=True)).to_be_visible()
     page.screenshot(path=QA / f"audit-{suffix}.png")
-    page.get_by_role("button", name="Open decision ledger").click()
-    expect(page.get_by_text("Your gut call")).to_be_visible()
+
+    page.get_by_role("link", name="Open today’s decisions").click()
+    page.get_by_role("button", name=re.compile("Prepare the investor deck")).click()
+    expect(page.get_by_role("heading", name="Your gut call first")).to_be_visible()
     page.get_by_role("button", name="Keep", exact=True).click()
-    expect(page.get_by_text("Break-even at 3 per month.")).to_be_visible()
-    expect(page.locator(".card .standout")).to_contain_text("Keep")
-    slider = page.get_by_role("slider", name="Tasks / month", exact=False)
+    expect(page.get_by_text("Better becomes worth it from 3 tasks a month.")).to_be_visible()
+    verdict = page.locator(".verdict")
+    expect(verdict).to_contain_text("Recommended: Keep")
+    slider = page.get_by_role("slider", name=re.compile("Tasks a month"))
     slider.focus()
     slider.press("ArrowRight")
     slider.press("ArrowRight")
-    expect(page.locator(".card .standout")).to_contain_text("Better")
-    expect(page.locator(".card .standout")).to_contain_text("$55.00")
+    expect(verdict).to_contain_text("Recommended: Better")
+    expect(verdict).to_contain_text("$55.00")
     page.screenshot(path=QA / f"decision-{suffix}.png", full_page=True)
-    page.get_by_label("Founder action").select_option("Reject")
+
+    page.get_by_role("button", name="Reset to your numbers").click()
+    expect(verdict).to_contain_text("Recommended: Keep")
+    page.get_by_role("radio", name="Reject").check()
     page.get_by_label("Reason").select_option("Quality")
     page.get_by_role("button", name="Record decision").click()
-    expect(page.get_by_text("Muted by your decision")).to_be_visible()
+    expect(page.get_by_role("navigation", name="Decisions").get_by_text("Muted by your decision")).to_be_visible()
     page.get_by_role("button", name="Advance a week").click()
-    expect(page.get_by_role("complementary", name="Monday brief").get_by_text("New Canva pitch workflow", exact=True)).to_be_visible()
-    page.get_by_role("button", name="Market", exact=True).click()
+    brief = page.get_by_role("complementary", name="Monday brief")
+    expect(brief.get_by_text("New Canva pitch workflow", exact=True)).to_be_visible()
+
+    page.get_by_role("link", name="Market", exact=True).click()
     expect(page.get_by_text("Fictional launch.", exact=False)).to_be_visible()
-    page.get_by_role("navigation").get_by_role("button", name="Trust", exact=True).click()
+    page.get_by_role("link", name="Trust", exact=True).click()
+    expect(page.get_by_role("img", name=re.compile("Reliability diagram"))).to_be_visible()
+    page.screenshot(path=QA / f"trust-{suffix}.png", full_page=True)
     page.get_by_role("button", name="Delete everything").click()
     page.get_by_role("button", name="Delete workspace data").click()
-    expect(page.get_by_role("heading", name="Which AI tools are worth keeping?")).to_be_visible()
+    expect(page.get_by_role("heading", name="Pay for the AI tools that pay you back.")).to_be_visible()
 
 
 def upload(page: Page) -> None:
-    page.goto(BASE, wait_until="networkidle")
-    page.get_by_role("button", name="Audit my stack in 5 minutes").click()
-    file = page.get_by_label("Statement CSV")
+    page.goto(BASE + "/", wait_until="networkidle")
+    page.get_by_role("link", name="Audit my stack in 5 minutes").click()
     today = datetime.now(UTC).date()
-    file.set_input_files({"name": "statement.csv", "mimeType": "text/csv",
-                          "buffer": f"Date,Description,Amount\n{today},OTTER AI,24\n".encode()})
+    page.get_by_label("Statement CSV").set_input_files({
+        "name": "statement.csv", "mimeType": "text/csv",
+        "buffer": f"Date,Description,Amount\n{today},OTTER AI,24\n".encode()})
     page.get_by_role("button", name="Run stack audit").click()
-    expect(page.locator(".metrics").get_by_text("$24.00", exact=True)).to_be_visible()
-    page.get_by_role("button", name="Confirm merchant mappings").click()
+    expect(page.get_by_label("Statement summary").get_by_text("$24.00", exact=True)).to_be_visible()
+    page.get_by_role("link", name="Confirm merchant mappings").click()
     page.get_by_role("button", name="Confirm", exact=True).click()
-    expect(page.get_by_text("confirmed", exact=True)).to_be_visible()
-    page.get_by_role("button", name="Build my workflow map").click()
+    expect(page.get_by_text("Confirmed by you.", exact=False)).to_be_visible()
+    page.get_by_role("link", name="Continue to the workflow map").click()
     page.get_by_label("Workflow step", exact=True).fill("Write customer notes")
     page.get_by_label("Owner role").fill("Founder")
     methods = page.get_by_label("Work method")
@@ -73,8 +85,9 @@ def upload(page: Page) -> None:
 
 def main() -> None:
     with sync_playwright() as runner:
-        browser = runner.chromium.launch(headless=True, args=["--no-sandbox"])
-        for width, height in [(1440, 1050), (390, 844)]:
+        channel = os.getenv("QM_BROWSER_CHANNEL")  # e.g. "chrome" to reuse a local install
+        browser = runner.chromium.launch(headless=True, args=["--no-sandbox"], **({"channel": channel} if channel else {}))
+        for width, height in [(1440, 1000), (390, 844)]:
             for dark in (False, True):
                 page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
                 errors: list[str] = []

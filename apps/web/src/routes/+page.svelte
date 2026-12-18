@@ -18,6 +18,8 @@
     specimen?.audit.findings.find((item) => item.kind === 'Overlap' && item.title === 'Meeting notes')
   ].filter((item) => item !== undefined));
   let ruledOut = $derived(supportCard?.options.find((option) => option.blocked && option.value !== null));
+  let supportLine = $derived(supportCard ? `At ${supportCard.step.volume} support threads a month, “${supportCard.winner.label}” ranks first, worth ${money(supportCard.winner.value ?? 0)} a month.` +
+    (ruledOut ? ` ${ruledOut.label} is ruled out: ${ruledOut.blocked?.toLowerCase()}` : '') : '');
 
   onMount(() => {
     void api<View>('sample').then((value) => specimen = value).catch(() => {});
@@ -91,7 +93,7 @@
         {#if supportCard}
           <article class="note">
             <p class="note-kind">Keep doing it by hand</p>
-            <p>At {supportCard.step.volume} support threads a month, “{supportCard.winner.label}” ranks first, worth {money(supportCard.winner.value ?? 0)} a month.{#if ruledOut}{' '}{ruledOut.label} is ruled out: {ruledOut.blocked?.toLowerCase()}{/if}</p>
+            <p>{supportLine}</p>
           </article>
         {/if}
         <p class="fiction">Lumen is a fictional company. Its figures are generated, not real.</p>
@@ -112,7 +114,7 @@
             <input type="range" min="0" max="8" bind:value={decks} aria-label="Decks a month" />
           </label>
           <div class="proof-foot">
-            <p><span class="num big">{money(deckNow.winner.value ?? 0)}</span>{' '}<span class="dim small">a month for {deckNow.winner.label}</span></p>
+            <p class="foot-value"><span class="num big">{money(deckNow.winner.value ?? 0)}</span><span class="dim small">a month for {deckNow.winner.label}</span></p>
             {#if deckCard.flip}<p class="dim small">{deckCard.flip.option} overtakes {deckCard.flip.against} from {deckCard.flip.volume} decks a month.</p>{/if}
           </div>
         {:else}
@@ -230,6 +232,7 @@
   .slider input { accent-color: var(--volt); }
   .proof-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 12px; }
   .big { font-size: var(--step-2); }
+  .foot-value { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .line { height: 36px; background: rgba(255,255,255,.1); }
   .chart-skel { height: 320px; background: rgba(255,255,255,.08); }
 
