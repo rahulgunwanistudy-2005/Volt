@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir ".[semantic]"
 COPY packages/engine packages/engine
 COPY services services
 COPY data/catalogue data/catalogue
+COPY data/sample/calendar.ics data/sample/calendar.ics
 COPY evals/reports evals/reports
 RUN HF_HUB_DISABLE_XET=1 python -m qm.retrieval
 COPY alembic.ini .
