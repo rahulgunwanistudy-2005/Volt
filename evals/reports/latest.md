@@ -17,6 +17,6 @@ The sample data and locally generated cases are fictional. Real-world gates rema
 | E11 | 5/5 identical | Uncached deterministic fictional runs. |
 | E12 | 0 hosted calls and 0 hosted tokens | Stock sample cards and briefing are deterministic. E6 used local calls only. Hosted rate behavior pending keys. |
 
-Local parser and audit wall time for 2,000 synthetic rows: **0.013 s**. This timing excludes browser and network transport.
+Local parser and audit wall time for 2,000 synthetic rows: **0.012 s**. This timing excludes browser and network transport.
 
-Test suite: `77 passed in 0.48s`.
+Test suite: `77 passed in 0.41s`.

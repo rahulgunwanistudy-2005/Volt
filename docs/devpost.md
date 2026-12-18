@@ -10,15 +10,15 @@ Volt audits a card statement and recommends how to handle a recurring workflow. 
 
 ## How we built it
 
-A FastAPI engine parses statements, usage exports and calendars. It uses deterministic arithmetic for recommendations. Svelte renders the decision ledger with browser-side what-if sliders. Optional local Qwen2.5 picks from verified claims. Free hosted providers can propose public catalogue facts for human review.
+A FastAPI engine parses statements, usage exports and calendars. It uses deterministic arithmetic for recommendations. SvelteKit renders the decision ledger with browser-side what-if sliders and a break-even chart computed from the same formula as the engine. Optional local Qwen2.5 picks from verified claims. Free hosted providers can propose public catalogue facts for human review.
 
 ## Challenges
 
-A charge proves that something appeared on a statement. It takes usage evidence or a founder’s confirmation to infer waste. We preserved those distinctions and made workflow assumptions editable. We also found that a tool can be cheaper and faster while still failing the founder’s quality bar.
+A charge proves that something appeared on a statement. It takes usage evidence or a founder’s confirmation to infer waste. We preserved those distinctions and made workflow assumptions editable. We also found that a tool can be cheaper and faster while still failing the founder’s quality bar. Building the injection corpus exposed two real gaps: a descriptor could carry another tool's name and be silently remapped, and hidden page text reached extraction. Both are fixed and measured in E7.
 
 ## Accomplishments and lessons
 
-The fictional Lumen sample computes a monthly spend estimate of $402.00 and a $94.00 monthly advantage for consolidating meeting notes. The investor deck stays manual at the initial volume, then the preferred option flips at three decks per month. These are scenario results. [Evaluation report](../evals/reports/latest.md)
+The fictional Lumen sample computes a monthly spend estimate of $402.00 and a $94.00 monthly advantage for consolidating meeting notes. The investor deck stays manual at the initial volume, then the preferred option flips at three decks per month. These are scenario results. On the evaluation side, calibration brings the local judgment model's expected calibration error from 0.423 to 0.055, and 40 of 40 injected inputs leave results unchanged. [Evaluation report](../evals/reports/latest.md)
 
 ## What’s next
 
