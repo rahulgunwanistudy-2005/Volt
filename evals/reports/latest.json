@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-18",
-  "tests": "77 passed in 0.41s",
+  "tests": "77 passed in 0.43s",
   "audit_seconds_2000_rows": 0.012,
   "evals": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "id": "E3",
-      "result": "19/19 (100.0%) provenance coverage",
-      "scope": "68 catalogue tools and 19 manually transcribed publisher facts. Independent 150-fact audit pending."
+      "result": "27/27 (100.0%) provenance coverage",
+      "scope": "68 catalogue tools and 27 manually transcribed publisher facts. Independent 150-fact audit pending."
     },
     {
       "id": "E4",

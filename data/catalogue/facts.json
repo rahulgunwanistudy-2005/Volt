@@ -169,5 +169,77 @@
     "url": "https://front.com/pricing",
     "retrieved": "2026-12-18",
     "refresh_days": 7
+  },
+  {
+    "tool": "kagi",
+    "field": "starter_monthly_usd",
+    "value": "5",
+    "quote": "$5/mo",
+    "url": "https://kagi.com/pricing",
+    "retrieved": "2026-12-19",
+    "refresh_days": 7
+  },
+  {
+    "tool": "kagi",
+    "field": "professional_monthly_usd",
+    "value": "10",
+    "quote": "$10/mo",
+    "url": "https://kagi.com/pricing",
+    "retrieved": "2026-12-19",
+    "refresh_days": 7
+  },
+  {
+    "tool": "kagi",
+    "field": "unused_month_policy",
+    "value": "no charge for unused months",
+    "quote": "Didn't use Kagi for a month? We won't charge you.",
+    "url": "https://kagi.com/pricing",
+    "retrieved": "2026-12-19",
+    "refresh_days": 30
+  },
+  {
+    "tool": "chatgpt",
+    "field": "go_monthly_usd",
+    "value": "8",
+    "quote": "$8 / month",
+    "url": "https://chatgpt.com/pricing/",
+    "retrieved": "2026-12-19",
+    "refresh_days": 7
+  },
+  {
+    "tool": "chatgpt",
+    "field": "plus_monthly_usd",
+    "value": "20",
+    "quote": "$20 / month",
+    "url": "https://chatgpt.com/pricing/",
+    "retrieved": "2026-12-19",
+    "refresh_days": 7
+  },
+  {
+    "tool": "chatgpt",
+    "field": "data_policy_training",
+    "value": "Opt-out available",
+    "quote": "Content is used to train our models Opt-out available",
+    "url": "https://chatgpt.com/pricing/",
+    "retrieved": "2026-12-19",
+    "refresh_days": 30
+  },
+  {
+    "tool": "mistral",
+    "field": "pro_monthly_usd",
+    "value": "14.99",
+    "quote": "Pro ($14.99/mo)",
+    "url": "https://mistral.ai/pricing/",
+    "retrieved": "2026-12-19",
+    "refresh_days": 7
+  },
+  {
+    "tool": "mistral",
+    "field": "team_monthly_usd_per_user",
+    "value": "24.99",
+    "quote": "Team ($24.99/user/mo)",
+    "url": "https://mistral.ai/pricing/",
+    "retrieved": "2026-12-19",
+    "refresh_days": 7
   }
 ]

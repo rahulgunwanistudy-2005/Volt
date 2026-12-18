@@ -84,5 +84,8 @@ def test_affiliate_and_unsafe_links_rejected(url):
 
 def test_catalogue_provenance():
     assert all(clean_link(str(tool.url)) for tool in TOOLS.values())
-    assert all(fact.quote and clean_link(str(fact.url)) and fact.retrieved <= START for fact in FACTS)
-    assert all(fact.stale(date(2027, 1, 1)) for fact in FACTS)
+    # Facts carry their real retrieval date, which can be later than the fictional sample clock.
+    assert all(fact.quote and clean_link(str(fact.url)) and fact.retrieved <= date.today() + timedelta(days=1)
+               for fact in FACTS)  # one day of slack for UTC runners
+    assert all(not fact.stale(fact.retrieved) and fact.stale(fact.retrieved + timedelta(days=fact.refresh_days))
+               for fact in FACTS)
