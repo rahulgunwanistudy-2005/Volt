@@ -116,5 +116,5 @@ def search(query: str, *, semantic: bool) -> SearchResult:
 
 
 if __name__ == "__main__":
-    vector = next(iter(build_model(download=True).embed(["Quartermaster catalogue"], batch_size=1)))
+    vector = next(iter(build_model(download=True).embed(["Volt catalogue"], batch_size=1)))
     print(f"Loaded {MODEL} ({len(list(vector))} dimensions)")

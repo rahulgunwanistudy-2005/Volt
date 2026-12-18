@@ -1559,7 +1559,7 @@ wheels = [
 ]
 
 [[package]]
-name = "quartermaster"
+name = "volt"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

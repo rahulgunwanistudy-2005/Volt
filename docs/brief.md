@@ -1,5 +1,5 @@
 # Challenge brief
-Quartermaster accelerates founder tool-stack decisions by comparing spend, effort and quality at a specific workflow step.
+Volt accelerates founder tool-stack decisions by comparing spend, effort and quality at a specific workflow step.
 Require a founder checkpoint before recording a decision.
 Show arithmetic, uncertainty and dated evidence so a founder can challenge each recommendation.
 Use only free runtime models or open weights.

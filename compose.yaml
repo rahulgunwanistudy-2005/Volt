@@ -1,20 +1,20 @@
-name: quartermaster
+name: volt
 x-runtime: &runtime
   build: .
   environment:
-    DATABASE_URL: postgresql+asyncpg://quartermaster:quartermaster@db:5432/quartermaster
+    DATABASE_URL: postgresql+asyncpg://volt:volt@db:5432/volt
     COOKIE_SECURE: ${COOKIE_SECURE:-0}
 services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: quartermaster
-      POSTGRES_USER: quartermaster
-      POSTGRES_PASSWORD: quartermaster
+      POSTGRES_DB: volt
+      POSTGRES_USER: volt
+      POSTGRES_PASSWORD: volt
     volumes:
       - database:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U quartermaster -d quartermaster"]
+      test: ["CMD-SHELL", "pg_isready -U volt -d volt"]
       interval: 3s
       timeout: 2s
       retries: 30
@@ -35,7 +35,7 @@ services:
   worker:
     <<: *runtime
     environment:
-      DATABASE_URL: postgresql+asyncpg://quartermaster:quartermaster@db:5432/quartermaster
+      DATABASE_URL: postgresql+asyncpg://volt:volt@db:5432/volt
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       DIGEST_FROM: ${DIGEST_FROM:-}
       DIGEST_TO: ${DIGEST_TO:-}

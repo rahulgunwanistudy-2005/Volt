@@ -7,7 +7,7 @@
 5. Record Adopt, Pilot, Defer or Reject. A rejection with a typed reason mutes the recommendation until a declared threshold or option change. The reason can be removed in Decisions.
 6. Run a pilot on a real task and have someone score two anonymised outputs. The founder performs the pilot and judges whether the evidence supports adopting the change.
 
-Quartermaster keeps a ledger. Founders make purchases, cancellations, account changes and vendor communications.
+Volt keeps a ledger. Founders make purchases, cancellations, account changes and vendor communications.
 
 ![Decision with a changed volume](../design/qa/decision-1440-light.png)
 

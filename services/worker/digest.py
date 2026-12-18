@@ -31,7 +31,7 @@ class DigestSettings:
 
 def render(workspace: Workspace, today: date) -> str:
     snapshot = view(workspace, today)
-    lines = [f"Quartermaster Monday brief for {snapshot.profile.name}", f"Prepared for {today.isoformat()}.", ""]
+    lines = [f"Volt Monday brief for {snapshot.profile.name}", f"Prepared for {today.isoformat()}.", ""]
     for signal in [*snapshot.interrupts, *snapshot.brief]:
         lines.append(f"{signal.title}. {signal.detail}")
     if not (snapshot.interrupts or snapshot.brief):
@@ -47,7 +47,7 @@ async def deliver(store: Store, settings: DigestSettings, key: str, today: date)
         response = await client.post(
             "https://api.resend.com/emails",
             headers={"Authorization": f"Bearer {settings.secret}", "Idempotency-Key": key},
-            json={"from": settings.sender, "to": [settings.recipient], "subject": "Quartermaster Monday brief",
+            json={"from": settings.sender, "to": [settings.recipient], "subject": "Volt Monday brief",
                   "text": render(workspace, today)},
         )
         response.raise_for_status()

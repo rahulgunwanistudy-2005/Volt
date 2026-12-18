@@ -1,6 +1,6 @@
 # AI disclosure
 
-Reviewed 2026-12-18. Quartermaster’s stock fictional audit, comparison, triggers and briefing use code, at zero hosted model calls and zero hosted model tokens. The optional model explainer receives a set of verified claims and can select only their identifiers. A rejected selection falls back to a deterministic explanation.
+Reviewed 2026-12-18. Volt’s stock fictional audit, comparison, triggers and briefing use code, at zero hosted model calls and zero hosted model tokens. The optional model explainer receives a set of verified claims and can select only their identifiers. A rejected selection falls back to a deterministic explanation.
 
 | Provider and model | Role | Access | Verified execution |
 | --- | --- | --- | --- |

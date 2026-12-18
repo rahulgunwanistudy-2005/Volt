@@ -36,14 +36,14 @@ def generate() -> None:
             writer.writerow(["decks", date(2026, month, 10), 180, True])
             for index in range(40):
                 writer.writerow(["support", date(2026, month, index % 15 + 1), 9, True])
-    cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Quartermaster//Fictional Lumen//EN"]
+    cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Volt//Fictional Lumen//EN"]
     for month in range(1, 13):
         start = date(2026, month, 1)
         meeting_count = workflow(START)[0].volume if month == 12 else workflow(START)[0].volume // 2
         for index in range(meeting_count):
             stamp = (start + timedelta(days=index % 16)).strftime("%Y%m%d")
             hour = f"{9 + index // 16:02}"
-            cal += ["BEGIN:VEVENT", f"UID:sample-{month}-{index}@quartermaster.invalid",
+            cal += ["BEGIN:VEVENT", f"UID:sample-{month}-{index}@volt.invalid",
                     f"DTSTAMP:{stamp}T080000Z", f"DTSTART:{stamp}T{hour}0000Z", f"DTEND:{stamp}T{hour}3000Z",
                     "SUMMARY:Fictional customer call", "END:VEVENT"]
     (OUT / "calendar.ics").write_text("\r\n".join([*cal, "END:VCALENDAR"]) + "\r\n", newline="")

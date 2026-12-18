@@ -1,4 +1,4 @@
-"""Same-origin API. Founder actions update only the Quartermaster ledger."""
+"""Same-origin API. Founder actions update only the Volt ledger."""
 
 import json
 import os
@@ -55,7 +55,7 @@ async def lifespan(_: FastAPI):
         await store.engine.dispose()
 
 
-app = FastAPI(title="Quartermaster", lifespan=lifespan)
+app = FastAPI(title="Volt", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -120,7 +120,7 @@ def search_catalogue(q: str = Query(min_length=2, max_length=160)) -> SearchResu
 @app.get("/api/catalogue.csv")
 def catalogue_csv() -> Response:
     return Response(export_csv(), media_type="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=quartermaster-catalogue.csv"})
+                    headers={"Content-Disposition": "attachment; filename=volt-catalogue.csv"})
 
 
 @app.get("/api/sample")

@@ -1,8 +1,8 @@
-# Quartermaster
+# Volt
 
-Quartermaster audits a founder’s AI subscriptions and compares five ways to do a recurring task. Every recommendation shows the assumptions and leaves the decision with the founder.
+Volt audits a founder’s AI subscriptions and compares five ways to do a recurring task. Every recommendation shows the assumptions and leaves the decision with the founder.
 
-![30-second Quartermaster demo](design/qa/demo.gif)
+![30-second Volt demo](design/qa/demo.gif)
 
 ## Try it
 
@@ -12,7 +12,7 @@ Quartermaster audits a founder’s AI subscriptions and compares five ways to do
 docker compose up --build
 ```
 
-Open [Quartermaster](http://localhost:8080), then choose **Explore a sample business**. Lumen is fictional. Inspect the audit evidence, open the investor deck decision, record your gut call, then move monthly volume from one to three. Advance the sample clock to see a fictional launch change the comparison.
+Open [Volt](http://localhost:8080), then choose **Explore a sample business**. Lumen is fictional. Inspect the audit evidence, open the investor deck decision, record your gut call, then move monthly volume from one to three. Advance the sample clock to see a fictional launch change the comparison.
 
 To work without Docker, follow the [development quickstart](infra/DEPLOY.md). To try a private audit, upload a CSV with transaction date, merchant and amount columns. The [export guide](docs/recruiting.md) describes the inputs.
 

@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from .catalogue import Fact, Tool, clean_link
 from .llm import Gateway, NeedsReview
 
-AGENT = "QuartermasterCatalogue/0.1"
+AGENT = "VoltCatalogue/0.1"
 MAX_BODY = 2_000_000
 
 

@@ -9,7 +9,7 @@ from qm.clock import SystemClock
 
 LIST = {
     "name": "search_catalogue",
-    "description": "Find Quartermaster catalogue tools and dated facts.",
+    "description": "Find Volt catalogue tools and dated facts.",
     "inputSchema": {"type": "object", "properties": {"query": {"type": "string"}}, "additionalProperties": False},
     "annotations": {"readOnlyHint": True, "destructiveHint": False},
 }
@@ -23,7 +23,7 @@ def dispatch(message: dict[str, Any]) -> dict[str, Any] | None:
     if ident is None:
         return None
     if method == "initialize":
-        result = {"protocolVersion": "2025-06-18", "serverInfo": {"name": "Quartermaster", "version": "0.1.0"},
+        result = {"protocolVersion": "2025-06-18", "serverInfo": {"name": "Volt", "version": "0.1.0"},
                   "capabilities": {"tools": {}}}
     elif method == "ping":
         result = {}

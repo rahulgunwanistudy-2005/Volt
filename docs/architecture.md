@@ -1,6 +1,6 @@
 # Architecture
 
-![Quartermaster component diagram](architecture.svg)
+![Volt component diagram](architecture.svg)
 
 ```mermaid
 flowchart LR

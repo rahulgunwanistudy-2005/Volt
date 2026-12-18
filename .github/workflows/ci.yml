@@ -1,4 +1,4 @@
-name: Verify Quartermaster
+name: Verify Volt
 on:
   push:
   pull_request:

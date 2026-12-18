@@ -1,4 +1,4 @@
-# Quartermaster
+# Volt
 
 ## Inspiration
 
@@ -6,7 +6,7 @@ A founder pays for several tools that can do the same job. Comparing their prici
 
 ## What it does
 
-Quartermaster audits a card statement and recommends how to handle a recurring workflow. Each comparison shows Keep, By hand, Cheaper, Better and Consolidate. The founder enters a gut call, challenges the assumptions, sees the best available alternative and records the final choice. Every item in the stack audit points back to statement evidence.
+Volt audits a card statement and recommends how to handle a recurring workflow. Each comparison shows Keep, By hand, Cheaper, Better and Consolidate. The founder enters a gut call, challenges the assumptions, sees the best available alternative and records the final choice. Every item in the stack audit points back to statement evidence.
 
 ## How we built it
 

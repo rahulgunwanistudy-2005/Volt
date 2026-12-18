@@ -2,17 +2,17 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quartermaster study timer</title>
+<title>Volt study timer</title>
 <style>
 body{max-width:42rem;margin:3rem auto;padding:0 1rem;font:1rem/1.5 system-ui;background:#faf8f5;color:#1c1917}
 label{display:block;margin:.6rem 0}input,select,button{font:inherit;padding:.35rem}output{font:2rem monospace}
 </style>
-<h1>Quartermaster study timer</h1>
+<h1>Volt study timer</h1>
 <p>Use a participant code and task code. Export the rows at the end of the session.</p>
 <form id="timer">
   <label>Participant <input name="participant" pattern="[A-Za-z0-9_-]+" required></label>
   <label>Task <input name="task" pattern="[A-Za-z0-9_-]+" required></label>
-  <label>Method <select name="method"><option value="usual">Usual method</option><option value="quartermaster">Quartermaster</option></select></label>
+  <label>Method <select name="method"><option value="usual">Usual method</option><option value="volt">Volt</option></select></label>
   <label>Method order <select name="order"><option value="1">First</option><option value="2">Second</option></select></label>
   <button id="start">Start timing</button> <button type="button" id="stop" disabled>Stop and record</button>
 </form>
@@ -52,7 +52,7 @@ stop.addEventListener('click', () => {
 download.addEventListener('click', () => {
   const csv = ['participant,task,method,order,seconds,quality', ...entries.map((entry) => entry.join(','))].join('\r\n');
   const link = document.createElement('a');
-  link.download = 'quartermaster-study.csv';
+  link.download = 'volt-study.csv';
   link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);

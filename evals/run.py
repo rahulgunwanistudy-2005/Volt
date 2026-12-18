@@ -81,7 +81,7 @@ def main() -> None:
     audit(read_statement(large.encode()), START)
     seconds = time.perf_counter() - began
 
-    answer = f"""# Quartermaster evaluation report
+    answer = f"""# Volt evaluation report
 
 The sample data and locally generated cases are fictional. Real-world gates remain open.
 

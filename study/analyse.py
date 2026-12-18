@@ -14,7 +14,7 @@ def analyse(path: Path) -> dict:
         for row in csv.DictReader(handle):
             participant, task, method = row["participant"], row["task"], row["method"]
             participants.add(participant)
-            if method not in ("usual", "quartermaster") or method in runs[(participant, task)]:
+            if method not in ("usual", "volt") or method in runs[(participant, task)]:
                 raise ValueError(f"Invalid or duplicate run: {participant}/{task}/{method}")
             runs[(participant, task)][method] = row
     time_differences = []
@@ -22,7 +22,7 @@ def analyse(path: Path) -> dict:
     for methods in runs.values():
         if len(methods) != 2:
             continue
-        before, after = methods["usual"], methods["quartermaster"]
+        before, after = methods["usual"], methods["volt"]
         time_differences.append((float(before["seconds"]) - float(after["seconds"])) / 60)
         if before["quality"] and after["quality"]:
             quality_differences.append(int(after["quality"]) - int(before["quality"]))

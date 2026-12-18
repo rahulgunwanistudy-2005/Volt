@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title">
-  <title id="title">Quartermaster architecture and founder checkpoint</title>
+  <title id="title">Volt architecture and founder checkpoint</title>
   <defs><marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0l7 4-7 4z" fill="#635f56"/></marker></defs>
   <rect width="900" height="280" fill="#faf8f5"/>
   <g fill="#fffefa" stroke="#817b70">

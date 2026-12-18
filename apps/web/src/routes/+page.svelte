@@ -149,13 +149,13 @@
 </script>
 
 <svelte:head>
-  <title>Quartermaster | The founder’s tool ledger</title>
+  <title>Volt | The founder’s tool ledger</title>
   <meta name="description" content="Find overlapping AI subscriptions and compare the cost of changing how your team works." />
 </svelte:head>
 
 <header class="site">
   <div class="bar">
-    <button class="brand" onclick={() => go('Home')}><span class="mark" aria-hidden="true">Q</span>Quartermaster</button>
+    <button class="brand" onclick={() => go('Home')}><span class="mark" aria-hidden="true">Q</span>Volt</button>
     <div class="header-actions"><button class="quiet" onclick={() => {if (!workspace) void execute(() => api<View>('workspace'),'Trust'); else void go('Trust');}}>Trust</button><button class="quiet" aria-label={dark ? 'Use light theme' : 'Use dark theme'} onclick={() => theme(!dark)}>{dark ? 'Light' : 'Dark'}</button></div>
   </div>
 </header>
@@ -393,7 +393,7 @@
     {:else if page === 'Trust'}
       <div class="stack">
         <h2>Data and evidence</h2>
-        <p class="lead">Quartermaster takes no affiliate money. It records your choices and leaves purchases, cancellations and account changes in your hands.</p>
+        <p class="lead">Volt takes no affiliate money. It records your choices and leaves purchases, cancellations and account changes in your hands.</p>
         <p>Uploaded files are processed during the request. Parsed statement evidence and workspace decisions are retained for up to 24 hours of inactivity. Calendar titles are used to categorise events, then discarded. Business uploads stay out of model requests.</p>
         <div class="actions"><a class="button" href="/api/catalogue">Open catalogue JSON</a><a class="button" href="/api/catalogue.csv">Download catalogue CSV</a></div>
         <section class="paper stack"><h3>Model confidence</h3><p>The fictional workflow comparisons use founder estimates and deterministic arithmetic. A reliability chart requires a labelled set of model judgments.</p></section>

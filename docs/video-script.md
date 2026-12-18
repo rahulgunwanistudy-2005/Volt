@@ -2,7 +2,7 @@
 
 | Time | Screen | Voice |
 | --- | --- | --- |
-| 0:00–0:15 | Landing and Lumen specimen | “Claude, GPT or Gamma? Which tools make sense for a four-person startup? Quartermaster shows the time, price and quality trade-off using the founder’s own workflow.” |
+| 0:00–0:15 | Landing and Lumen specimen | “Claude, GPT or Gamma? Which tools make sense for a four-person startup? Volt shows the time, price and quality trade-off using the founder’s own workflow.” |
 | 0:15–0:45 | Open Lumen, expand meeting overlap and statement rows | “Lumen is fictional. Its statement comes to $402 a month in our audit. These two tools cover meeting notes. Open the finding and you can see the individual charges. Usage evidence also shows a tool nearing its plan limit.” |
 | 0:45–1:40 | Today, deck gut call and slider, then support | “Before seeing the deck card, I record my own answer. At one deck a month, keep doing it manually. At three, the alternative repays the switching work under these assumptions. Here’s the best case for the runner-up. Support still favours manual replies at today’s volume.” |
 | 1:40–2:10 | Reject consolidation, show mute, advance by a week and open Market | “I’m rejecting the recommendation for quality. It goes quiet until conditions change. Advancing the fictional clock shows a new Canva workflow. I can record a pilot and compare anonymised outputs before adopting it.” |

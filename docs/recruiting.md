@@ -2,11 +2,11 @@
 
 ## Replay outreach
 
-> I’m building Quartermaster to help founders decide which AI tools to keep or change. Would you spend 20 minutes identifying recent tool decisions and sharing redacted statement or usage records from before those decisions? We’ll compare what the app would have suggested with what you actually did. You can review the anonymised results before we share them.
+> I’m building Volt to help founders decide which AI tools to keep or change. Would you spend 20 minutes identifying recent tool decisions and sharing redacted statement or usage records from before those decisions? We’ll compare what the app would have suggested with what you actually did. You can review the anonymised results before we share them.
 
 ## Time study outreach
 
-> Could you compare your usual tool research process with Quartermaster across three decisions from your team? We’ll time the tasks and have a reviewer score deidentified writeups without seeing which method you used. You can skip any sensitive task.
+> Could you compare your usual tool research process with Volt across three decisions from your team? We’ll time the tasks and have a reviewer score deidentified writeups without seeing which method you used. You can skip any sensitive task.
 
 ## Consent form text
 
