@@ -31,7 +31,7 @@ def sample(page: Page, suffix: str, dark: bool) -> None:
     expect(page.get_by_role("heading", name="Needs you this week")).to_be_visible()
     page.get_by_role("button", name=re.compile("Prepare the investor deck")).click()
     expect(page.get_by_role("heading", name="Your gut call first")).to_be_visible()
-    page.get_by_role("button", name="Keep", exact=True).click()
+    page.get_by_role("button", name=re.compile(r"^Keep Carry on")).click()
     expect(page.get_by_text("Better becomes worth it from 3 tasks a month.")).to_be_visible()
     verdict = page.locator(".verdict")
     expect(verdict).to_contain_text("Recommended: Keep")

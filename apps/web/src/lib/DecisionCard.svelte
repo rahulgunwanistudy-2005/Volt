@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {api, compare, formula, kinds, money, shortDate, type Card, type Decision, type Fact, type Kind} from './model';
+  import {api, compare, formula, kindHint, kinds, money, shortDate, type Card, type Decision, type Fact, type Kind} from './model';
   import BreakEvenChart from './ui/BreakEvenChart.svelte';
   import Figure from './ui/Figure.svelte';
 
@@ -85,12 +85,15 @@
       <p class="muted">Before you see the numbers, what would you do? Volt tracks how often your instinct matches the arithmetic.</p>
       <div class="gut-options">
         {#each kinds as kind (kind)}
-          <button class="btn" disabled={pending} onclick={() => onGut(kind)}>{kind}</button>
+          <button class="btn gut-btn" disabled={pending} onclick={() => onGut(kind)}><span>{kind}</span><span class="hint">{kindHint[kind]}</span></button>
         {/each}
       </div>
     </section>
   {:else}
-    <section class="verdict" aria-live="polite">
+    <nav class="jump" aria-label="Sections of this decision">
+      <a href="#verdict">Verdict</a><a href="#whatif-title">Chart</a><a href="#options-title">Options</a><a href="#doubts">Doubts</a><a href="#decide-title">Decide</a>
+    </nav>
+    <section class="verdict" id="verdict" aria-live="polite">
       <div>
         {#if winner.blocked}
           <span class="pill">Needs your review</span>
@@ -110,7 +113,7 @@
     </section>
 
     {#if card.flip && !changed}
-      <p class="rule"><strong>{card.flip.option} becomes worth it from {card.flip.volume} tasks a month.</strong> Below that, {card.flip.against.toLowerCase()} wins. This flip condition is watched for you.</p>
+      <p class="rule"><strong>{card.flip.option} becomes worth it from {card.flip.volume} tasks a month.</strong> Below that, {card.flip.against.toLowerCase()} wins. Volt will tell you when you get there.</p>
     {/if}
 
     <section class="what-if" aria-labelledby="whatif-title">
@@ -137,7 +140,7 @@
           <tbody>
             {#each result.options as item (item.kind)}
               <tr class:lead={item.kind === winner.kind && !item.blocked} class:out={!!item.blocked}>
-                <td><strong>{item.kind}</strong><span class="small muted block">{item.label}</span></td>
+                <td><strong>{item.kind}</strong> <span class="small muted">· {kindHint[item.kind]}</span><span class="small muted block">{item.label}</span></td>
                 <td class="num right" data-label="Minutes per task">{item.minutes === null ? '—' : Number(item.minutes).toFixed(0)}</td>
                 <td class="num right" data-label="Monthly cost">{item.cost === null ? '—' : money(item.cost)}</td>
                 <td class="num right" data-label="Net value a month">{#if item.value === null}—{:else}<Figure why={formula(card, item, hourly)}>{money(item.value)}</Figure>{/if}</td>
@@ -156,7 +159,7 @@
       </section>
     {/if}
 
-    <section class="doubt" aria-label="Confidence">
+    <section class="doubt" id="doubts" aria-label="Confidence">
       <div><h4>Confidence</h4><p class="muted">{card.confidence}. Current time is {card.step.measured ? 'measured from your task log' : 'estimated'}; alternatives are estimates until you pilot them.</p></div>
       <div><h4>How this could be wrong</h4><p class="muted">{card.caveat}</p></div>
       <div><h4>What Volt could not check</h4><p class="muted">{sources.length ? 'Plan prices without a dated source below are scenario quotes.' : 'No plan price in this card has a dated source yet, so prices are scenario quotes.'} Quality scores are your estimates.</p></div>
@@ -192,7 +195,7 @@
     </details>
 
     <form class="decide" onsubmit={(e) => { e.preventDefault(); onDecide({action, option, reason: action === 'Reject' ? reason : null, until: action === 'Defer' ? until : null}); }}>
-      <h3>Your decision</h3>
+      <h3 id="decide-title">Your decision</h3>
       <div class="segments" role="radiogroup" aria-label="Founder action">
         {#each ['Adopt', 'Pilot', 'Defer', 'Reject'] as item (item)}
           <label class="segment"><input type="radio" name="action" value={item} bind:group={action} /> {item}</label>
@@ -200,7 +203,7 @@
       </div>
       <div class="grid-form">
         <label class="field">Option
-          <select bind:value={chosen}><option value="">{winner.kind} (recommended)</option>{#each kinds.filter((k) => k !== winner.kind) as kind (kind)}<option value={kind}>{kind}</option>{/each}</select>
+          <select bind:value={chosen}><option value="">{winner.kind}: {kindHint[winner.kind].toLowerCase()} (recommended)</option>{#each kinds.filter((k) => k !== winner.kind) as kind (kind)}<option value={kind}>{kind}: {kindHint[kind].toLowerCase()}</option>{/each}</select>
         </label>
         {#if action === 'Reject'}
           <label class="field">Reason
@@ -236,7 +239,13 @@
   .gut { display: grid; gap: 10px; border-top: 1px solid var(--rule); padding-top: 24px; }
   .gut h3 { margin: 0; }
   .gut-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
-  .gut-options .btn { min-height: 48px; font-size: var(--step-0); padding: 0 8px; }
+  .gut-options .btn { min-height: 64px; font-size: var(--step-0); padding: 8px; flex-direction: column; gap: 2px; }
+  .gut-btn .hint { font-size: 11.5px; font-weight: 400; color: var(--slate); line-height: 1.3; text-align: center; }
+  .jump { position: sticky; top: 112px; z-index: 5; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 4px; width: fit-content; max-width: 100%; }
+  .jump a { padding: 6px 12px; border-radius: 999px; font-size: var(--step--1); color: var(--slate); text-decoration: none; white-space: nowrap; }
+  .jump a:hover { background: var(--sheet); color: var(--ink); }
+  :global(html) { scroll-padding-top: 170px; }
   .verdict { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; border-block: 1px solid var(--rule); padding-block: 20px; }
   .verdict-line { font: 400 var(--step-3)/1.15 var(--serif); margin: 10px 0 6px; }
   .value { text-align: right; }

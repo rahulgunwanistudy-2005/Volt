@@ -1,11 +1,20 @@
 <script lang="ts">
   import {goto} from '$app/navigation';
+  import {api} from '../../../lib/model';
   import {onMount} from 'svelte';
   import {ledger} from '../../../lib/state.svelte';
   import PageHead from '../../../lib/ui/PageHead.svelte';
   import Reliability from '../../../lib/ui/Reliability.svelte';
 
   let confirming = $state(false);
+  let digestKey = $state('');
+  let copied = $state(false);
+  async function showKey() {
+    try { digestKey = (await api<{key: string}>('workspace/digest-key')).key; } catch { digestKey = ''; }
+  }
+  async function copyKey() {
+    try { await navigator.clipboard.writeText(digestKey); copied = true; } catch { copied = false; }
+  }
   let cal = $derived(ledger.evidence?.calibration);
   let e12 = $derived(ledger.evidence?.evals.find((row) => row.id === 'E12'));
   onMount(() => { void ledger.loadEvidence(); });
@@ -73,6 +82,24 @@
     </div>
   </section>
 
+  <section class="split" aria-labelledby="digest-title">
+    <h2 id="digest-title" class="h3">Email me the Monday brief</h2>
+    <div class="stack">
+      <p class="muted">When you run Volt yourself with Docker Compose, it can email you the brief every Monday morning. It sends only to the one address you configure, never to anyone else.</p>
+      <ol class="steps small">
+        <li>Set <code>DIGEST_FROM</code> and <code>DIGEST_TO</code> in your <code>.env</code> (see the setup guide).</li>
+        <li>Copy this workspace’s key into <code>DIGEST_WORKSPACE_KEY</code>. Keep it private: it opens this workspace.</li>
+        <li>Restart the worker, then send a test with <code>docker compose run --rm worker python -m services.worker.digest --send</code>.</li>
+      </ol>
+      {#if digestKey}
+        <div class="row"><code class="num key">{digestKey}</code><button class="btn" onclick={copyKey}>{copied ? 'Copied' : 'Copy key'}</button></div>
+      {:else}
+        <div><button class="btn" onclick={showKey}>Show my workspace key</button></div>
+      {/if}
+      <p class="small"><a href="https://github.com/rahulgunwanistudy-2005/Volt/blob/main/infra/DEPLOY.md#monday-email-digest">Setup guide</a></p>
+    </div>
+  </section>
+
   <section class="split danger-zone">
     <h2 class="h3">Delete everything</h2>
     <div class="stack">
@@ -90,6 +117,9 @@
 <style>
   .h3 { font-size: var(--step-2); }
   .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 64px); border-top: 1px solid var(--rule); padding-top: 28px; }
+  .steps { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  .key { background: var(--sheet); padding: 6px 10px; border-radius: var(--radius-s); font-size: 12px; overflow-wrap: anywhere; max-width: 100%; }
+  code { font-family: var(--mono); font-size: .92em; }
   .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
 </style>

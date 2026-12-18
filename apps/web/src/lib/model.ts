@@ -1,4 +1,9 @@
 export const kinds = ['Keep', 'By hand', 'Cheaper', 'Better', 'Consolidate'] as const;
+/** Plain-language meaning of each option, shown wherever a founder chooses one. */
+export const kindHint: Record<typeof kinds[number], string> = {
+  'Keep': 'Carry on as today', 'By hand': 'Do it yourself, no tool', 'Cheaper': 'A lower-cost tool or plan',
+  'Better': 'Pay more to save time', 'Consolidate': 'Use a tool you already pay for'
+};
 export type Kind = typeof kinds[number];
 export type Candidate = {kind: Kind; label: string; minutes: string; cost: string; switching: string; quality: number | null; blocked?: string | null};
 export type Step = {id: string; title: string; job: string; owner: string; audience: string; volume: number; hourly: string; quality: number; payback: number; measured: boolean; note: string; current: Candidate; hand: Candidate; alternatives: Candidate[]};

@@ -43,7 +43,7 @@ def main() -> None:
         page.get_by_role("button", name=re.compile("Prepare the investor deck")).click()
         page.get_by_role("heading", name="Your gut call first").wait_for()
         shot(page, 1800)
-        page.get_by_role("button", name="Keep", exact=True).click()
+        page.get_by_role("button", name=re.compile(r"^Keep Carry on")).click()
         page.locator(".verdict").wait_for()
         page.get_by_role("heading", name="Watch it change").scroll_into_view_if_needed()
         page.mouse.wheel(0, -260)
