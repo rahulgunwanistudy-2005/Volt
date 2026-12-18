@@ -9,6 +9,10 @@ Reviewed 2026-12-18. Volt’s stock fictional audit, comparison, triggers and br
 | Groq, Qwen 3.8 27B | Second Groq fallback with its own limits | Groq Free, same limits, separate bucket | See below |
 | OpenRouter, Gemma 4 31B Free | Last fallback for public catalogue evidence | `:free` open-weight model, no credits purchased | See below |
 
+**Measured catalogue refresh (2026-12-18 UTC).** One pass over all 68 tools read 63 pricing pages; five could not be fetched or were too large and stay “price unverified”. The gateway made 75 hosted attempts using 152,305 tokens: GPT-OSS 120B on Groq 35 attempts (23 valid, 75,344 tokens), Qwen 3.8 27B on Groq 31 attempts (28 valid, 76,961 tokens), Gemma 4 31B on OpenRouter 9 attempts (all rate-limited). That is 1.1 attempts per tool. The models proposed 206 facts; review accepted 68 and rejected 137 with logged reasons. [Call summary](../evals/reports/hosted-calls.json)
+
+**Per card and per weekly run:** zero model calls. Cards, triggers, the Monday brief and the digest are computed in code.
+
 Model responses are validated using Pydantic. Hosted providers are blocked from business evidence. All configured models operate without tools and log model name, tokens when available, latency, status and cache events. The public fact pipeline also verifies the quote against fetched text and requires review before publication. See [free-stack verification](adr/0001-free-stack.md) and the [Ollama model card](https://ollama.com/library/qwen2.5:3b).
 
 Typed judgments take five local samples and report the vote share, then map it through an isotonic calibration fitted on a labelled development set. The E6 run used Qwen2.5 3B on Ollama: 200 questions, 1,000 local calls, 427 seconds, zero hosted calls. Held-out accuracy was 56%, and the model gave a unanimous answer on 98 of 105 held-out questions, so raw vote shares overstate confidence. Expected calibration error fell from 0.423 to 0.055 after calibration. Volt therefore answers from a cited fact whenever one exists. No confidence percentages are shown for deterministic estimates. [Calibration data](../evals/reports/calibration.json)
