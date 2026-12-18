@@ -55,3 +55,14 @@ def test_container_image_ships_every_data_file_the_engine_reads():
     root = Path(__file__).resolve().parents[1]
     for needed in ("data/catalogue", str(SAMPLE_CALENDAR.relative_to(root)), "evals/reports"):
         assert any(line.startswith("COPY ") and needed in line for line in dockerfile.splitlines()), needed
+
+
+def test_catalogue_review_checks_plan_attribution_and_holds_big_price_moves():
+    from qm.catalogue_review import review
+    page = "Starter $5/mo per month\nPro plan $40 per month\nWe never use your data to train models."
+    ok = {"tool": "kagi", "field": "monthly_price_pro", "value": "$40", "quote": "Pro plan $40 per month"}
+    assert review(ok, page)[0] == "accepted"
+    wrong_plan = {**ok, "field": "monthly_price_team"}
+    assert review(wrong_plan, page) == ("rejected", "plan 'team' not in the quoted block")
+    vague = {"tool": "kagi", "field": "data_policy_general", "value": "no ads", "quote": "Starter $5/mo per month"}
+    assert review(vague, page)[0] == "rejected"

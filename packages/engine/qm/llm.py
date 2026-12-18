@@ -46,16 +46,21 @@ class Provider:
 
 class Gateway:
     def __init__(self) -> None:
+        groq = os.getenv("GROQ_API_KEY", "")
+        # Free limits checked 2026-12-19 from Groq response headers: 100 requests a day and 8,000 tokens a
+        # minute per model. One page extraction uses about 3,400 tokens, so two calls a minute per model.
         self.providers = [
-            Provider("Groq", "openai/gpt-oss-120b", "https://api.groq.com/openai/v1",
-                     os.getenv("GROQ_API_KEY", ""), 8, 95),
-            Provider("OpenRouter", "openai/gpt-oss-120b:free", "https://openrouter.ai/api/v1",
-                     os.getenv("OPENROUTER_API_KEY", ""), 15, 45),
+            Provider("Groq", "openai/gpt-oss-120b", "https://api.groq.com/openai/v1", groq, 2, 95),
+            Provider("Groq", "qwen/qwen3.8-27b", "https://api.groq.com/openai/v1", groq, 2, 95),
+            Provider("OpenRouter", "google/gemma-4-31b-it:free", "https://openrouter.ai/api/v1",
+                     os.getenv("OPENROUTER_API_KEY", ""), 10, 45),
         ]
         if os.getenv("OLLAMA_ENABLED") == "1":
             self.providers.append(Provider("Ollama", "qwen2.5:3b", "http://127.0.0.1:11434/v1",
                                            "ollama", 10, 200, local=True))
         self.cache: OrderedDict[str, str] = OrderedDict()
+        # Every attempt, for the disclosure numbers: provider, model, tokens, latency, status, cache hits.
+        self.calls: list[dict[str, str | int | bool | None]] = []
 
     async def ask(
         self, task: str, public_evidence: str, schema: type[T], *, private: bool = False,
@@ -69,6 +74,8 @@ class Gateway:
         key = hashlib.sha256(json.dumps([task, evidence, schema_json, private, temperature, sample]).encode()).hexdigest()
         if key in self.cache:
             log.info("model_cache_hit", task=task, cache_hit=True)
+            self.calls.append({"provider": None, "model": None, "status": "cache", "cache_hit": True,
+                               "input_tokens": 0, "output_tokens": 0, "latency_ms": 0})
             return schema.model_validate_json(self.cache[key])
 
         system = (
@@ -119,6 +126,10 @@ class Gateway:
                         status = "invalid_output"
                         await asyncio.sleep(0.25)
                     finally:
+                        self.calls.append({"provider": provider.name, "model": provider.model, "status": status,
+                                           "cache_hit": False, "input_tokens": usage.get("prompt_tokens"),
+                                           "output_tokens": usage.get("completion_tokens"),
+                                           "latency_ms": round((monotonic() - started) * 1000)})
                         log.info("model_call", model=provider.model, provider=provider.name, task=task,
                                  cache_hit=False, status=status, input_tokens=usage.get("prompt_tokens"),
                                  output_tokens=usage.get("completion_tokens"),
