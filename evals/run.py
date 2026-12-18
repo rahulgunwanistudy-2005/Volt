@@ -89,7 +89,9 @@ def main() -> None:
         ("E1", cadence_eval(), "Cadence labels on 30 date-shifted synthetic statements. Consented real statements pending."),
         ("E2", descriptor_eval(), "Alias variants with synthetic processor prefixes and suffixes. Real-world fuzzy matches unmeasured."),
         ("E3", f"{ratio(quotes, len(FACTS))} provenance coverage",
-         f"{len(TOOLS)} catalogue tools and {len(FACTS)} manually transcribed publisher facts. Independent 150-fact audit pending."),
+         (f"{len(TOOLS)} catalogue tools; {sum(f.method == 'manual' for f in FACTS)} facts transcribed by hand and "
+         f"{sum(f.method != 'manual' for f in FACTS)} extracted by free models, then checked for verbatim quote and plan. "
+         "Independent 150-fact audit pending.")),
         ("E4", f"{ratio(exact, 100)} exact arithmetic cases", "Formula grid plus pytest, including exact break-even ties and monotonicity."),
         ("E5", f"{ratio(grounded, len(comparisons))} templated outputs inspected",
          "No generated explanation enters the comparison. The hosted model path emits fact proposals for review."),
@@ -99,8 +101,7 @@ def main() -> None:
         ("E9", "Pending", "No consented founder replay runs."),
         ("E10", "Regression tests pass", "Affiliate URLs, private model calls, cross-site actions, workspace isolation and deletion."),
         ("E11", f"{repeat}/5 identical", "Uncached deterministic fictional runs."),
-        ("E12", "0 hosted calls and 0 hosted tokens",
-         "Stock sample cards and briefing are deterministic. E6 used local calls only. Hosted rate behavior pending keys."),
+        ("E12", *cost_row()),
     ]
     table = "\n".join(f"| {key} | {result} | {scope} |" for key, result, scope in rows)
     answer = f"""# Volt evaluation report
@@ -133,6 +134,36 @@ def calibration_row() -> tuple[str, str]:
             (f"{result['questions']} labelled catalogue questions, {result['model']} with 5 votes each, "
              f"isotonic fit on {result['dev']} and reported on {result['holdout']} held out by tool. "
              f"Held-out accuracy {result['accuracy']:.1%}."))
+
+
+HOSTED = Path("evals/reports/hosted-calls.json")
+
+
+def summarise_hosted(calls: list[dict[str, object]], tools: int) -> dict[str, object]:
+    """Disclosure numbers for one catalogue refresh, from the gateway's own call log."""
+    by_model: dict[str, dict[str, int]] = {}
+    for call in calls:
+        if call.get("cache_hit"):
+            continue
+        row = by_model.setdefault(str(call["model"]), {"attempts": 0, "ok": 0, "input_tokens": 0, "output_tokens": 0})
+        row["attempts"] += 1
+        row["ok"] += call["status"] == "ok"
+        row["input_tokens"] += int(call.get("input_tokens") or 0)
+        row["output_tokens"] += int(call.get("output_tokens") or 0)
+    attempts = sum(row["attempts"] for row in by_model.values())
+    tokens = sum(row["input_tokens"] + row["output_tokens"] for row in by_model.values())
+    return {"tools": tools, "attempts": attempts, "tokens": tokens, "by_model": by_model,
+            "attempts_per_tool": round(attempts / tools, 2) if tools else None}
+
+
+def cost_row() -> tuple[str, str]:
+    sample = "0 model calls per sample card and per weekly run; cards and triggers are computed in code"
+    if not HOSTED.exists():
+        return sample, "No hosted catalogue refresh recorded."
+    data = json.loads(HOSTED.read_text())
+    return ((f"{sample}. Catalogue refresh: {data['attempts']} hosted attempts, {data['tokens']:,} tokens for "
+            f"{data['tools']} tools"), ("Measured from the gateway call log. Free tiers only, no credits bought. "
+            "E6 used 1,000 local calls."))
 
 
 def injection_row() -> tuple[str, str]:

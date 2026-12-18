@@ -5,6 +5,7 @@ import io
 import json
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Literal
 from urllib.parse import parse_qsl, urlsplit
 
 from pydantic import BaseModel, HttpUrl
@@ -28,6 +29,7 @@ class Fact(BaseModel):
     url: HttpUrl
     retrieved: date
     refresh_days: int
+    method: Literal["manual", "model + review"] = "manual"
 
     def stale(self, today: date) -> bool:
         return today < self.retrieved or today >= self.retrieved + timedelta(days=self.refresh_days)
@@ -62,12 +64,12 @@ FACTS = [
 def export_csv() -> str:
     buffer = io.StringIO()
     writer = csv.writer(buffer)
-    writer.writerow(["id", "name", "job", "pricing_page", "field", "value", "quote", "source", "retrieved"])
+    writer.writerow(["id", "name", "job", "pricing_page", "field", "value", "quote", "source", "retrieved", "method"])
     for tool in TOOLS.values():
         head = [tool.id, tool.name, tool.job, str(tool.url)]
         facts = [f for f in FACTS if f.tool == tool.id]
         if not facts:
-            writer.writerow(head + [""] * 5)
+            writer.writerow(head + [""] * 6)
         for fact in facts:
-            writer.writerow([*head, fact.field, fact.value, fact.quote, str(fact.url), fact.retrieved])
+            writer.writerow([*head, fact.field, fact.value, fact.quote, str(fact.url), fact.retrieved, fact.method])
     return buffer.getvalue()

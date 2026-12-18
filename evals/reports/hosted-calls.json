@@ -1,0 +1,29 @@
+{
+  "tools": 68,
+  "attempts": 75,
+  "tokens": 152305,
+  "by_model": {
+    "openai/gpt-oss-120b": {
+      "attempts": 35,
+      "ok": 23,
+      "input_tokens": 55500,
+      "output_tokens": 19844
+    },
+    "qwen/qwen3.8-27b": {
+      "attempts": 31,
+      "ok": 28,
+      "input_tokens": 67631,
+      "output_tokens": 9330
+    },
+    "google/gemma-4-31b-it:free": {
+      "attempts": 9,
+      "ok": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "attempts_per_tool": 1.1,
+  "date": "2026-12-18 UTC",
+  "pages_read": 63,
+  "candidate_facts": 206
+}

@@ -41,8 +41,16 @@ def review(proposal: dict[str, str], page: str) -> tuple[str, str]:
         plan = field.split("_", 2)[-1].replace("_", " ")
         if plan and plan.casefold() not in block.casefold():
             return "rejected", f"plan '{plan}' not in the quoted block"
-    if field.startswith("data_policy") and not re.search(r"train|training|data|privacy", quote, re.IGNORECASE):
-        return "rejected", "policy quote does not mention data use"
+    if field.startswith("data_policy"):
+        if not re.search(r"\btrain", quote, re.IGNORECASE):
+            return "rejected", "policy quote does not say whether data trains models"
+        if any(f.tool == proposal["tool"] and f.field.startswith("data_policy") for f in FACTS):
+            return "rejected", "tool already has a cited data policy"
+    if field.startswith("feature_") and not re.search(r"\d|unlimited|included|trial|per (user|seat|member|month)",
+                                                         quote, re.IGNORECASE):
+        return "rejected", "feature claim has nothing checkable"
+    if len(quote) < 12 or quote.casefold() == value.casefold() and len(quote.split()) < 3:
+        return "rejected", "quote too short to stand on its own"
     current = next((f for f in FACTS if f.tool == proposal["tool"] and f.field == field), None)
     if current and field.startswith("monthly_price_"):
         before, after = number(current.value), number(value)
@@ -76,7 +84,8 @@ def main() -> None:
         known = {(row["tool"], row["field"]) for row in facts}
         for row in decisions:
             if row["status"] == "accepted" and (row["tool"], row["field"]) not in known:
-                facts.append({key: row[key] for key in ("tool", "field", "value", "quote", "url", "retrieved", "refresh_days")})
+                facts.append({**{key: row[key] for key in ("tool", "field", "value", "quote", "url", "retrieved",
+                                                           "refresh_days")}, "method": "model + review"})
                 known.add((row["tool"], row["field"]))
         FACTS_PATH.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n")
 

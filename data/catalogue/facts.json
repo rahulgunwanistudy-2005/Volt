@@ -6,7 +6,8 @@
     "quote": "Create up to 10 slides per prompt",
     "url": "https://gamma.app/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "gamma",
@@ -15,7 +16,8 @@
     "quote": "Remove Gamma branding",
     "url": "https://gamma.app/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "otter",
@@ -24,7 +26,8 @@
     "quote": "300 monthly transcription minutes",
     "url": "https://otter.ai/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "loom",
@@ -33,7 +36,8 @@
     "quote": "5 minute screen recordings",
     "url": "https://www.loom.com/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "cal",
@@ -42,7 +46,8 @@
     "quote": "Unlimited links & calendars",
     "url": "https://cal.com/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "claude",
@@ -51,7 +56,8 @@
     "quote": "\\$20 if billed monthly.",
     "url": "https://claude.com/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "fathom",
@@ -60,7 +66,8 @@
     "quote": "Unlimited meetings captured & instant AI summaries",
     "url": "https://www.fathom.ai/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "grammarly",
@@ -69,7 +76,8 @@
     "quote": "100 prompts / month",
     "url": "https://www.grammarly.com/plans",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "copilot",
@@ -78,7 +86,8 @@
     "quote": "2,000 completions and access to entry level models per month",
     "url": "https://github.com/features/copilot/plans",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "intercom",
@@ -87,7 +96,8 @@
     "quote": "You pay for what you use (e.g. Fin outcomes, messaging channels)",
     "url": "https://www.intercom.com/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "workspace",
@@ -96,7 +106,8 @@
     "quote": "Business Starter includes 30 GB pooled storage per user",
     "url": "https://workspace.google.com/pricing.html",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "descript",
@@ -105,7 +116,8 @@
     "quote": "10 media hours / month",
     "url": "https://www.descript.com/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "beautiful",
@@ -114,7 +126,8 @@
     "quote": "including unlimited slides, AI-powered content generation, PowerPoint import/export",
     "url": "https://www.beautiful.ai/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "fireflies",
@@ -123,7 +136,8 @@
     "quote": "Unlimited transcription",
     "url": "https://fireflies.ai/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "granola",
@@ -132,7 +146,8 @@
     "quote": "The Business plan is $14 per user per month and adds unlimited meeting history",
     "url": "https://www.granola.ai/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "jasper",
@@ -141,7 +156,8 @@
     "quote": "Brand Voice",
     "url": "https://www.jasper.ai/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "help-scout",
@@ -150,7 +166,8 @@
     "quote": "AI Drafts",
     "url": "https://www.helpscout.com/pricing/",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "zendesk",
@@ -159,7 +176,8 @@
     "quote": "Support Team",
     "url": "https://www.zendesk.com/pricing/",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "front",
@@ -168,7 +186,8 @@
     "quote": "Shared inbox and ticketing",
     "url": "https://front.com/pricing",
     "retrieved": "2026-12-18",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "kagi",
@@ -177,7 +196,8 @@
     "quote": "$5/mo",
     "url": "https://kagi.com/pricing",
     "retrieved": "2026-12-19",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "kagi",
@@ -186,7 +206,8 @@
     "quote": "$10/mo",
     "url": "https://kagi.com/pricing",
     "retrieved": "2026-12-19",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "kagi",
@@ -195,7 +216,8 @@
     "quote": "Didn't use Kagi for a month? We won't charge you.",
     "url": "https://kagi.com/pricing",
     "retrieved": "2026-12-19",
-    "refresh_days": 30
+    "refresh_days": 30,
+    "method": "manual"
   },
   {
     "tool": "chatgpt",
@@ -204,7 +226,8 @@
     "quote": "$8 / month",
     "url": "https://chatgpt.com/pricing/",
     "retrieved": "2026-12-19",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "chatgpt",
@@ -213,7 +236,8 @@
     "quote": "$20 / month",
     "url": "https://chatgpt.com/pricing/",
     "retrieved": "2026-12-19",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "chatgpt",
@@ -222,7 +246,8 @@
     "quote": "Content is used to train our models Opt-out available",
     "url": "https://chatgpt.com/pricing/",
     "retrieved": "2026-12-19",
-    "refresh_days": 30
+    "refresh_days": 30,
+    "method": "manual"
   },
   {
     "tool": "mistral",
@@ -231,7 +256,8 @@
     "quote": "Pro ($14.99/mo)",
     "url": "https://mistral.ai/pricing/",
     "retrieved": "2026-12-19",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
   },
   {
     "tool": "mistral",
@@ -240,6 +266,687 @@
     "quote": "Team ($24.99/user/mo)",
     "url": "https://mistral.ai/pricing/",
     "retrieved": "2026-12-19",
-    "refresh_days": 7
+    "refresh_days": 7,
+    "method": "manual"
+  },
+  {
+    "tool": "gamma",
+    "field": "feature_free",
+    "value": "Create up to 10 slides per prompt",
+    "quote": "Create up to 10 slides per prompt",
+    "url": "https://gamma.app/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "fathom",
+    "field": "feature_free_plan",
+    "value": "Unlimited recordings, instant call summaries, integrations with LLMs & more.",
+    "quote": "Unlimited recordings, instant call summaries, integrations with LLMs & more.",
+    "url": "https://www.fathom.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "otter",
+    "field": "limit_basic_monthly_transcription_minutes",
+    "value": "300 monthly transcription minutes",
+    "quote": "300 monthly transcription minutes",
+    "url": "https://otter.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "granola",
+    "field": "monthly_price_business",
+    "value": "$14",
+    "quote": "$14 per user per month",
+    "url": "https://www.granola.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "granola",
+    "field": "monthly_price_enterprise",
+    "value": "$35",
+    "quote": "$35 per user per month",
+    "url": "https://www.granola.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "grammarly",
+    "field": "feature_free_ai_prompts",
+    "value": "100 prompts / month",
+    "quote": "100 prompts / month",
+    "url": "https://www.grammarly.com/plans",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "grammarly",
+    "field": "feature_plus_ai_prompts",
+    "value": "2,000 prompts / member / month",
+    "quote": "2,000 prompts / member / month",
+    "url": "https://www.grammarly.com/plans",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "grammarly",
+    "field": "feature_enterprise_ai_prompts",
+    "value": "Unlimited prompts / member / month",
+    "quote": "Unlimited prompts / member / month",
+    "url": "https://www.grammarly.com/plans",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "intercom",
+    "field": "limit_free_trial",
+    "value": "14-day cardless free trial",
+    "quote": "14-day cardless free trial",
+    "url": "https://www.intercom.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "help-scout",
+    "field": "feature_free_plan",
+    "value": "5 users, 1 Inbox, and 1 Docs site",
+    "quote": "The Free plan gives you 5 users, 1 Inbox, and 1 Docs site.",
+    "url": "https://www.helpscout.com/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "windsurf",
+    "field": "limit_teams_members",
+    "value": "up to 100 members",
+    "quote": "Shared on-demand credits for up to 100 members",
+    "url": "https://devin.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "windsurf",
+    "field": "feature_teams_cost_controls",
+    "value": "3 usage tiers",
+    "quote": "Cost controls with 3 usage tiers",
+    "url": "https://devin.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "windsurf",
+    "field": "limit_max_concurrent_sessions",
+    "value": "4 concurrent sessions in Free mode",
+    "quote": "4 concurrent sessions in Free mode",
+    "url": "https://devin.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "adobe",
+    "field": "feature_refund",
+    "value": "cancel within 14 days of purchase for a full refund",
+    "quote": "you can cancel within 14 days of purchase for a full refund",
+    "url": "https://www.adobe.com/products/firefly/plans.html",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "elicit",
+    "field": "data_policy_enterprise",
+    "value": "No training on your data by default",
+    "quote": "No training on your data by default",
+    "url": "https://elicit.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 30,
+    "method": "model + review"
+  },
+  {
+    "tool": "elicit",
+    "field": "feature_basic_search",
+    "value": "Unlimited search across more than 138 million papers",
+    "quote": "Unlimited search across more than 138 million papers",
+    "url": "https://elicit.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "elicit",
+    "field": "feature_pro_screening",
+    "value": "Dedicated Systematic Review Workflow that can screen 5,000 papers",
+    "quote": "Dedicated Systematic Review Workflow that can screen 5,000 papers",
+    "url": "https://elicit.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "cal",
+    "field": "feature_free_plan",
+    "value": "Unlimited links & calendars",
+    "quote": "Unlimited links & calendars",
+    "url": "https://cal.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "cal",
+    "field": "feature_organizations_plan",
+    "value": "SOC 2, HIPAA, ISO 27001 compliant",
+    "quote": "SOC 2, HIPAA, ISO 27001 compliant",
+    "url": "https://cal.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "cal",
+    "field": "limit_free_plan",
+    "value": "no usage limits",
+    "quote": "Start scheduling for free, with no usage limits.",
+    "url": "https://cal.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "loom",
+    "field": "limit_starter_members",
+    "value": "Up to 50 Members",
+    "quote": "Up to 50 Members",
+    "url": "https://www.loom.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "loom",
+    "field": "limit_business_videos_per_person",
+    "value": "Unlimited videos per person",
+    "quote": "Unlimited videos per person",
+    "url": "https://www.loom.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "riverside",
+    "field": "limit_pro_separate_track_downloads",
+    "value": "15 hrs",
+    "quote": "15 hrs of separate track downloads",
+    "url": "https://riverside.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "riverside",
+    "field": "limit_grow_separate_track_downloads",
+    "value": "20 hrs",
+    "quote": "20 hrs of separate track downloads",
+    "url": "https://riverside.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "riverside",
+    "field": "limit_webinar_separate_track_downloads",
+    "value": "25 hrs",
+    "quote": "25 hrs of separate track downloads",
+    "url": "https://riverside.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "riverside",
+    "field": "feature_business_unlimited_studios",
+    "value": "Unlimited",
+    "quote": "Unlimited studios",
+    "url": "https://riverside.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "prezi",
+    "field": "feature_trial",
+    "value": "14-day FREE trial",
+    "quote": "Start your 14-day FREE trial today",
+    "url": "https://prezi.com/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "plusai",
+    "field": "limit_basic_credits",
+    "value": "1,500 AI credits per month",
+    "quote": "1,500 AI credits per month",
+    "url": "https://plusai.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "plusai",
+    "field": "limit_pro_credits",
+    "value": "3,000 AI credits per month",
+    "quote": "3,000 AI credits per month",
+    "url": "https://plusai.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "plusai",
+    "field": "limit_team_credits",
+    "value": "6,000 AI credits per month",
+    "quote": "6,000 AI credits per month",
+    "url": "https://plusai.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "plusai",
+    "field": "limit_max_credits",
+    "value": "Unlimited AI credits",
+    "quote": "Unlimited AI credits",
+    "url": "https://plusai.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "readai",
+    "field": "limit_meeting_transcripts_per_month",
+    "value": "5",
+    "quote": "5 meeting transcripts per month",
+    "url": "https://www.read.ai/plans-pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "krisp",
+    "field": "feature_noise_cancellation",
+    "value": "Unlimited Noise Cancellation",
+    "quote": "Unlimited Noise Cancellation",
+    "url": "https://krisp.ai/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "chatgpt",
+    "field": "feature_free_text_chats",
+    "value": "Unlimited text chats with GPT-6",
+    "quote": "Unlimited text chats with GPT-6",
+    "url": "https://chatgpt.com/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "chatgpt",
+    "field": "feature_plus_reasoning",
+    "value": "Advanced reasoning models with GPT-6.3",
+    "quote": "Advanced reasoning models with GPT-6.3",
+    "url": "https://chatgpt.com/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "chatgpt",
+    "field": "feature_pro_api_credits",
+    "value": "Up to ₹52,900 in monthly API credits",
+    "quote": "Up to ₹52,900 in monthly API credits to build your own apps and agents.****",
+    "url": "https://chatgpt.com/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "freshdesk",
+    "field": "monthly_price_enterprise",
+    "value": "$89 /agent/month, billed annually",
+    "quote": "$89 /agent/month, billed annually",
+    "url": "https://www.freshworks.com/freshdesk/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "freshdesk",
+    "field": "feature_growth",
+    "value": "Freddy AI Agent (first 500 sessions included)",
+    "quote": "Freddy AI Agent (first 500 sessions included)",
+    "url": "https://www.freshworks.com/freshdesk/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "gorgias",
+    "field": "limit_tickets",
+    "value": "50 to 5,000 tickets a month",
+    "quote": "Helpdesk scales from 50 to 5,000 tickets a month, never priced per agent.",
+    "url": "https://www.gorgias.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "gorgias",
+    "field": "feature_pricing_model",
+    "value": "never priced per agent",
+    "quote": "Helpdesk scales from 50 to 5,000 tickets a month, never priced per agent.",
+    "url": "https://www.gorgias.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "bolt",
+    "field": "limit_free_tokens_daily",
+    "value": "300K tokens daily limit",
+    "quote": "300K tokens daily limit",
+    "url": "https://bolt.new/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "bolt",
+    "field": "limit_free_file_upload",
+    "value": "10MB file upload limit",
+    "quote": "10MB file upload limit",
+    "url": "https://bolt.new/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "bolt",
+    "field": "limit_free_web_requests",
+    "value": "Up to 333k web requests",
+    "quote": "Up to 333k web requests",
+    "url": "https://bolt.new/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "bolt",
+    "field": "limit_pro_file_upload",
+    "value": "100MB file upload limit",
+    "quote": "100MB file upload limit",
+    "url": "https://bolt.new/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "v0",
+    "field": "data_policy_enterprise",
+    "value": "Your data is never used for training",
+    "quote": "Your data is never used for training",
+    "url": "https://v0.app/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 30,
+    "method": "model + review"
+  },
+  {
+    "tool": "ideogram",
+    "field": "feature_unlimited_use_relaxed_queue",
+    "value": "Unlimited use of Ideogram in the relaxed queue",
+    "quote": "Unlimited use of Ideogram in the relaxed queue",
+    "url": "https://ideogram.ai/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "krea",
+    "field": "feature_image_concurrency",
+    "value": "Unlimited",
+    "quote": "Image concurrency Unlimited",
+    "url": "https://www.krea.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "krea",
+    "field": "feature_video_concurrency",
+    "value": "Unlimited",
+    "quote": "Video concurrency Unlimited",
+    "url": "https://www.krea.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "exa",
+    "field": "limit_starter_search_qps",
+    "value": "10",
+    "quote": "10 Search QPS",
+    "url": "https://exa.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "exa",
+    "field": "limit_starter_results_per_search",
+    "value": "100",
+    "quote": "Up to 100 results per search",
+    "url": "https://exa.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "exa",
+    "field": "limit_developer_search_qps",
+    "value": "25",
+    "quote": "25 Search QPS",
+    "url": "https://exa.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "mistral",
+    "field": "limit_team_storage",
+    "value": "30GB",
+    "quote": "Up to 30GB of storage /user.",
+    "url": "https://mistral.ai/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "mistral",
+    "field": "limit_pro_image_generation",
+    "value": "40x",
+    "quote": "up to 40x more image generations",
+    "url": "https://mistral.ai/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "mistral",
+    "field": "limit_team_flash_answers",
+    "value": "200 / day",
+    "quote": "Flash answers: 200 / day on Team",
+    "url": "https://mistral.ai/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "mistral",
+    "field": "limit_pro_flash_answers",
+    "value": "150 / day",
+    "quote": "150 / day on Pro",
+    "url": "https://mistral.ai/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "mistral",
+    "field": "feature_connectors",
+    "value": "100+ connectors",
+    "quote": "100+ connectors.",
+    "url": "https://mistral.ai/pricing/",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "reclaim",
+    "field": "limit_starter_seats",
+    "value": "Up to 10 seats",
+    "quote": "Up to 10 seats",
+    "url": "https://reclaim.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "reclaim",
+    "field": "limit_business_seats",
+    "value": "Up to 100 seats",
+    "quote": "Up to 100 seats",
+    "url": "https://reclaim.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "reclaim",
+    "field": "limit_starter_scheduling_range",
+    "value": "8 week scheduling range",
+    "quote": "8 week scheduling range (exc. Scheduling Links)",
+    "url": "https://reclaim.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "reclaim",
+    "field": "limit_business_scheduling_range",
+    "value": "12 week scheduling range",
+    "quote": "12 week scheduling range (exc. Scheduling Links)",
+    "url": "https://reclaim.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "reclaim",
+    "field": "feature_starter_ai_agents",
+    "value": "10 AI Agents/seat",
+    "quote": "10 AI Agents/seat",
+    "url": "https://reclaim.ai/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "akiflow",
+    "field": "limit_free_trial",
+    "value": "7-day free trial",
+    "quote": "7-day free trial",
+    "url": "https://akiflow.com/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "zcal",
+    "field": "feature_free_unlimited_calendars",
+    "value": "Unlimited calendar accounts",
+    "quote": "Unlimited calendar accounts",
+    "url": "https://zcal.co/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "synthesia",
+    "field": "limit_basic_credits",
+    "value": "500 credits / month",
+    "quote": "500 credits / month",
+    "url": "https://www.synthesia.io/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "synthesia",
+    "field": "feature_basic_syren_cap",
+    "value": "3 minutes",
+    "quote": "Syren videos up to 3 minutes",
+    "url": "https://www.synthesia.io/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "synthesia",
+    "field": "limit_starter_credits",
+    "value": "1,250 credits / month",
+    "quote": "1,250 credits / month",
+    "url": "https://www.synthesia.io/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "synthesia",
+    "field": "feature_starter_avatars",
+    "value": "125+ Synthesia AI Avatars",
+    "quote": "125+ Synthesia AI Avatars",
+    "url": "https://www.synthesia.io/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
+  },
+  {
+    "tool": "synthesia",
+    "field": "limit_pro_credits",
+    "value": "6,000 credits / month",
+    "quote": "6,000 credits / month",
+    "url": "https://www.synthesia.io/pricing",
+    "retrieved": "2026-12-18",
+    "refresh_days": 7,
+    "method": "model + review"
   }
 ]

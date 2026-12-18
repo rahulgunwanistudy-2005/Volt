@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-18",
-  "tests": "81 passed in 0.54s",
-  "audit_seconds_2000_rows": 0.012,
+  "tests": "86 passed in 0.55s",
+  "audit_seconds_2000_rows": 0.013,
   "evals": [
     {
       "id": "E1",
@@ -15,8 +15,8 @@
     },
     {
       "id": "E3",
-      "result": "27/27 (100.0%) provenance coverage",
-      "scope": "68 catalogue tools and 27 manually transcribed publisher facts. Independent 150-fact audit pending."
+      "result": "95/95 (100.0%) provenance coverage",
+      "scope": "68 catalogue tools; 27 facts transcribed by hand and 68 extracted by free models, then checked for verbatim quote and plan. Independent 150-fact audit pending."
     },
     {
       "id": "E4",
@@ -60,8 +60,8 @@
     },
     {
       "id": "E12",
-      "result": "0 hosted calls and 0 hosted tokens",
-      "scope": "Stock sample cards and briefing are deterministic. E6 used local calls only. Hosted rate behavior pending keys."
+      "result": "0 model calls per sample card and per weekly run; cards and triggers are computed in code. Catalogue refresh: 75 hosted attempts, 152,305 tokens for 68 tools",
+      "scope": "Measured from the gateway call log. Free tiers only, no credits bought. E6 used 1,000 local calls."
     }
   ]
 }
