@@ -300,5 +300,319 @@
     "aliases": [
       "riverside fm"
     ]
+  },
+  {
+    "id": "pitch",
+    "name": "Pitch",
+    "job": "Decks and presentations",
+    "url": "https://pitch.com/pricing",
+    "aliases": [
+      "pitch software"
+    ]
+  },
+  {
+    "id": "prezi",
+    "name": "Prezi",
+    "job": "Decks and presentations",
+    "url": "https://prezi.com/pricing/",
+    "aliases": [
+      "prezi inc"
+    ]
+  },
+  {
+    "id": "plusai",
+    "name": "Plus AI",
+    "job": "Decks and presentations",
+    "url": "https://plusai.com/pricing",
+    "aliases": [
+      "plus ai",
+      "plusdocs"
+    ]
+  },
+  {
+    "id": "tldv",
+    "name": "tl;dv",
+    "job": "Meeting notes",
+    "url": "https://tldv.io/app/pricing/",
+    "aliases": [
+      "tldv io"
+    ]
+  },
+  {
+    "id": "readai",
+    "name": "Read AI",
+    "job": "Meeting notes",
+    "url": "https://www.read.ai/plans-pricing",
+    "aliases": [
+      "read ai"
+    ]
+  },
+  {
+    "id": "krisp",
+    "name": "Krisp",
+    "job": "Meeting notes",
+    "url": "https://krisp.ai/pricing/",
+    "aliases": [
+      "krisp ai"
+    ]
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "job": "Writing and copy",
+    "url": "https://chatgpt.com/pricing/",
+    "aliases": [
+      "chatgpt subscription",
+      "chatgpt plus"
+    ]
+  },
+  {
+    "id": "copyai",
+    "name": "Copy.ai",
+    "job": "Writing and copy",
+    "url": "https://www.copy.ai/prices",
+    "aliases": [
+      "copy ai"
+    ]
+  },
+  {
+    "id": "writer",
+    "name": "Writer",
+    "job": "Writing and copy",
+    "url": "https://writer.com/plans/",
+    "aliases": [
+      "writer com"
+    ]
+  },
+  {
+    "id": "freshdesk",
+    "name": "Freshdesk",
+    "job": "Support and email",
+    "url": "https://www.freshworks.com/freshdesk/pricing/",
+    "aliases": [
+      "freshworks"
+    ]
+  },
+  {
+    "id": "gorgias",
+    "name": "Gorgias",
+    "job": "Support and email",
+    "url": "https://www.gorgias.com/pricing",
+    "aliases": [
+      "gorgias inc"
+    ]
+  },
+  {
+    "id": "crisp",
+    "name": "Crisp",
+    "job": "Support and email",
+    "url": "https://crisp.chat/en/pricing/",
+    "aliases": [
+      "crisp chat",
+      "crisp im"
+    ]
+  },
+  {
+    "id": "replit",
+    "name": "Replit",
+    "job": "Coding assistants",
+    "url": "https://replit.com/pricing",
+    "aliases": [
+      "replit inc"
+    ]
+  },
+  {
+    "id": "lovable",
+    "name": "Lovable",
+    "job": "Coding assistants",
+    "url": "https://lovable.dev/pricing",
+    "aliases": [
+      "lovable dev"
+    ]
+  },
+  {
+    "id": "bolt",
+    "name": "Bolt",
+    "job": "Coding assistants",
+    "url": "https://bolt.new/pricing",
+    "aliases": [
+      "bolt new",
+      "stackblitz"
+    ]
+  },
+  {
+    "id": "v0",
+    "name": "v0",
+    "job": "Coding assistants",
+    "url": "https://v0.app/pricing",
+    "aliases": [
+      "vercel v0"
+    ]
+  },
+  {
+    "id": "ideogram",
+    "name": "Ideogram",
+    "job": "Images and design",
+    "url": "https://ideogram.ai/pricing/",
+    "aliases": [
+      "ideogram ai"
+    ]
+  },
+  {
+    "id": "recraft",
+    "name": "Recraft",
+    "job": "Images and design",
+    "url": "https://www.recraft.ai/pricing",
+    "aliases": [
+      "recraft ai"
+    ]
+  },
+  {
+    "id": "krea",
+    "name": "Krea",
+    "job": "Images and design",
+    "url": "https://www.krea.ai/pricing",
+    "aliases": [
+      "krea ai"
+    ]
+  },
+  {
+    "id": "photoroom",
+    "name": "Photoroom",
+    "job": "Images and design",
+    "url": "https://www.photoroom.com/pricing",
+    "aliases": [
+      "photoroom sas"
+    ]
+  },
+  {
+    "id": "kagi",
+    "name": "Kagi",
+    "job": "Research and search",
+    "url": "https://kagi.com/pricing",
+    "aliases": [
+      "kagi inc"
+    ]
+  },
+  {
+    "id": "scite",
+    "name": "Scite",
+    "job": "Research and search",
+    "url": "https://scite.ai/pricing",
+    "aliases": [
+      "scite ai"
+    ]
+  },
+  {
+    "id": "exa",
+    "name": "Exa",
+    "job": "Research and search",
+    "url": "https://exa.ai/pricing",
+    "aliases": [
+      "exa ai",
+      "exa labs"
+    ]
+  },
+  {
+    "id": "gemini-api",
+    "name": "Gemini API",
+    "job": "LLM APIs",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "aliases": [
+      "google ai studio",
+      "gemini api"
+    ]
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral AI",
+    "job": "LLM APIs",
+    "url": "https://mistral.ai/pricing/",
+    "aliases": [
+      "mistral ai"
+    ]
+  },
+  {
+    "id": "together",
+    "name": "Together AI",
+    "job": "LLM APIs",
+    "url": "https://www.together.ai/pricing",
+    "aliases": [
+      "together ai",
+      "together computer"
+    ]
+  },
+  {
+    "id": "cerebras",
+    "name": "Cerebras",
+    "job": "LLM APIs",
+    "url": "https://www.cerebras.ai/pricing",
+    "aliases": [
+      "cerebras systems"
+    ]
+  },
+  {
+    "id": "reclaim",
+    "name": "Reclaim",
+    "job": "Scheduling",
+    "url": "https://reclaim.ai/pricing",
+    "aliases": [
+      "reclaim ai"
+    ]
+  },
+  {
+    "id": "motion",
+    "name": "Motion",
+    "job": "Scheduling",
+    "url": "https://www.usemotion.com/pricing",
+    "aliases": [
+      "usemotion",
+      "motion app"
+    ]
+  },
+  {
+    "id": "akiflow",
+    "name": "Akiflow",
+    "job": "Scheduling",
+    "url": "https://akiflow.com/pricing",
+    "aliases": [
+      "akiflow inc"
+    ]
+  },
+  {
+    "id": "zcal",
+    "name": "zcal",
+    "job": "Scheduling",
+    "url": "https://zcal.co/pricing",
+    "aliases": [
+      "zcal co"
+    ]
+  },
+  {
+    "id": "synthesia",
+    "name": "Synthesia",
+    "job": "Video and screen recording",
+    "url": "https://www.synthesia.io/pricing",
+    "aliases": [
+      "synthesia io"
+    ]
+  },
+  {
+    "id": "tella",
+    "name": "Tella",
+    "job": "Video and screen recording",
+    "url": "https://www.tella.com/pricing",
+    "aliases": [
+      "tella tv"
+    ]
+  },
+  {
+    "id": "heygen",
+    "name": "HeyGen",
+    "job": "Video and screen recording",
+    "url": "https://www.heygen.com/pricing",
+    "aliases": [
+      "heygen inc"
+    ]
   }
 ]
