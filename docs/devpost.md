@@ -6,7 +6,7 @@ A founder pays for several tools that can do the same job. Comparing their prici
 
 ## What it does
 
-Volt audits a card statement and recommends how to handle a recurring workflow. Each comparison shows Keep, By hand, Cheaper, Better and Consolidate. The founder enters a gut call, challenges the assumptions, sees the best available alternative and records the final choice. Every item in the stack audit points back to statement evidence.
+Volt audits a card statement and recommends how to handle a recurring workflow. Each comparison shows Keep, By hand, Cheaper, Better and Consolidate. The founder enters a gut call, challenges the assumptions, sees the best available alternative and records the final choice. Every item in the stack audit points back to statement evidence, and the audit leads with the monthly savings that acting on its findings could bring. A trigger engine watches for plan limits, renewals, launches, policy changes, idle tools, time creep and flip conditions, scores each by expected monthly value × confidence × urgency, and interrupts only within the founder's weekly budget.
 
 ## How we built it
 

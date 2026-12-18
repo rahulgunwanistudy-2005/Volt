@@ -19,4 +19,4 @@ The sample data and locally generated cases are fictional. Real-world gates rema
 
 Local parser and audit wall time for 2,000 synthetic rows: **0.012 s**. This timing excludes browser and network transport.
 
-Test suite: `77 passed in 0.43s`.
+Test suite: `81 passed in 0.54s`.
