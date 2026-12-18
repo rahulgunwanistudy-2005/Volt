@@ -32,10 +32,17 @@ class DigestSettings:
 def render(workspace: Workspace, today: date) -> str:
     snapshot = view(workspace, today)
     lines = [f"Volt Monday brief for {snapshot.profile.name}", f"Prepared for {today.isoformat()}.", ""]
-    for signal in [*snapshot.interrupts, *snapshot.brief]:
-        lines.append(f"{signal.title}. {signal.detail}")
+    if snapshot.interrupts:
+        lines.append("Needs you this week")
+        lines += [f"- [{s.kind}] {s.title}. {s.detail} ({s.why})" for s in snapshot.interrupts]
+        lines.append("")
+    if snapshot.brief:
+        lines.append("Also this week")
+        lines += [f"- [{s.kind}] {s.title}. {s.detail}" for s in snapshot.brief]
+        lines.append("")
+    lines.append("Volt never buys, cancels or messages anyone for you. Every decision is yours.")
     if not (snapshot.interrupts or snapshot.brief):
-        lines.append("There are no signals to review.")
+        lines.insert(3, "Nothing needs your attention this week.")
     return "\n".join(lines)
 
 
