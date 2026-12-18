@@ -1,6 +1,7 @@
 """Exercise the built interface against the live FastAPI service."""
 
 import os
+from datetime import UTC, datetime
 from pathlib import Path
 
 from playwright.sync_api import Page, expect, sync_playwright
@@ -52,8 +53,9 @@ def upload(page: Page) -> None:
     page.goto(BASE, wait_until="networkidle")
     page.get_by_role("button", name="Audit my stack in 5 minutes").click()
     file = page.get_by_label("Statement CSV")
+    today = datetime.now(UTC).date()
     file.set_input_files({"name": "statement.csv", "mimeType": "text/csv",
-                          "buffer": b"Date,Description,Amount\n2026-12-07,OTTER AI,24\n"})
+                          "buffer": f"Date,Description,Amount\n{today},OTTER AI,24\n".encode()})
     page.get_by_role("button", name="Run stack audit").click()
     expect(page.locator(".metrics").get_by_text("$24.00", exact=True)).to_be_visible()
     page.get_by_role("button", name="Confirm merchant mappings").click()

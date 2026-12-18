@@ -160,7 +160,7 @@
         {/if}
       </aside>
     </section>
-    
+
   {:else if workspace}
     <div class="workheader">
       <p class="footnote">{workspace.sample ? 'Lumen · fictional business' : workspace.profile.name} <span class="numbers">/ {workspace.audit.as_of}</span></p>
