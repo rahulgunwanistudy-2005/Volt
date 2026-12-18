@@ -1,17 +1,19 @@
-# Local delivery gate
+# Gate report · 2026-12-19
+
+**Status.** Submittable build on `main`, CI green (lint, strict types, 77 Python tests, Svelte checks, Vitest, production build, evals, four responsive browser flows plus an upload flow, secret scan).
 
 ## Evidence
 
-- The [free Render preview](https://quartermaster-ledger.onrender.com/) passed a fresh browser session and returned health, catalogue JSON and CSV successfully. The preview uses ephemeral workspaces. Lumen runs a no-signup audit, statement drill-down, founder gut call, rejection and a simulated market change.
-- Python unit and API tests, strict engine types, lint, Svelte type checking, ESLint, Vitest and the production frontend build. See [eval results](../evals/reports/latest.md).
-- Local Qwen2.5 claim selection and cache verified. See [disclosure](ai-disclosure.md).
-- [Browser screenshots](../design/qa) cover the landing, stack audit and decision card in light and dark themes at two viewport widths.
+- Product renamed to Volt ([ADR 0003](adr/0003-rename-to-volt.md)). Web app rebuilt as routed screens from a Dribbble reference ([design decision](../design/DECISION.md), [QA captures](../design/qa)).
+- Catalogue: 68 tools across all ten jobs, each pricing URL fetched on 2026-12-19; 27 verbatim, dated facts.
+- E6: 200 labelled questions on local qwen2.5:3b. ECE 0.423 before, 0.055 after isotonic calibration; held-out accuracy 56%. Shown on the Trust screen.
+- E7: 40 of 40 injected descriptors and pages leave results unchanged, after fixing two real gaps the corpus exposed.
+- CI had failed on every push because `actions/checkout` cannot fetch SHA-256 commit IDs. Both jobs now fetch the ref with plain git.
+- [Full evaluation report](../evals/reports/latest.md).
 
 ## Open gates
 
-- External monitoring, live hosted catalogue providers, real email delivery, the target catalogue breadth and an independent fact audit remain open.
-- No consented study or real founder replay data and no independent blind ratings.
-- Production hardening still needs hosting validation, outcome study evidence, broader provider import adapters and catalogue monitoring beyond the public snapshot CLI.
+- Needs people: 3 to 5 consented founders for replay (E9), 6 study participants for the time-saved study, 3 operators for blind card review (E8), a five-second comprehension test, the narrated video and the Devpost submission.
+- Needs a run: Lighthouse on the new interface, a redeploy of the public preview from this commit, and an independent 150-fact audit (E3).
+- The qwen2.5:7b comparison for E6 timed out under the gateway's 15-second limit and was not recorded.
 - Devpost lists conflicting closing times. The official rules use 17:00 Paris time. [Rules](https://ai-agents-founders-hetic-26.devpost.com/rules)
-
-Obtain consented inputs, publish the recorded walkthrough and verify the Devpost submission window.
