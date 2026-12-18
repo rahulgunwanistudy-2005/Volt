@@ -12,7 +12,7 @@ Volt audits a founder’s AI subscriptions and works out, task by task, whether 
 docker compose up --build
 ```
 
-Open [Volt](http://localhost:8080), then choose **Explore a sample business**. Lumen is fictional. Open the meeting-notes overlap to see its statement rows, then **Open today’s decisions**. On the investor deck, make your gut call, then slide tasks a month from one to three and watch the recommendation flip at break-even. Reset your numbers, reject the recommendation with a reason, then **Advance a week** to see a fictional launch reach the Monday brief.
+Open [Volt](http://localhost:8080), then choose **Explore a sample business**. Lumen is fictional. Open the meeting-notes overlap to see its statement rows, then **Open today’s decisions**. On the investor deck, make your gut call, then slide tasks a month from one to three and watch the recommendation flip at break-even. Reset your numbers, reject the recommendation with a reason, then **Advance a week** to see a fictional launch reach the Monday brief. For a small retailer, choose **See a clothing shop going online** on the landing page: Mira's Cloth House is a fictional shop modelled on the problem that inspired Volt.
 
 To work without Docker, follow the [development quickstart](infra/DEPLOY.md). To try a private audit, upload a CSV with transaction date, merchant and amount columns. The [export guide](docs/recruiting.md) describes the inputs.
 
